@@ -168,16 +168,119 @@
   document.body.setAttribute("data-theme", "terracotta");
 
   // --------------------------------------------------------------------------
-  // Hydrate Content from INVITE_CONFIG
+  // Hydrate Content & ml3 Letter-by-Letter Cursive Reveal Helpers
   // --------------------------------------------------------------------------
-  function splitIntoChars(el, text) {
+  const ML3_TARGET_SELECTOR = [
+    ".hero-mantra",
+    ".hero-eyebrow",
+    ".couple-name",
+    ".parent-line",
+    ".hero-invite-copy",
+    ".sec-eyebrow",
+    ".sec-title",
+    "#keepsake-reveal .keepsake-day",
+    "#keepsake-reveal .keepsake-full-date",
+    "#keepsake-reveal .scroll-pill",
+    "#keepsake-reveal .scroll-venue",
+    "#events-showcase .event-banner-content span",
+    "#events-showcase .event-banner-content h3",
+    "#events-showcase .event-detail-row strong",
+    ".story-caption",
+    ".travel-item strong",
+    ".travel-item p",
+    ".address-box h3",
+    ".address-box p",
+    ".closing-quote",
+    ".closing-note",
+    ".closing-family",
+  ].join(", ");
+
+  const graphemeSegmenter =
+    typeof Intl !== "undefined" && Intl.Segmenter
+      ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
+      : null;
+
+  function wrapMl3Text(el, markDone = false) {
+    if (!el) return;
+    const raw = (el.dataset.ml3Text ?? el.textContent).trim().replace(/\s+/g, " ");
+    el.dataset.ml3Text = raw;
+    el.classList.add("ml3-reveal");
+    el.classList.toggle("ml3-done", markDone);
+    delete el.dataset.ml3Animated;
     el.innerHTML = "";
-    [...text].forEach((ch, idx) => {
-      const span = document.createElement("span");
-      span.className = "char";
-      span.style.transitionDelay = `${idx * 24}ms`;
-      span.textContent = ch === " " ? "\u00A0" : ch;
-      el.appendChild(span);
+
+    const words = raw ? raw.split(" ") : [];
+    words.forEach((word, wIdx) => {
+      const wordSpan = document.createElement("span");
+      wordSpan.className = "ml3-word";
+      const clusters = graphemeSegmenter
+        ? Array.from(graphemeSegmenter.segment(word), (s) => s.segment)
+        : Array.from(word);
+
+      clusters.forEach((ch) => {
+        const span = document.createElement("span");
+        span.className = "letter";
+        span.textContent = ch;
+        wordSpan.appendChild(span);
+      });
+
+      el.appendChild(wordSpan);
+      if (wIdx < words.length - 1) {
+        el.appendChild(document.createTextNode(" "));
+      }
+    });
+  }
+
+  function prepareMl3Targets(root = document, markDone = false) {
+    root.querySelectorAll(ML3_TARGET_SELECTOR).forEach((el) => {
+      wrapMl3Text(el, markDone);
+    });
+  }
+
+  function animateMl3Element(el, startDelay = 0) {
+    if (!el || el.dataset.ml3Animated === "1") return;
+    const letters = el.querySelectorAll(".letter");
+    if (!letters.length) return;
+    el.dataset.ml3Animated = "1";
+
+    const total = letters.length;
+    const isShort = total <= 18;
+    const stepDelay = isShort ? 80 : Math.min(48, Math.max(18, Math.round(1150 / total)));
+    const duration = isShort ? 1050 : 750;
+
+    if (typeof window.anime === "function") {
+      window.anime.timeline({ loop: false }).add({
+        targets: letters,
+        opacity: [0, 1],
+        easing: "easeInOutQuad",
+        duration,
+        delay: (_target, i) => startDelay + stepDelay * (i + 1),
+        complete: () => el.classList.add("ml3-done"),
+      });
+      return;
+    }
+
+    letters.forEach((span, i) => {
+      const anim = span.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration,
+        delay: startDelay + stepDelay * (i + 1),
+        easing: "cubic-bezier(0.455, 0.03, 0.515, 0.955)",
+        fill: "forwards",
+      });
+      if (i === total - 1) {
+        anim.onfinish = () => el.classList.add("ml3-done");
+      }
+    });
+  }
+
+  function playContainerMl3(container, baseDelay = 0, excludeSelector = null) {
+    if (!container) return;
+    let order = 0;
+    container.querySelectorAll(".ml3-reveal").forEach((el) => {
+      if (excludeSelector && el.closest(excludeSelector)) return;
+      if (el.dataset.ml3Animated === "1") return;
+      animateMl3Element(el, baseDelay + order * 140);
+      order++;
     });
   }
 
@@ -202,8 +305,8 @@
       backdrop.style.backgroundImage = `url('${couple.heroBackdropImage}')`;
     }
 
-    splitIntoChars(document.getElementById("hero-first"), couple.firstName);
-    splitIntoChars(document.getElementById("hero-second"), couple.secondName);
+    document.getElementById("hero-first").textContent = couple.firstName;
+    document.getElementById("hero-second").textContent = couple.secondName;
     document.getElementById("hero-first-parents").textContent = couple.firstParents;
     document.getElementById("hero-second-parents").textContent = couple.secondParents;
     document.getElementById("hero-invite-copy").textContent = couple.heroInviteLine;
@@ -328,10 +431,8 @@
   const openGateBtn = document.getElementById("open-gate-btn");
   let gateOpened = false;
 
-  function revealCoupleNames() {
-    document.querySelectorAll(".couple-name .char").forEach((ch) => {
-      ch.classList.add("revealed");
-    });
+  function playHeroMl3() {
+    playContainerMl3(document.getElementById("hero-section"), 180);
   }
 
   // Prevent browser from restoring a middle-of-page scroll position behind the entrance gates
@@ -346,6 +447,8 @@
   }
 
   forceScrollTop();
+
+  let onInviteOpenedScrollInit = null;
 
   function runGateMl5Animation() {
     if (typeof window.anime === "function") {
@@ -482,7 +585,8 @@
       forceScrollTop();
       requestAnimationFrame(() => {
         forceScrollTop();
-        revealCoupleNames();
+        playHeroMl3();
+        if (onInviteOpenedScrollInit) onInviteOpenedScrollInit();
       });
     }, 2550);
 
@@ -515,6 +619,7 @@
     keepsakeCard.classList.add("opening");
     setTimeout(() => {
       keepsakeCard.classList.add("opened");
+      playContainerMl3(document.getElementById("keepsake-reveal"), 220);
       triggerPetalBurst(36);
     }, 380);
   });
@@ -583,7 +688,7 @@
   const eventsDotsEl = document.getElementById("events-dots");
   let activeEventIdx = 0;
 
-  function renderFestivities(index) {
+  function renderFestivities(index, animateText = true) {
     const list = CFG.festivities;
     activeEventIdx = (index + list.length) % list.length;
     const ev = list[activeEventIdx];
@@ -630,16 +735,23 @@
       .join("");
 
     eventsTabsEl.querySelectorAll("[data-ev-idx]").forEach((b) => {
-      b.addEventListener("click", () => renderFestivities(Number(b.dataset.evIdx)));
+      b.addEventListener("click", () => renderFestivities(Number(b.dataset.evIdx), true));
     });
     eventsDotsEl.querySelectorAll("[data-ev-dot]").forEach((d) => {
-      d.addEventListener("click", () => renderFestivities(Number(d.dataset.evDot)));
+      d.addEventListener("click", () => renderFestivities(Number(d.dataset.evDot), true));
     });
+
+    const festivitiesSec = document.getElementById("festivities-section");
+    const shouldRevealNow = animateText && gateOpened && festivitiesSec && festivitiesSec.classList.contains("in-view");
+    prepareMl3Targets(eventsShowcaseEl, false);
+    if (shouldRevealNow) {
+      playContainerMl3(eventsShowcaseEl, 60);
+    }
   }
 
-  document.getElementById("events-prev").addEventListener("click", () => renderFestivities(activeEventIdx - 1));
-  document.getElementById("events-next").addEventListener("click", () => renderFestivities(activeEventIdx + 1));
-  renderFestivities(0);
+  document.getElementById("events-prev").addEventListener("click", () => renderFestivities(activeEventIdx - 1, true));
+  document.getElementById("events-next").addEventListener("click", () => renderFestivities(activeEventIdx + 1, true));
+  renderFestivities(0, false);
 
   // --------------------------------------------------------------------------
   // 4. Our Story: Tactile Photo Stack + Filmstrip Thumbnails + Lightbox
@@ -910,7 +1022,15 @@
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.dataset.i18n;
-      if (dict[key]) el.textContent = dict[key];
+      if (!dict[key]) return;
+      if (el.classList.contains("ml3-reveal")) {
+        const wasDone = el.classList.contains("ml3-done") || el.dataset.ml3Animated === "1";
+        el.dataset.ml3Text = dict[key];
+        wrapMl3Text(el, wasDone);
+        if (wasDone) el.dataset.ml3Animated = "1";
+      } else {
+        el.textContent = dict[key];
+      }
     });
   }
 
@@ -922,25 +1042,42 @@
   // --------------------------------------------------------------------------
   // Scroll Reveal & Active Bottom Nav Highlight
   // --------------------------------------------------------------------------
+  function revealSectionContent(sec) {
+    if (!sec || !gateOpened || sec.dataset.sectionRevealed === "1") return;
+    sec.dataset.sectionRevealed = "1";
+    sec.classList.add("in-view");
+    playContainerMl3(sec, 60, "#keepsake-reveal");
+  }
+
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
+        if (entry.isIntersecting && gateOpened) {
+          revealSectionContent(entry.target);
           revealObserver.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
   );
 
-  document.querySelectorAll(".reveal-soft").forEach((sec) => revealObserver.observe(sec));
+  onInviteOpenedScrollInit = () => {
+    document.querySelectorAll(".reveal-soft").forEach((sec) => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+        revealSectionContent(sec);
+      } else {
+        revealObserver.observe(sec);
+      }
+    });
+  };
 
   window.addEventListener(
     "scroll",
     () => {
+      if (!gateOpened) return;
       if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 120) {
-        document.querySelectorAll(".reveal-soft").forEach((sec) => sec.classList.add("in-view"));
+        document.querySelectorAll(".reveal-soft").forEach((sec) => revealSectionContent(sec));
       }
     },
     { passive: true }
@@ -983,5 +1120,6 @@
   // Initialize
   hydrateDecor();
   hydrateContent();
+  prepareMl3Targets(document, false);
   applyLanguage("en");
 })();

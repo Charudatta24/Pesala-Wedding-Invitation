@@ -23,15 +23,18 @@
     radial-gradient(circle at 15% 15%, rgba(250, 230, 217, 0.9), transparent 46%),
     radial-gradient(circle at 85% 25%, rgba(251, 241, 218, 0.88), transparent 44%),
     linear-gradient(180deg, #fdf8f1 0%, #faefe4 50%, #f8ebdf 100%);
-  --font-display: "Cormorant Garamond", "Noto Serif Telugu", "Noto Serif Kannada", Georgia, serif;
+  --font-display: "Dancing Script", "Cormorant Garamond", "Noto Serif Telugu", "Noto Serif Kannada", Georgia, cursive;
+  --font-cursive: "Dancing Script", "Cormorant Garamond", "Noto Serif Telugu", "Noto Serif Kannada", Georgia, cursive;
   --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 body.lang-te {
   --font-display: "Noto Serif Telugu", "Cormorant Garamond", Georgia, serif;
+  --font-cursive: "Noto Serif Telugu", "Cormorant Garamond", Georgia, serif;
 }
 body.lang-kn {
   --font-display: "Noto Serif Kannada", "Cormorant Garamond", Georgia, serif;
+  --font-cursive: "Noto Serif Kannada", "Cormorant Garamond", Georgia, serif;
 }
 
 *,
@@ -300,16 +303,17 @@ body.invite-opened .post-open-control {
 }
 
 .inside-mantra {
-  font-size: 10px;
-  letter-spacing: 1px;
+  font-family: var(--font-cursive);
+  font-size: 14px;
+  letter-spacing: 0.4px;
   color: var(--gold-dark);
   font-weight: 600;
 }
 
 .inside-welcome {
   font-family: var(--font-display);
-  font-style: italic;
-  font-size: 40px;
+  font-style: normal;
+  font-size: 42px;
   font-weight: 700;
   color: var(--gold-dark);
   line-height: 1.05;
@@ -318,7 +322,7 @@ body.invite-opened .post-open-control {
 .inside-names.ml5 {
   position: relative;
   font-family: var(--font-display);
-  font-size: clamp(19px, 5.4vw, 25px);
+  font-size: clamp(22px, 6vw, 28px);
   font-weight: 700;
   color: var(--primary);
   margin: 2px 0 0;
@@ -350,8 +354,8 @@ body.invite-opened .post-open-control {
 
 .ml5 .ampersand {
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 500;
+  font-style: normal;
+  font-weight: 600;
   width: 1em;
   margin-right: -0.05em;
   margin-left: -0.05em;
@@ -579,6 +583,21 @@ body.invite-opened .hero-palace-inner > *:nth-child(7) { transition-delay: 1.02s
   transform: translateY(0);
 }
 
+/* ml3 Letter-by-Letter Fade Animation for Inside Content & Scroll Reveal */
+.ml3-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ml3-reveal .letter {
+  display: inline;
+  opacity: 0;
+}
+
+.ml3-reveal.ml3-done .letter {
+  opacity: 1;
+}
+
 .sec-header {
   text-align: center;
   margin-bottom: 24px;
@@ -665,10 +684,11 @@ body.invite-opened .hero-palace-inner > *:nth-child(7) { transition-delay: 1.02s
 .hero-ganesh { width: 48px; height: 48px; }
 
 .hero-mantra {
-  font-size: 11px;
+  font-family: var(--font-cursive);
+  font-size: 16px;
   font-weight: 600;
   color: var(--gold-dark);
-  letter-spacing: 0.8px;
+  letter-spacing: 0.4px;
 }
 
 .hero-eyebrow {
@@ -715,29 +735,19 @@ body.invite-opened .hero-palace-inner > *:nth-child(7) { transition-delay: 1.02s
 
 .couple-name {
   font-family: var(--font-display);
-  font-size: clamp(38px, 10vw, 48px);
+  font-size: clamp(42px, 11vw, 52px);
   font-weight: 700;
   color: var(--primary);
-  line-height: 1.06;
-}
-
-.couple-name .char {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.42s ease, transform 0.42s ease;
-}
-
-body.invite-opened .couple-name .char.revealed {
-  opacity: 1;
-  transform: translateY(0);
+  line-height: 1.08;
 }
 
 .parent-line {
-  font-size: 12px;
+  font-family: var(--font-cursive);
+  font-size: 17px;
+  font-weight: 600;
   color: var(--ink-muted);
   margin-top: 3px;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .couple-knot-divider {
@@ -756,16 +766,18 @@ body.invite-opened .couple-name .char.revealed {
 
 .hero-amp {
   font-family: var(--font-display);
-  font-style: italic;
-  font-size: 26px;
+  font-style: normal;
+  font-size: 28px;
   color: var(--lotus-accent);
 }
 
 .hero-invite-copy {
-  font-size: 12.5px;
-  line-height: 1.6;
+  font-family: var(--font-cursive);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.45;
   color: var(--ink-muted);
-  max-width: 295px;
+  max-width: 315px;
 }
 
 .hero-cta-row {
@@ -1137,10 +1149,11 @@ body.invite-opened .couple-name .char.revealed {
 }
 
 .scroll-venue {
-  font-size: 12.5px;
-  line-height: 1.5;
+  font-family: var(--font-cursive);
+  font-size: 17.5px;
+  line-height: 1.4;
   color: var(--ink-muted);
-  max-width: 270px;
+  max-width: 285px;
 }
 
 /* Circular Ring Countdown Gauges (inside revealed card) */
@@ -1365,6 +1378,9 @@ body.invite-opened .couple-name .char.revealed {
 }
 
 .event-detail-row strong {
+  font-family: var(--font-cursive);
+  font-size: 18px;
+  font-weight: 600;
   color: var(--primary);
   text-align: right;
 }
@@ -1482,8 +1498,8 @@ body.invite-opened .couple-name .char.revealed {
 
 .story-caption {
   font-family: var(--font-display);
-  font-style: italic;
-  font-size: 17px;
+  font-style: normal;
+  font-size: 20px;
   font-weight: 600;
   color: var(--primary);
   text-align: center;
@@ -1559,12 +1575,12 @@ body.invite-opened .couple-name .char.revealed {
 .travel-item strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 23px;
   font-weight: 700;
   color: var(--primary);
   margin-bottom: 6px;
 }
-.travel-item p { font-size: 12.5px; line-height: 1.55; color: var(--ink-muted); }
+.travel-item p { font-family: var(--font-cursive); font-size: 17px; line-height: 1.45; color: var(--ink-muted); }
 
 .location-card { padding: 16px; text-align: center; }
 .map-card-link { position: relative; display: block; border-radius: 16px; overflow: hidden; border: 1px solid rgba(201, 158, 72, 0.45); text-decoration: none; opacity: 0.88; }
@@ -1579,16 +1595,16 @@ body.invite-opened .couple-name .char.revealed {
   color: var(--ivory); font-size: 9.5px; font-weight: 600; letter-spacing: 1.6px;
 }
 .address-box { padding: 16px 10px 14px; }
-.address-box h3 { font-family: var(--font-display); font-size: 24px; color: var(--primary); margin-bottom: 4px; }
-.address-box p { font-size: 13px; color: var(--ink-muted); }
+.address-box h3 { font-family: var(--font-display); font-size: 27px; color: var(--primary); margin-bottom: 4px; }
+.address-box p { font-family: var(--font-cursive); font-size: 17.5px; color: var(--ink-muted); }
 .loc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 .closing-section { padding-bottom: 34px; }
 .closing-card { padding: 32px 22px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .closing-ganesh { width: 62px; height: 62px; }
-.closing-quote { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--gold-dark); line-height: 1.45; }
-.closing-note { font-size: 13px; line-height: 1.65; color: var(--ink-muted); max-width: 310px; }
-.closing-family { font-family: var(--font-display); font-style: italic; font-size: 21px; color: var(--primary); }
+.closing-quote { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--gold-dark); line-height: 1.45; }
+.closing-note { font-family: var(--font-cursive); font-size: 19px; line-height: 1.5; color: var(--ink-muted); max-width: 325px; }
+.closing-family { font-family: var(--font-display); font-style: normal; font-size: 23px; color: var(--primary); }
 
 .bottom-nav {
   position: fixed;
@@ -1631,7 +1647,7 @@ body.invite-opened .bottom-nav { transform: translateX(-50%) translateY(0); }
   padding: 12px 12px 16px; border: 1.5px solid var(--gold); text-align: center;
 }
 .lightbox-figure img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px; display: block; background: var(--ivory-deep); }
-.lightbox-figure figcaption { font-family: var(--font-display); font-style: italic; font-size: 18px; color: var(--primary); margin-top: 10px; }
+.lightbox-figure figcaption { font-family: var(--font-display); font-style: normal; font-size: 20px; color: var(--primary); margin-top: 10px; }
 
 .toast {
   position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%) translateY(14px);
@@ -1644,11 +1660,11 @@ body.invite-opened .bottom-nav { transform: translateX(-50%) translateY(0); }
 @media (max-width: 480px) {
   #invite-main { padding: 0 14px 92px; }
   .inv-section { padding: 32px 0; }
-  .sec-title { font-size: 32px; }
+  .sec-title { font-size: 34px; }
   .hero-section { padding: 56px 0 22px; }
   .hero-palace-inner { padding: 16px 14px 20px; }
   .hero-cameo-frame { width: min(38vw, 148px); height: min(46vw, 178px); }
-  .couple-name { font-size: clamp(32px, 8.8vw, 42px); }
+  .couple-name { font-size: clamp(38px, 10vw, 46px); }
   .keepsake-card { padding: 16px 12px; }
   .gift-package-overlay { margin: -16px -12px; }
   .keepsake-full-date { font-size: clamp(26px, 7.2vw, 32px); }
@@ -1669,7 +1685,7 @@ body.invite-opened .bottom-nav { transform: translateX(-50%) translateY(0); }
   .deck-stage { height: 356px; }
   .deck-card { width: min(74vw, 248px); height: 336px; }
   .story-photo-wrap { height: 270px; }
-  .story-caption { font-size: 15.5px; }
+  .story-caption { font-size: 18px; }
 }
 
 @media (max-width: 350px) {
@@ -1681,5 +1697,8 @@ body.invite-opened .bottom-nav { transform: translateX(-50%) translateY(0); }
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .ml3-reveal .letter {
+    opacity: 1 !important;
   }
 }
