@@ -244,11 +244,11 @@ window.InviteArtwork = (() => {
           <path d="M-7 17 Q0 5 7 17 Z" fill="#c99e48"/>
           <circle cx="0" cy="19" r="2" fill="#9c7434"/>
         </g>
-        <!-- Center Lotus -->
-        <g transform="translate(110 21)">
-          <path d="M0 10 C-6 3, -5 -6, 0 -10 C5 -6, 6 3, 0 10 Z" fill="#e07a99"/>
-          <path d="M0 10 C-10 6, -12 -1, -7 -5 C-3 -2, -1 4, 0 10 Z" fill="#f5c7d4"/>
-          <path d="M0 10 C10 6, 12 -1, 7 -5 C3 -2, 1 4, 0 10 Z" fill="#f5c7d4"/>
+        <!-- Center Gold Temple Bell -->
+        <g transform="translate(110 18)">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#9c7434" stroke-width="1.2"/>
+          <path d="M-8 19 Q0 6 8 19 Z" fill="#c99e48"/>
+          <circle cx="0" cy="21" r="2.2" fill="#9c7434"/>
         </g>
         <!-- Right Bell -->
         <g transform="translate(174 14)">

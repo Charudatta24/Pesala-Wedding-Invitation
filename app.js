@@ -17,7 +17,6 @@
       tapToOpen: "TAP SEAL TO ENTER",
       togetherFamilies: "TOGETHER WITH THEIR FAMILIES",
       heroInvite: CFG.couple.heroInviteLine,
-      showerBlessings: "SHOWER BLESSINGS",
       scrollLabel: "SCROLL",
       auspiciousMoment: "AUSPICIOUS MOMENT",
       saveTheDate: "Save the Date",
@@ -55,7 +54,6 @@
       tapToOpen: "లోపలికి ప్రవేశించండి",
       togetherFamilies: "కుటుంబ సభ్యుల ఆశీస్సులతో",
       heroInvite: "మా కొత్త జీవిత ఆరంభాన్ని ఆశీర్వదించి వేడుకలో పాల్గొనమని ఆహ్వానిస్తున్నాము",
-      showerBlessings: "ఆశీర్వాద పుష్పాంజలి",
       scrollLabel: "క్రిందికి",
       auspiciousMoment: "శుభ ముహూర్తం",
       saveTheDate: "తేదీని గుర్తుంచుకోండి",
@@ -93,7 +91,6 @@
       tapToOpen: "ಒಳಗೆ ಪ್ರವೇಶಿಸಲು ಸ್ಪರ್ಶಿಸಿ",
       togetherFamilies: "ಕುಟುಂಬದವರ ಆಶೀರ್ವಾದದೊಂದಿಗೆ",
       heroInvite: "ನಮ್ಮ ಹೊಸ ಬಾಳ ಪಯಣವನ್ನು ಆಶೀರ್ವದಿಸಿ ಸಂಭ್ರಮಿಸಲು ಆತ್ಮೀಯ ಆಹ್ವಾನ",
-      showerBlessings: "ಆಶೀರ್ವಾದ ಪುಷ್ಪಾರ್ಚನೆ",
       scrollLabel: "ಕೆಳಗೆ",
       auspiciousMoment: "ಶುಭ ಮುಹೂರ್ತ",
       saveTheDate: "ದಿನಾಂಕವನ್ನು ಕಾದಿರಿಸಿ",
@@ -146,9 +143,6 @@
   function hydrateDecor() {
     document.querySelectorAll("[data-rose]").forEach((el) => {
       el.innerHTML = ART.createPaperRoseSVG(el.dataset.rose);
-    });
-    document.querySelectorAll("[data-lotus]").forEach((el) => {
-      el.innerHTML = ART.createLotusSVG(el.dataset.lotus);
     });
     document.querySelectorAll("[data-blossom]").forEach((el) => {
       el.innerHTML = ART.createBlossomSVG(el.dataset.blossom);
@@ -872,7 +866,7 @@
   updateStoryDeck(0);
 
   // --------------------------------------------------------------------------
-  // Copy Address, Share & Akshata Shower
+  // Copy Address & Share
   // --------------------------------------------------------------------------
   async function copyText(text, successMsg) {
     try {
@@ -913,30 +907,6 @@
   }
 
   document.getElementById("share-top-btn").addEventListener("click", shareInvitation);
-
-  const AKSHATA_KEY = "akshaya_laahari_akshata_count";
-  const akshataCountEl = document.getElementById("akshata-count");
-  let akshataCount = 108;
-  try {
-    const stored = parseInt(localStorage.getItem(AKSHATA_KEY) || "108", 10);
-    if (!Number.isNaN(stored) && stored >= 108) akshataCount = stored;
-  } catch {
-    // ignore storage errors
-  }
-  akshataCountEl.textContent = String(akshataCount);
-
-  function showerAkshataBlessing() {
-    akshataCount += 1;
-    akshataCountEl.textContent = String(akshataCount);
-    try {
-      localStorage.setItem(AKSHATA_KEY, String(akshataCount));
-    } catch {
-      // ignore storage errors
-    }
-    showToast(`Blessings & Akshata showered upon ${CFG.couple.firstName} & ${CFG.couple.secondName}!`);
-  }
-
-  document.getElementById("hero-akshata-btn").addEventListener("click", showerAkshataBlessing);
 
   // --------------------------------------------------------------------------
   // Ambient Music / Soft Indian Pentatonic Chime

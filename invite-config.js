@@ -72,7 +72,7 @@ window.INVITE_CONFIG = {
     },
     {
       id: "varapooja",
-      icon: "lotus",
+      icon: "leaf",
       title: "Varapooja",
       dateLine: "Friday · 1st Jan 2027",
       timeLine: "5:00 PM",

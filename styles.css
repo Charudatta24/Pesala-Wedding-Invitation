@@ -569,12 +569,6 @@ body.invite-opened .post-open-control {
 .gate-door-left .door-arch-line { border-radius: 140px 0 0 8px; border-right: none; }
 .gate-door-right .door-arch-line { border-radius: 0 140px 8px 0; border-left: none; }
 
-.door-lotus-mark {
-  width: 58px;
-  height: 44px;
-  opacity: 0.78;
-}
-
 .door-monogram-half {
   font-family: var(--font-display);
   font-size: 38px;
@@ -898,16 +892,6 @@ body.invite-opened .hero-palace-inner > *:nth-child(7) { transition-delay: 1.02s
   mask-image: radial-gradient(ellipse 84% 82% at 50% 46%, #000 52%, rgba(0, 0, 0, 0.58) 76%, transparent 98%);
 }
 
-.cameo-lotus-tag {
-  position: absolute;
-  bottom: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 52px;
-  height: 38px;
-  pointer-events: none;
-}
-
 .couple-block {
   margin: 8px 0 10px;
 }
@@ -957,37 +941,6 @@ body.invite-opened .hero-palace-inner > *:nth-child(7) { transition-delay: 1.02s
   line-height: 1.45;
   color: var(--ink-muted);
   max-width: 315px;
-}
-
-.hero-cta-row {
-  margin-top: 14px;
-}
-
-.akshata-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  border: none;
-  background: rgba(255, 252, 245, 0.65);
-  color: var(--primary);
-  font-family: var(--font-body);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 1.4px;
-  cursor: pointer;
-  box-shadow: none;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-.akshata-pill:hover { transform: translateY(-1px) scale(1.02); background: rgba(255, 252, 245, 0.88); }
-.akshata-spark { color: var(--lotus-accent); font-size: 13px; }
-.akshata-count {
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--primary);
-  color: var(--ivory);
-  font-size: 10px;
 }
 
 .scroll-cue {
