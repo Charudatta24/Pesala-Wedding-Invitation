@@ -139,6 +139,12 @@ window.INVITE_CONFIG = {
       caption: "A quiet moment of pure happiness",
       tag: "Photo 6 · Candid Embrace",
     },
+    {
+      src: "assets/photos/story-7.jpg",
+      caption: "Surrounded by the love and blessings of our family",
+      tag: "Photo 7 · Family Blessings",
+      contain: true,
+    },
   ],
 
   guestGuide: {

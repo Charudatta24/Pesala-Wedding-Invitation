@@ -617,10 +617,11 @@
   const eventsDotsEl = document.getElementById("events-dots");
   let activeEventIdx = 0;
 
-  function renderFestivities(index, animateText = true) {
+  function renderFestivities(index, animateText = true, direction = 0) {
     const list = CFG.festivities;
     activeEventIdx = (index + list.length) % list.length;
     const ev = list[activeEventIdx];
+    const dirClass = direction > 0 ? "swipe-next" : direction < 0 ? "swipe-prev" : "";
 
     eventsTabsEl.innerHTML = list
       .map(
@@ -632,7 +633,7 @@
       .join("");
 
     eventsShowcaseEl.innerHTML = `
-      <article class="event-editorial-card">
+      <article class="event-editorial-card ${dirClass}">
         <div class="event-banner">
           <div class="event-banner-media" aria-hidden="true">
             <img class="event-banner-blur" src="${ev.bgImage}" style="object-position:${ev.bgPos || "center 48%"}" alt="" />
@@ -667,10 +668,16 @@
       .join("");
 
     eventsTabsEl.querySelectorAll("[data-ev-idx]").forEach((b) => {
-      b.addEventListener("click", () => renderFestivities(Number(b.dataset.evIdx), true));
+      b.addEventListener("click", () => {
+        const nextIdx = Number(b.dataset.evIdx);
+        renderFestivities(nextIdx, true, nextIdx >= activeEventIdx ? 1 : -1);
+      });
     });
     eventsDotsEl.querySelectorAll("[data-ev-dot]").forEach((d) => {
-      d.addEventListener("click", () => renderFestivities(Number(d.dataset.evDot), true));
+      d.addEventListener("click", () => {
+        const nextIdx = Number(d.dataset.evDot);
+        renderFestivities(nextIdx, true, nextIdx >= activeEventIdx ? 1 : -1);
+      });
     });
 
     const festivitiesSec = document.getElementById("festivities-section");
@@ -681,9 +688,67 @@
     }
   }
 
-  document.getElementById("events-prev").addEventListener("click", () => renderFestivities(activeEventIdx - 1, true));
-  document.getElementById("events-next").addEventListener("click", () => renderFestivities(activeEventIdx + 1, true));
-  renderFestivities(0, false);
+  function attachHorizontalSwipe(el, onPrev, onNext) {
+    let startX = null;
+    let startY = null;
+    let lastTouchAt = 0;
+
+    el.addEventListener(
+      "touchstart",
+      (e) => {
+        if (!e.touches || !e.touches.length) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        lastTouchAt = Date.now();
+      },
+      { passive: true }
+    );
+
+    el.addEventListener(
+      "touchend",
+      (e) => {
+        if (startX === null || !e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        startX = null;
+        startY = null;
+        lastTouchAt = Date.now();
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) onNext();
+          else onPrev();
+        }
+      },
+      { passive: true }
+    );
+
+    el.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch" || Date.now() - lastTouchAt < 350) return;
+      startX = e.clientX;
+      startY = e.clientY;
+    });
+
+    el.addEventListener("pointerup", (e) => {
+      if (e.pointerType === "touch" || Date.now() - lastTouchAt < 350 || startX === null) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      startX = null;
+      startY = null;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) onNext();
+        else onPrev();
+      }
+    });
+  }
+
+  attachHorizontalSwipe(
+    eventsShowcaseEl,
+    () => renderFestivities(activeEventIdx - 1, true, -1),
+    () => renderFestivities(activeEventIdx + 1, true, 1)
+  );
+
+  document.getElementById("events-prev").addEventListener("click", () => renderFestivities(activeEventIdx - 1, true, -1));
+  document.getElementById("events-next").addEventListener("click", () => renderFestivities(activeEventIdx + 1, true, 1));
+  renderFestivities(0, false, 0);
 
   // --------------------------------------------------------------------------
   // 4. Our Story: Tactile Photo Stack + Filmstrip Thumbnails + Lightbox
@@ -723,8 +788,9 @@
       (photo, idx) => `
       <figure class="deck-card" data-photo-idx="${idx}">
         <div class="story-photo-wrap">
-          <img src="${photo.src}" alt="${photo.caption}" loading="lazy" />
-          <span class="story-badge">0${idx + 1}</span>
+          ${photo.contain ? `<img class="story-photo-blur" src="${photo.src}" alt="" aria-hidden="true" />` : ""}
+          <img class="${photo.contain ? "contain-photo" : ""}" src="${photo.src}" alt="${photo.caption}" loading="lazy" />
+          <span class="story-badge">${String(idx + 1).padStart(2, "0")}</span>
         </div>
         <figcaption class="story-caption">${photo.caption}</figcaption>
       </figure>`
@@ -756,22 +822,21 @@
     storyDotBtns.forEach((dot, idx) => dot.classList.toggle("active", idx === activePhotoIdx));
   }
 
-  let storyStartX = null;
   let storyDidSwipe = false;
 
-  storyStage.addEventListener("pointerdown", (e) => {
-    storyStartX = e.clientX;
-    storyDidSwipe = false;
-  });
-  storyStage.addEventListener("pointerup", (e) => {
-    if (storyStartX === null) return;
-    const dx = e.clientX - storyStartX;
-    if (Math.abs(dx) > 36) {
+  attachHorizontalSwipe(
+    storyStage,
+    () => {
       storyDidSwipe = true;
-      updateStoryDeck(dx < 0 ? activePhotoIdx + 1 : activePhotoIdx - 1);
+      updateStoryDeck(activePhotoIdx - 1);
+      setTimeout(() => { storyDidSwipe = false; }, 320);
+    },
+    () => {
+      storyDidSwipe = true;
+      updateStoryDeck(activePhotoIdx + 1);
+      setTimeout(() => { storyDidSwipe = false; }, 320);
     }
-    storyStartX = null;
-  });
+  );
 
   deckCards.forEach((card, idx) => {
     card.addEventListener("click", () => {
