@@ -164,7 +164,6 @@
   }
 
   // Fixed Signature Theme: Rajasthani Terracotta & Marigold
-  const THEME_PARTICLES = ["#cf9a42", "#f2d18a", "#e6a825", "#d62839", "#ffffff", "#fbe7dc"];
   document.body.setAttribute("data-theme", "terracotta");
 
   // --------------------------------------------------------------------------
@@ -354,76 +353,6 @@
   }
 
   // --------------------------------------------------------------------------
-  // Petal / Confetti Celebration Burst Canvas
-  // --------------------------------------------------------------------------
-  const fxCanvas = document.getElementById("fx-canvas");
-  const fxCtx = fxCanvas.getContext("2d");
-  let particles = [];
-  let fxAnimating = false;
-
-  function resizeFx() {
-    fxCanvas.width = window.innerWidth;
-    fxCanvas.height = window.innerHeight;
-  }
-  resizeFx();
-  window.addEventListener("resize", resizeFx);
-
-  function triggerPetalBurst(count = 75) {
-    const colors = THEME_PARTICLES;
-    for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 2.5 + Math.random() * 6.5;
-      particles.push({
-        x: fxCanvas.width * (0.3 + Math.random() * 0.4),
-        y: fxCanvas.height * (0.28 + Math.random() * 0.25),
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 3.5,
-        w: 6 + Math.random() * 6,
-        h: 4 + Math.random() * 4,
-        rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 0.16,
-        color: colors[i % colors.length],
-        alpha: 1,
-      });
-    }
-    if (!fxAnimating) {
-      fxAnimating = true;
-      requestAnimationFrame(stepParticles);
-    }
-  }
-
-  function stepParticles() {
-    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-    particles = particles.filter((p) => p.alpha > 0.03 && p.y < fxCanvas.height + 30);
-
-    for (const p of particles) {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.14;
-      p.vx *= 0.99;
-      p.rot += p.vrot;
-      p.alpha -= 0.008;
-
-      fxCtx.save();
-      fxCtx.globalAlpha = Math.max(0, p.alpha);
-      fxCtx.translate(p.x, p.y);
-      fxCtx.rotate(p.rot);
-      fxCtx.fillStyle = p.color;
-      fxCtx.beginPath();
-      fxCtx.ellipse(0, 0, p.w / 2, p.h / 2, 0, 0, Math.PI * 2);
-      fxCtx.fill();
-      fxCtx.restore();
-    }
-
-    if (particles.length > 0) {
-      requestAnimationFrame(stepParticles);
-    } else {
-      fxAnimating = false;
-      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-    }
-  }
-
-  // --------------------------------------------------------------------------
   // Palace Mandapam Doors Opening & Replay
   // --------------------------------------------------------------------------
   const gateStage = document.getElementById("gate-stage");
@@ -595,11 +524,6 @@
         if (onInviteOpenedScrollInit) onInviteOpenedScrollInit();
       });
     }, 2900);
-
-    // Step 4: Gentle petal burst after inside content begins fading in
-    setTimeout(() => {
-      triggerPetalBurst(42);
-    }, 3400);
   }
 
   gateTrigger.addEventListener("click", openGate);
@@ -626,7 +550,6 @@
     setTimeout(() => {
       keepsakeCard.classList.add("opened");
       playContainerMl3(document.getElementById("keepsake-reveal"), 220);
-      triggerPetalBurst(36);
     }, 380);
   });
 
@@ -929,7 +852,6 @@
     } catch {
       // ignore storage errors
     }
-    triggerPetalBurst(65);
     showToast(`Blessings & Akshata showered upon ${CFG.couple.firstName} & ${CFG.couple.secondName}!`);
   }
 
