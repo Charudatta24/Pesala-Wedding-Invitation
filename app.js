@@ -194,7 +194,8 @@
     document.getElementById("mono-right").textContent = couple.monogramRight;
     document.getElementById("seal-initials").textContent = `${couple.monogramLeft} & ${couple.monogramRight}`;
     document.getElementById("cover-couple-sub").textContent = `${couple.firstName} & ${couple.secondName}`;
-    document.getElementById("inside-names").textContent = `${couple.firstName} & ${couple.secondName}`;
+    document.getElementById("inside-first-name").textContent = couple.firstName;
+    document.getElementById("inside-second-name").textContent = couple.secondName;
 
     const backdrop = document.getElementById("hero-photo-backdrop");
     if (backdrop && couple.heroBackdropImage) {
@@ -346,6 +347,123 @@
 
   forceScrollTop();
 
+  function runGateMl5Animation() {
+    if (typeof window.anime === "function") {
+      window.anime
+        .timeline({ loop: false })
+        .add({
+          targets: ".ml5 .line",
+          opacity: [0.5, 1],
+          scaleX: [0, 1],
+          easing: "easeInOutExpo",
+          duration: 700,
+        })
+        .add({
+          targets: ".ml5 .line",
+          duration: 600,
+          easing: "easeOutExpo",
+          translateY: (_el, i) => `${-0.625 + 0.625 * 2 * i}em`,
+        })
+        .add({
+          targets: ".ml5 .ampersand",
+          opacity: [0, 1],
+          scaleY: [0.5, 1],
+          easing: "easeOutExpo",
+          duration: 600,
+          offset: "-=600",
+        })
+        .add({
+          targets: ".ml5 .letters-left",
+          opacity: [0, 1],
+          translateX: ["0.5em", 0],
+          easing: "easeOutExpo",
+          duration: 600,
+          offset: "-=300",
+        })
+        .add({
+          targets: ".ml5 .letters-right",
+          opacity: [0, 1],
+          translateX: ["-0.5em", 0],
+          easing: "easeOutExpo",
+          duration: 600,
+          offset: "-=600",
+        })
+        .add({
+          targets: ".ml5",
+          opacity: 0,
+          duration: 1000,
+          easing: "easeOutExpo",
+          delay: 900,
+        });
+      return;
+    }
+
+    // Offline fallback using Web Animations API with equivalent ml5 timings
+    const inOutExpo = "cubic-bezier(0.87, 0, 0.13, 1)";
+    const outExpo = "cubic-bezier(0.16, 1, 0.3, 1)";
+    const lines = document.querySelectorAll(".ml5 .line");
+    lines.forEach((line, i) => {
+      line.animate(
+        [
+          { opacity: 0.5, transform: "translateY(0) scaleX(0)" },
+          { opacity: 1, transform: "translateY(0) scaleX(1)" },
+        ],
+        { duration: 700, easing: inOutExpo, fill: "forwards" }
+      );
+      const yOffset = `${-0.625 + 0.625 * 2 * i}em`;
+      line.animate(
+        [
+          { opacity: 1, transform: "translateY(0) scaleX(1)" },
+          { opacity: 1, transform: `translateY(${yOffset}) scaleX(1)` },
+        ],
+        { duration: 600, delay: 700, easing: outExpo, fill: "forwards" }
+      );
+    });
+
+    const ampersand = document.querySelector(".ml5 .ampersand");
+    if (ampersand) {
+      ampersand.animate(
+        [
+          { opacity: 0, transform: "scaleY(0.5)" },
+          { opacity: 1, transform: "scaleY(1)" },
+        ],
+        { duration: 600, delay: 700, easing: outExpo, fill: "forwards" }
+      );
+    }
+
+    const leftLetters = document.querySelector(".ml5 .letters-left");
+    if (leftLetters) {
+      leftLetters.animate(
+        [
+          { opacity: 0, transform: "translateX(0.5em)" },
+          { opacity: 1, transform: "translateX(0)" },
+        ],
+        { duration: 600, delay: 1000, easing: outExpo, fill: "forwards" }
+      );
+    }
+
+    const rightLetters = document.querySelector(".ml5 .letters-right");
+    if (rightLetters) {
+      rightLetters.animate(
+        [
+          { opacity: 0, transform: "translateX(-0.5em)" },
+          { opacity: 1, transform: "translateX(0)" },
+        ],
+        { duration: 600, delay: 1000, easing: outExpo, fill: "forwards" }
+      );
+    }
+
+    const ml5Root = document.querySelector(".ml5");
+    if (ml5Root) {
+      ml5Root.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 1000,
+        delay: 2500,
+        easing: outExpo,
+        fill: "forwards",
+      });
+    }
+  }
+
   function openGate() {
     if (gateOpened) return;
     gateOpened = true;
@@ -353,7 +471,10 @@
     gateStage.classList.add("opening");
     startMusic();
 
-    // Step 1: Doors open & "Welcome" slowly comes forward, then slowly fades away as Hero matter appears slowly
+    // Start ml5 horizontal line + outward name reveal right as the doors part
+    setTimeout(runGateMl5Animation, 180);
+
+    // After ml5 text reveals and holds, gently fade out gates and reveal inside matter slowly
     setTimeout(() => {
       gateStage.classList.add("zoom-out");
       document.body.classList.remove("locked");
@@ -363,12 +484,12 @@
         forceScrollTop();
         revealCoupleNames();
       });
-    }, 1650);
+    }, 2550);
 
-    // Step 2: Gentle petal burst after inside content begins fading in
+    // Gentle petal burst after inside content begins fading in
     setTimeout(() => {
       triggerPetalBurst(42);
-    }, 2150);
+    }, 3050);
   }
 
   gateTrigger.addEventListener("click", openGate);

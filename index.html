@@ -89,12 +89,20 @@
       </div>
 
       <div class="gate-doors-scene" id="gate-trigger" tabindex="0" role="button" aria-label="Tap the golden seal to open the wedding gates">
-        <!-- Inner Sanctum Preview (slowly comes forward when doors open) -->
+        <!-- Inner Sanctum Preview (ml5 reveal when doors open) -->
         <div class="gate-inner-glow">
           <div class="gate-welcome-stack">
             <p class="inside-mantra" data-i18n="mantra">॥ Sri Ganeshaya Namah ॥</p>
             <p class="inside-welcome" id="inside-welcome" data-i18n="gateWelcome">Welcome</p>
-            <p class="inside-names" id="inside-names">Laahari &amp; Akshaya</p>
+            <p class="inside-names ml5" id="inside-names">
+              <span class="text-wrapper">
+                <span class="line line1"></span>
+                <span class="letters letters-left" id="inside-first-name">Laahari</span>
+                <span class="letters ampersand">&amp;</span>
+                <span class="letters letters-right" id="inside-second-name">Akshaya</span>
+                <span class="line line2"></span>
+              </span>
+            </p>
           </div>
         </div>
 
@@ -431,6 +439,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
   <script src="invite-config.js"></script>
   <script src="assets/decor.js"></script>
   <script src="app.js"></script>
