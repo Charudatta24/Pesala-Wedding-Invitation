@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Laahari &amp; Akshaya — Wedding Invitation</title>
+  <meta name="description" content="With the blessings of Sri Venkateswara Swamy &amp; Padmavathi Ammavaru, Laahari &amp; Akshaya joyfully invite you to celebrate their Shubha Vivaha on 2nd January 2027 at Tirumala." />
+  <meta name="theme-color" content="#8c3424" id="meta-theme-color" />
+
+  <!-- Open Graph / WhatsApp & Social Sharing Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Laahari &amp; Akshaya — Shubha Vivaha" />
+  <meta property="og:description" content="Tap the royal seal to open our wedding invitation · 2nd January 2027 · 2:48 AM · Tirumala" />
+  <meta property="og:image" content="assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Laahari &amp; Akshaya — Wedding Invitation" />
+  <meta name="twitter:description" content="Joyfully inviting you to bless and celebrate the beginning of our forever." />
+  <meta name="twitter:image" content="assets/og-cover.png" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238c3424'/%3E%3Crect x='5' y='5' width='54' height='54' rx='12' fill='none' stroke='%23f2d18a' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='bold' fill='%23f2d18a'%3EL%26amp;A%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Kannada:wght@400;600;700&family=Noto+Serif+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked" data-theme="terracotta">
+  <!-- Celebration Petals / Confetti Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Paper Grain Texture & Sacred Deity Background -->
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="deity-bg" id="deity-bg" aria-hidden="true"></div>
+
+  <!-- Top-Right Persistent Floating Controls -->
+  <div class="top-controls">
+    <button
+      id="lang-toggle"
+      class="pill-btn lang-btn"
+      type="button"
+      aria-label="Switch language"
+      title="Switch language (English / తెలుగు / ಕನ್ನಡ)"
+    >
+      <span id="lang-label">తెలుగు</span>
+    </button>
+
+    <button
+      id="share-top-btn"
+      class="pill-btn icon-pill-btn post-open-control"
+      type="button"
+      aria-label="Share invitation"
+      title="Share invitation link"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+      </svg>
+    </button>
+
+    <button
+      id="music-toggle"
+      class="pill-btn music-btn post-open-control"
+      type="button"
+      aria-label="Play or pause music"
+      title="Play or pause wedding chime"
+    >
+      <span class="music-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- NEW INTRO: ROYAL PALACE MANDAPAM DOORS & GOLD WAX SEAL              -->
+  <!-- =================================================================== -->
+  <div id="gate-stage" role="dialog" aria-modal="true" aria-label="Wedding Invitation Entrance">
+    <div class="gate-frame">
+      <div class="gate-arch-crown" aria-hidden="true">
+        <div class="ganesh-emblem sm" data-ganesh="foil"></div>
+        <p class="gate-mantra" data-i18n="shubhaVivaha">SHUBHA VIVAHA</p>
+      </div>
+
+      <div class="gate-doors-scene" id="gate-trigger" tabindex="0" role="button" aria-label="Tap the golden seal to open the wedding gates">
+        <!-- Inner Sanctum Preview (visible as doors swing open) -->
+        <div class="gate-inner-glow">
+          <p class="inside-mantra" data-i18n="mantra">॥ Sri Ganeshaya Namah ॥</p>
+          <p class="inside-welcome" id="inside-welcome" data-i18n="gateWelcome">Welcome</p>
+          <p class="inside-names" id="inside-names">Laahari &amp; Akshaya</p>
+        </div>
+
+        <!-- Left Carved Temple Door -->
+        <div class="gate-door gate-door-left">
+          <div class="door-carving">
+            <span class="door-arch-line"></span>
+            <span class="door-lotus-mark" data-lotus="lotus"></span>
+            <span class="door-monogram-half" id="mono-left">L</span>
+          </div>
+        </div>
+
+        <!-- Right Carved Temple Door -->
+        <div class="gate-door gate-door-right">
+          <div class="door-carving">
+            <span class="door-arch-line"></span>
+            <span class="door-lotus-mark" data-lotus="lotus"></span>
+            <span class="door-monogram-half" id="mono-right">A</span>
+          </div>
+        </div>
+
+        <!-- Center Gold Crest Seal -->
+        <div class="gate-seal" id="gate-seal">
+          <div class="seal-ring">
+            <span class="seal-initials" id="seal-initials">L &amp; A</span>
+            <small id="cover-couple-sub">Laahari &amp; Akshaya</small>
+          </div>
+        </div>
+      </div>
+
+      <button id="open-gate-btn" class="tap-prompt" type="button" data-i18n="tapToOpen">
+        TAP SEAL TO ENTER
+      </button>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MAIN INVITATION FLOW                                                -->
+  <!-- =================================================================== -->
+  <main id="invite-main">
+    <!-- 1. NEW HERO: CUSPED TEMPLE ARCH + COUPLE CAMEO PORTRAIT -->
+    <section id="hero-section" class="inv-section hero-section">
+      <div class="hero-palace-card">
+        <div class="hero-palace-inner">
+          <div class="hero-temple-bells" id="hero-temple-bells" aria-hidden="true"></div>
+
+          <div class="hero-crest-row">
+            <div class="ganesh-emblem hero-ganesh" data-ganesh="gold"></div>
+            <div>
+              <p class="hero-mantra" data-i18n="mantra">॥ Sri Ganeshaya Namah ॥</p>
+              <p class="hero-eyebrow" data-i18n="togetherFamilies">TOGETHER WITH THEIR FAMILIES</p>
+            </div>
+          </div>
+
+          <!-- Oval Couple Portrait Cameo Frame -->
+          <div class="hero-cameo-frame">
+            <div class="hero-photo-backdrop" id="hero-photo-backdrop" role="img" aria-label="Couple portrait backdrop"></div>
+            <div class="cameo-lotus-tag" data-lotus="lotus" aria-hidden="true"></div>
+          </div>
+
+          <div class="couple-block">
+            <h1 class="couple-name" id="hero-first">Laahari</h1>
+            <p class="parent-line" id="hero-first-parents">Daughter of Govinda Kumar &amp; Suhasini</p>
+
+            <div class="couple-knot-divider" aria-hidden="true">
+              <span></span>
+              <em class="hero-amp">&amp;</em>
+              <span></span>
+            </div>
+
+            <h2 class="couple-name" id="hero-second">Akshaya</h2>
+            <p class="parent-line" id="hero-second-parents">Son of Aravinda &amp; Vaishali</p>
+          </div>
+
+          <p class="hero-invite-copy" id="hero-invite-copy" data-i18n="heroInvite">
+            Joyfully invite you to bless and celebrate the beginning of their forever
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" id="hero-akshata-btn" class="akshata-pill">
+              <span class="akshata-spark">✦</span>
+              <span data-i18n="showerBlessings">SHOWER BLESSINGS</span>
+              <span class="akshata-count" id="akshata-count">108</span>
+            </button>
+          </div>
+
+          <a href="#save-date-section" class="scroll-cue">
+            <span data-i18n="scrollLabel">SCROLL</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. NEW SAVE THE DATE: WAX-SEALED ROYAL KEEPSAKE + RING COUNTDOWN -->
+    <section id="save-date-section" class="inv-section reveal-soft">
+      <header class="sec-header">
+        <p class="sec-eyebrow" data-i18n="auspiciousMoment">AUSPICIOUS MOMENT</p>
+        <h2 class="sec-title" data-i18n="saveTheDate">Save the Date</h2>
+        <div class="gold-flourish" aria-hidden="true"><span></span><i></i><span></span></div>
+      </header>
+
+      <div class="keepsake-card" id="keepsake-card">
+        <!-- Gift Package Lid Halves + Smoothly Removable Silk Ribbons + Seal -->
+        <div class="gift-package-overlay" id="gift-package-overlay">
+          <div class="gift-half gift-half-left" aria-hidden="true"></div>
+          <div class="gift-half gift-half-right" aria-hidden="true"></div>
+
+          <div class="gift-ribbon-layer" aria-hidden="true">
+            <span class="ribbon-arm ribbon-arm-left"></span>
+            <span class="ribbon-arm ribbon-arm-right"></span>
+            <span class="ribbon-arm ribbon-arm-top"></span>
+            <span class="ribbon-arm ribbon-arm-bottom"></span>
+          </div>
+
+          <button
+            type="button"
+            class="wax-seal-btn"
+            id="tassel-trigger"
+            aria-expanded="false"
+            aria-controls="keepsake-reveal"
+            aria-label="Open gift box to reveal wedding date"
+          >
+            <span class="gift-bow" aria-hidden="true">
+              <i></i><i></i>
+            </span>
+            <span class="wax-seal-core">L &amp; A</span>
+            <span class="wax-seal-hint" data-i18n="tapTassel">TAP ROYAL SEAL TO UNVEIL</span>
+          </button>
+        </div>
+
+        <!-- Revealed Matter (slowly appears with Ganesha centered & timer inside) -->
+        <div class="keepsake-reveal" id="keepsake-reveal">
+          <div class="keepsake-centered-matter">
+            <div class="ganesh-emblem keepsake-ganesh reveal-item d1" data-ganesh="gold"></div>
+            <p class="keepsake-day reveal-item d2" id="scroll-day">SATURDAY</p>
+            <h3 class="keepsake-full-date reveal-item d3" id="scroll-date">2nd January 2027</h3>
+            <div class="scroll-pill reveal-item d4" id="scroll-muhurtham">Muhurtham · 2:48 AM</div>
+            <p class="scroll-venue reveal-item d5" id="scroll-venue">Tirumala, Tirupati District, Andhra Pradesh</p>
+
+            <!-- Circular Ring Countdown Gauges (revealed only inside the card) -->
+            <div class="countdown-rings reveal-item d6" id="countdown-grid" aria-live="polite">
+              <div class="ring-card">
+                <div class="ring-circle"><strong id="cd-days">--</strong></div>
+                <span data-i18n="days">Days</span>
+              </div>
+              <div class="ring-card">
+                <div class="ring-circle"><strong id="cd-hours">--</strong></div>
+                <span data-i18n="hrs">Hrs</span>
+              </div>
+              <div class="ring-card">
+                <div class="ring-circle"><strong id="cd-mins">--</strong></div>
+                <span data-i18n="min">Min</span>
+              </div>
+              <div class="ring-card">
+                <div class="ring-circle"><strong id="cd-secs">--</strong></div>
+                <span data-i18n="sec">Sec</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="calendar-actions">
+        <button type="button" id="add-calendar-btn" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span data-i18n="addToCalendar">ADD TO CALENDAR</span>
+        </button>
+        <a id="gcal-link" class="btn-outline" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="googleCal">GOOGLE CALENDAR</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. NEW WEDDING FESTIVITIES: LOTUS TIMELINE TABS + SPLIT EDITORIAL CARD -->
+    <section id="festivities-section" class="inv-section reveal-soft">
+      <header class="sec-header">
+        <p class="sec-eyebrow" data-i18n="celebrations">CELEBRATIONS</p>
+        <h2 class="sec-title" data-i18n="weddingFestivities">Wedding Festivities</h2>
+        <div class="gold-flourish" aria-hidden="true"><span></span><i></i><span></span></div>
+      </header>
+
+      <div class="events-timeline-wrap" id="events-carousel">
+        <div class="event-pill-tabs" id="events-tabs" role="tablist" aria-label="Select wedding ceremony"></div>
+        <div class="event-showcase" id="events-showcase" role="tabpanel"></div>
+        <div class="carousel-controls">
+          <button type="button" class="nav-arrow" id="events-prev" aria-label="Previous event">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="carousel-dots" id="events-dots"></div>
+          <button type="button" class="nav-arrow" id="events-next" aria-label="Next event">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NEW OUR STORY: TACTILE PHOTO DECK + FILMSTRIP THUMBNAILS -->
+    <section id="story-section" class="inv-section reveal-soft">
+      <header class="sec-header">
+        <p class="sec-eyebrow" data-i18n="momentsTogether">MOMENTS TOGETHER</p>
+        <h2 class="sec-title" data-i18n="ourStory">Our Story</h2>
+        <div class="gold-flourish" aria-hidden="true"><span></span><i></i><span></span></div>
+      </header>
+
+      <div class="deck-shell" id="story-carousel" tabindex="0" aria-roledescription="carousel" aria-label="Our Story Photo Album">
+        <div class="deck-stage" id="story-stage"></div>
+
+        <div class="filmstrip-thumbs" id="story-thumbs" aria-label="Photo thumbnails"></div>
+
+        <div class="carousel-controls">
+          <button type="button" class="nav-arrow" id="story-prev" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="carousel-dots" id="story-dots"></div>
+          <button type="button" class="nav-arrow" id="story-next" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <p class="swipe-caption" data-i18n="tapPhotoZoom">SWIPE · TAP PHOTO TO ENLARGE</p>
+      </div>
+    </section>
+
+    <!-- 5. VENUE & ILLUSTRATED SVG MAP -->
+    <section id="location-section" class="inv-section reveal-soft">
+      <header class="sec-header">
+        <p class="sec-eyebrow" data-i18n="theVenue">THE VENUE</p>
+        <h2 class="sec-title" data-i18n="locationTitle">Location</h2>
+        <div class="gold-flourish" aria-hidden="true"><span></span><i></i><span></span></div>
+      </header>
+
+      <div class="location-card">
+        <a id="map-card-link" class="map-card-link" target="_blank" rel="noopener noreferrer" aria-label="Open venue in Google Maps">
+          <svg class="map-svg" viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="map-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fbf3e7" />
+                <stop offset="100%" stop-color="#f2e3cf" />
+              </linearGradient>
+            </defs>
+            <rect width="360" height="210" rx="16" fill="url(#map-bg)" />
+            <path d="M0 58 Q110 72 195 48 T360 66" fill="none" stroke="#e4cfb3" stroke-width="7" />
+            <path d="M35 0 Q68 100 52 210" fill="none" stroke="#e4cfb3" stroke-width="6" />
+            <path d="M265 0 Q242 115 292 210" fill="none" stroke="#e4cfb3" stroke-width="6" />
+            <path d="M0 155 Q175 130 360 164" fill="none" stroke="#e4cfb3" stroke-width="8" />
+            <circle cx="152" cy="112" r="34" fill="#d9e4cf" opacity="0.7" />
+            <circle cx="298" cy="46" r="24" fill="#d9e4cf" opacity="0.65" />
+
+            <path class="route-dash" d="M68 158 C122 142, 165 92, 248 94" fill="none" stroke="#c99e48" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 6" />
+
+            <circle cx="68" cy="158" r="7" fill="#0f3d34" />
+            <circle cx="68" cy="158" r="3" fill="#fbf6ef" />
+            <text x="68" y="182" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10" font-weight="600" fill="#4b615b" id="map-origin-text">Your Place</text>
+
+            <g transform="translate(316 170)" opacity="0.65">
+              <circle r="16" fill="none" stroke="#946d28" stroke-width="1" />
+              <path d="M0 -12 L3 -2 L12 0 L3 2 L0 12 L-3 2 L-12 0 L-3 -2 Z" fill="#c99e48" />
+              <text x="0" y="-17" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="7" font-weight="700" fill="#0f3d34">N</text>
+            </g>
+
+            <g class="pin-group" transform="translate(248 94)">
+              <ellipse cx="0" cy="4" rx="11" ry="4" fill="rgba(8,38,32,0.22)" />
+              <path d="M0 0 C-12 -14 -16 -24 -16 -32 A16 16 0 1 1 16 -32 C16 -24 12 -14 0 0 Z" fill="#b8445c" stroke="#ebd08d" stroke-width="2" />
+              <circle cx="0" cy="-32" r="5.5" fill="#fbf6ef" />
+            </g>
+            <text x="248" y="114" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="700" fill="#b8445c" id="map-dest-text">Tirumala</text>
+          </svg>
+          <span class="map-badge" data-i18n="tapMaps">TAP TO OPEN MAPS</span>
+        </a>
+
+        <div class="address-box">
+          <h3 id="loc-venue-name">Tirumala</h3>
+          <p id="loc-venue-city">Tirupati District, Andhra Pradesh</p>
+        </div>
+
+        <div class="loc-actions">
+          <a id="directions-btn" class="btn-primary" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="getDirections">GET DIRECTIONS</span>
+          </a>
+          <button type="button" id="copy-address-btn" class="btn-outline">
+            <span data-i18n="copyAddress">COPY ADDRESS</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GUEST STAY (below Location) -->
+    <section id="guest-guide-section" class="inv-section reveal-soft">
+      <header class="sec-header">
+        <p class="sec-eyebrow" data-i18n="stayEyebrow">ACCOMMODATION</p>
+        <h2 class="sec-title" data-i18n="guestStay">Stay</h2>
+        <div class="gold-flourish" aria-hidden="true"><span></span><i></i><span></span></div>
+      </header>
+
+      <div class="guide-card">
+        <div class="travel-list" id="travel-list"></div>
+      </div>
+    </section>
+
+    <!-- 8. CLOSING BLESSING & REPLAY -->
+    <section id="closing-section" class="inv-section reveal-soft closing-section">
+      <div class="closing-card">
+        <div class="ganesh-emblem closing-ganesh" data-ganesh="gold"></div>
+        <p class="closing-quote" id="closing-quote"></p>
+        <p class="closing-note" id="closing-note"></p>
+        <p class="closing-family" id="closing-family"></p>
+
+        <div class="closing-actions">
+          <button type="button" id="closing-akshata-btn" class="btn-primary">
+            <span data-i18n="showerBlessings">SHOWER BLESSINGS</span>
+          </button>
+          <button type="button" id="share-bottom-btn" class="btn-outline">
+            <span data-i18n="shareInvite">SHARE INVITATION</span>
+          </button>
+          <button type="button" id="replay-gate-btn" class="btn-outline">
+            <span data-i18n="replayCover">REPLAY ENTRANCE</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Floating Section Nav (visible after opening) -->
+  <nav class="bottom-nav post-open-control" id="bottom-nav" aria-label="Quick section navigation">
+    <a href="#hero-section" data-nav="hero-section" data-i18n="navHome">Home</a>
+    <a href="#save-date-section" data-nav="save-date-section" data-i18n="navDate">Date</a>
+    <a href="#festivities-section" data-nav="festivities-section" data-i18n="navEvents">Events</a>
+    <a href="#story-section" data-nav="story-section" data-i18n="navStory">Story</a>
+    <a href="#location-section" data-nav="location-section" data-i18n="navVenue">Venue</a>
+  </nav>
+
+  <!-- Lightbox Modal for Enlarging Story Photos -->
+  <div id="photo-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged wedding photo" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo">&times;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="invite-config.js"></script>
+  <script src="assets/decor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

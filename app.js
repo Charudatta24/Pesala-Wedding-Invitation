@@ -1,0 +1,884 @@
+(() => {
+  "use strict";
+
+  const CFG = window.INVITE_CONFIG;
+  const ART = window.InviteArtwork;
+
+  // --------------------------------------------------------------------------
+  // Multilingual Dictionary (English / Telugu / Kannada)
+  // --------------------------------------------------------------------------
+  const I18N = {
+    en: {
+      nextLabel: "తెలుగు",
+      pageTitle: `${CFG.couple.firstName} & ${CFG.couple.secondName} — Wedding Invitation`,
+      mantra: "॥ Sri Ganeshaya Namah ॥",
+      gateWelcome: "Welcome",
+      shubhaVivaha: "SHUBHA VIVAHA",
+      tapToOpen: "TAP SEAL TO ENTER",
+      togetherFamilies: "TOGETHER WITH THEIR FAMILIES",
+      heroInvite: CFG.couple.heroInviteLine,
+      showerBlessings: "SHOWER BLESSINGS",
+      scrollLabel: "SCROLL",
+      auspiciousMoment: "AUSPICIOUS MOMENT",
+      saveTheDate: "Save the Date",
+      tapTassel: "TAP ROYAL SEAL TO UNVEIL",
+      days: "Days",
+      hrs: "Hrs",
+      min: "Min",
+      sec: "Sec",
+      addToCalendar: "ADD TO CALENDAR",
+      googleCal: "GOOGLE CALENDAR",
+      celebrations: "CELEBRATIONS",
+      weddingFestivities: "Wedding Festivities",
+      momentsTogether: "MOMENTS TOGETHER",
+      ourStory: "Our Story",
+      tapPhotoZoom: "SWIPE · TAP PHOTO TO ENLARGE",
+      stayEyebrow: "ACCOMMODATION",
+      guestStay: "Stay",
+      theVenue: "THE VENUE",
+      locationTitle: "Location",
+      tapMaps: "TAP TO OPEN MAPS",
+      getDirections: "GET DIRECTIONS",
+      copyAddress: "COPY ADDRESS",
+      shareInvite: "SHARE INVITATION",
+      replayCover: "REPLAY ENTRANCE",
+      navHome: "Home",
+      navDate: "Date",
+      navEvents: "Events",
+      navStory: "Story",
+      navVenue: "Venue",
+    },
+    te: {
+      nextLabel: "ಕನ್ನಡ",
+      pageTitle: "లాహరి & అక్షయ — శుభ వివాహ ఆహ్వానం",
+      mantra: "॥ శ్రీ గణేశాయ నమః ॥",
+      gateWelcome: "స్వాగతం",
+      shubhaVivaha: "శుభ వివాహం",
+      tapToOpen: "లోపలికి ప్రవేశించండి",
+      togetherFamilies: "కుటుంబ సభ్యుల ఆశీస్సులతో",
+      heroInvite: "మా కొత్త జీవిత ఆరంభాన్ని ఆశీర్వదించి వేడుకలో పాల్గొనమని ఆహ్వానిస్తున్నాము",
+      showerBlessings: "ఆశీర్వాద పుష్పాంజలి",
+      scrollLabel: "క్రిందికి",
+      auspiciousMoment: "శుభ ముహూర్తం",
+      saveTheDate: "తేదీని గుర్తుంచుకోండి",
+      tapTassel: "ముహూర్తం చూడటానికి ముద్రపై నొక్కండి",
+      days: "రోజులు",
+      hrs: "గంటలు",
+      min: "నిమిషాలు",
+      sec: "సెకన్లు",
+      addToCalendar: "క్యాలెండర్‌లో చేర్చండి",
+      googleCal: "గూగుల్ క్యాలెండర్",
+      celebrations: "శుభ వేడుకలు",
+      weddingFestivities: "వివాహ వేడుకలు",
+      momentsTogether: "మధుర క్షణాలు",
+      ourStory: "మా ప్రయాణం",
+      tapPhotoZoom: "పెద్దదిగా చూడటానికి ఫోటోపై నొక్కండి",
+      stayEyebrow: "అతిథి వసతి",
+      guestStay: "వసతి",
+      theVenue: "వేదిక వివరాలు",
+      locationTitle: "వేదిక",
+      tapMaps: "మ్యాప్స్ తెరవడానికి నొక్కండి",
+      getDirections: "దారి చూడండి",
+      copyAddress: "చిరునామా కాపీ",
+      shareInvite: "ఆహ్వానాన్ని పంచండి",
+      replayCover: "మళ్లీ చూడండి",
+      navHome: "హోమ్",
+      navDate: "తేదీ",
+      navEvents: "వేడుకలు",
+      navStory: "ఫోటోలు",
+      navVenue: "వేదిక",
+    },
+    kn: {
+      nextLabel: "English",
+      pageTitle: "ಲಾಹರಿ ಮತ್ತು ಅಕ್ಷಯ — ಶುಭ ವಿವಾಹ ಆಮಂತ್ರಣ",
+      mantra: "॥ ಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ ॥",
+      gateWelcome: "ಸ್ವಾಗತ",
+      shubhaVivaha: "ಶುಭ ವಿವಾಹ",
+      tapToOpen: "ಒಳಗೆ ಪ್ರವೇಶಿಸಲು ಸ್ಪರ್ಶಿಸಿ",
+      togetherFamilies: "ಕುಟುಂಬದವರ ಆಶೀರ್ವಾದದೊಂದಿಗೆ",
+      heroInvite: "ನಮ್ಮ ಹೊಸ ಬಾಳ ಪಯಣವನ್ನು ಆಶೀರ್ವದಿಸಿ ಸಂಭ್ರಮಿಸಲು ಆತ್ಮೀಯ ಆಹ್ವಾನ",
+      showerBlessings: "ಆಶೀರ್ವಾದ ಪುಷ್ಪಾರ್ಚನೆ",
+      scrollLabel: "ಕೆಳಗೆ",
+      auspiciousMoment: "ಶುಭ ಮುಹೂರ್ತ",
+      saveTheDate: "ದಿನಾಂಕವನ್ನು ಕಾದಿರಿಸಿ",
+      tapTassel: "ಮುದ್ರೆಯನ್ನು ಸ್ಪರ್ಶಿಸಿ ತೆರೆಯಿರಿ",
+      days: "ದಿನಗಳು",
+      hrs: "ಗಂಟೆ",
+      min: "ನಿಮಿಷ",
+      sec: "ಸೆಕೆಂಡ್",
+      addToCalendar: "ಕ್ಯಾಲೆండರ್‌ಗೆ ಸೇರಿಸಿ",
+      googleCal: "ಗೂಗಲ್ ಕ್ಯಾಲೆಂಡರ್",
+      celebrations: "ಶುಭ ಸಮಾರಂಭಗಳು",
+      weddingFestivities: "ವಿವಾಹ ಮಹೋತ್ಸವ",
+      momentsTogether: "ಸಿಹಿ ನೆನಪುಗಳು",
+      ourStory: "ನಮ್ಮ ಕಥೆ",
+      tapPhotoZoom: "ದೊಡ್ಡದಾಗಿ ನೋಡಲು ಫೋಟೋ ಸ್ಪರ್ಶಿಸಿ",
+      stayEyebrow: "ಅತಿಥಿ ವಸತಿ",
+      guestStay: "ವಸತಿ",
+      theVenue: "ಸ್ಥಳದ ವಿವರ",
+      locationTitle: "ಸ್ಥಳ",
+      tapMaps: "ಮ್ಯಾಪ್ಸ್ ತೆರೆಯಲು ಸ್ಪರ್ಶಿಸಿ",
+      getDirections: "ಮಾರ್ಗ ನೋಡಿ",
+      copyAddress: "ವಿಳಾಸ ಕಾಪಿ ಮಾಡಿ",
+      shareInvite: "ಆಮಂತ್ರಣ ಹಂಚಿಕೊಳ್ಳಿ",
+      replayCover: "ಪ್ರವೇಶ ಮತ್ತೆ ನೋಡಿ",
+      navHome: "ಮುಖಪುಟ",
+      navDate: "ದಿನಾಂಕ",
+      navEvents: "ಕಾರ್ಯಕ್ರಮ",
+      navStory: "ಚಿತ್ರಗಳು",
+      navVenue: "ಸ್ಥಳ",
+    },
+  };
+
+  const LANG_ORDER = ["en", "te", "kn"];
+  let currentLangIndex = 0;
+
+  // --------------------------------------------------------------------------
+  // Toast Helper
+  // --------------------------------------------------------------------------
+  let toastTimer = null;
+  function showToast(message) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+  }
+
+  // --------------------------------------------------------------------------
+  // Procedural SVG Decor Hydration
+  // --------------------------------------------------------------------------
+  function hydrateDecor() {
+    document.querySelectorAll("[data-rose]").forEach((el) => {
+      el.innerHTML = ART.createPaperRoseSVG(el.dataset.rose);
+    });
+    document.querySelectorAll("[data-lotus]").forEach((el) => {
+      el.innerHTML = ART.createLotusSVG(el.dataset.lotus);
+    });
+    document.querySelectorAll("[data-blossom]").forEach((el) => {
+      el.innerHTML = ART.createBlossomSVG(el.dataset.blossom);
+    });
+    document.querySelectorAll("[data-ganesh]").forEach((el) => {
+      el.innerHTML = ART.createGaneshMedallionSVG(el.dataset.ganesh);
+    });
+
+    const templeBells = document.getElementById("hero-temple-bells");
+    if (templeBells && ART.createTempleBellsSVG) {
+      templeBells.innerHTML = ART.createTempleBellsSVG();
+    }
+  }
+
+  // Fixed Signature Theme: Rajasthani Terracotta & Marigold
+  const THEME_PARTICLES = ["#cf9a42", "#f2d18a", "#e6a825", "#d62839", "#ffffff", "#fbe7dc"];
+  document.body.setAttribute("data-theme", "terracotta");
+
+  // --------------------------------------------------------------------------
+  // Hydrate Content from INVITE_CONFIG
+  // --------------------------------------------------------------------------
+  function splitIntoChars(el, text) {
+    el.innerHTML = "";
+    [...text].forEach((ch, idx) => {
+      const span = document.createElement("span");
+      span.className = "char";
+      span.style.transitionDelay = `${idx * 45}ms`;
+      span.textContent = ch === " " ? "\u00A0" : ch;
+      el.appendChild(span);
+    });
+  }
+
+  function hydrateContent() {
+    const { couple, date, venue, guestGuide, closing, deityBackdrop } = CFG;
+
+    const deityBg = document.getElementById("deity-bg");
+    if (deityBg && deityBackdrop && deityBackdrop.enabled && deityBackdrop.image) {
+      deityBg.style.backgroundImage = `url('${deityBackdrop.image}')`;
+      deityBg.style.setProperty("--deity-opacity", String(deityBackdrop.opacity ?? 0.18));
+    }
+
+    document.getElementById("mono-left").textContent = couple.monogramLeft;
+    document.getElementById("mono-right").textContent = couple.monogramRight;
+    document.getElementById("seal-initials").textContent = `${couple.monogramLeft} & ${couple.monogramRight}`;
+    document.getElementById("cover-couple-sub").textContent = `${couple.firstName} & ${couple.secondName}`;
+    document.getElementById("inside-names").textContent = `${couple.firstName} & ${couple.secondName}`;
+
+    const backdrop = document.getElementById("hero-photo-backdrop");
+    if (backdrop && couple.heroBackdropImage) {
+      backdrop.style.backgroundImage = `url('${couple.heroBackdropImage}')`;
+    }
+
+    splitIntoChars(document.getElementById("hero-first"), couple.firstName);
+    splitIntoChars(document.getElementById("hero-second"), couple.secondName);
+    document.getElementById("hero-first-parents").textContent = couple.firstParents;
+    document.getElementById("hero-second-parents").textContent = couple.secondParents;
+    document.getElementById("hero-invite-copy").textContent = couple.heroInviteLine;
+
+    document.getElementById("scroll-day").textContent = date.dayOfWeek;
+    document.getElementById("scroll-date").textContent = `${date.displayDate} ${date.year}`;
+    document.getElementById("scroll-muhurtham").textContent = date.muhurthamLabel;
+    document.getElementById("scroll-venue").textContent = venue.fullAddress;
+
+    // Guest Stay
+    document.getElementById("travel-list").innerHTML = guestGuide.stayInfo
+      .map(
+        (tip) => `
+        <div class="travel-item">
+          <strong>${tip.title}</strong>
+          <p>${tip.detail}</p>
+        </div>`
+      )
+      .join("");
+
+    // Venue & Maps
+    document.getElementById("map-origin-text").textContent = venue.mapStartLabel || "Your Place";
+    document.getElementById("map-dest-text").textContent = venue.shortOriginLabel;
+    document.getElementById("loc-venue-name").textContent = venue.name;
+    document.getElementById("loc-venue-city").textContent = venue.cityLine;
+    document.getElementById("map-card-link").href = venue.mapsUrl;
+    document.getElementById("directions-btn").href = venue.mapsUrl;
+
+    // Closing
+    document.getElementById("closing-quote").textContent = closing.sanskritQuote;
+    document.getElementById("closing-note").textContent = closing.note;
+    document.getElementById("closing-family").textContent = closing.signature;
+
+    // Google Calendar Link
+    const gcalStart = date.isoStart.replace(/[-:]/g, "").replace(/\+.*$/, "");
+    const gcalEnd = date.isoEnd.replace(/[-:]/g, "").replace(/\+.*$/, "");
+    const gcalParams = new URLSearchParams({
+      action: "TEMPLATE",
+      text: date.calendarTitle,
+      dates: `${gcalStart}/${gcalEnd}`,
+      details: date.calendarDescription,
+      location: venue.fullAddress,
+    });
+    document.getElementById("gcal-link").href = `https://calendar.google.com/calendar/render?${gcalParams.toString()}`;
+  }
+
+  // --------------------------------------------------------------------------
+  // Petal / Confetti Celebration Burst Canvas
+  // --------------------------------------------------------------------------
+  const fxCanvas = document.getElementById("fx-canvas");
+  const fxCtx = fxCanvas.getContext("2d");
+  let particles = [];
+  let fxAnimating = false;
+
+  function resizeFx() {
+    fxCanvas.width = window.innerWidth;
+    fxCanvas.height = window.innerHeight;
+  }
+  resizeFx();
+  window.addEventListener("resize", resizeFx);
+
+  function triggerPetalBurst(count = 75) {
+    const colors = THEME_PARTICLES;
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 2.5 + Math.random() * 6.5;
+      particles.push({
+        x: fxCanvas.width * (0.3 + Math.random() * 0.4),
+        y: fxCanvas.height * (0.28 + Math.random() * 0.25),
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 3.5,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.16,
+        color: colors[i % colors.length],
+        alpha: 1,
+      });
+    }
+    if (!fxAnimating) {
+      fxAnimating = true;
+      requestAnimationFrame(stepParticles);
+    }
+  }
+
+  function stepParticles() {
+    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+    particles = particles.filter((p) => p.alpha > 0.03 && p.y < fxCanvas.height + 30);
+
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.14;
+      p.vx *= 0.99;
+      p.rot += p.vrot;
+      p.alpha -= 0.008;
+
+      fxCtx.save();
+      fxCtx.globalAlpha = Math.max(0, p.alpha);
+      fxCtx.translate(p.x, p.y);
+      fxCtx.rotate(p.rot);
+      fxCtx.fillStyle = p.color;
+      fxCtx.beginPath();
+      fxCtx.ellipse(0, 0, p.w / 2, p.h / 2, 0, 0, Math.PI * 2);
+      fxCtx.fill();
+      fxCtx.restore();
+    }
+
+    if (particles.length > 0) {
+      requestAnimationFrame(stepParticles);
+    } else {
+      fxAnimating = false;
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Palace Mandapam Doors Opening & Replay
+  // --------------------------------------------------------------------------
+  const gateStage = document.getElementById("gate-stage");
+  const gateTrigger = document.getElementById("gate-trigger");
+  const openGateBtn = document.getElementById("open-gate-btn");
+  let gateOpened = false;
+
+  function revealCoupleNames() {
+    document.querySelectorAll(".couple-name .char").forEach((ch) => {
+      ch.classList.add("revealed");
+    });
+  }
+
+  // Prevent browser from restoring a middle-of-page scroll position behind the entrance gates
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+
+  function forceScrollTop() {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }
+
+  forceScrollTop();
+
+  function openGate() {
+    if (gateOpened) return;
+    gateOpened = true;
+    forceScrollTop();
+    gateStage.classList.add("opening");
+
+    // Step 1: Doors swing open to reveal "Welcome", then camera glides inside
+    setTimeout(() => {
+      gateStage.classList.add("zoom-out");
+      document.body.classList.remove("locked");
+      document.body.classList.add("invite-opened");
+      forceScrollTop();
+      requestAnimationFrame(forceScrollTop);
+      triggerPetalBurst(85);
+    }, 1150);
+
+    // Step 2: Slowly reveal couple names after stepping inside the Hero
+    setTimeout(() => {
+      revealCoupleNames();
+    }, 1950);
+  }
+
+  function replayGate() {
+    gateOpened = false;
+    document.body.classList.remove("invite-opened");
+    forceScrollTop();
+    document.body.classList.add("locked");
+    gateStage.classList.remove("zoom-out", "opening");
+    document.querySelectorAll(".couple-name .char").forEach((c) => c.classList.remove("revealed"));
+  }
+
+  gateTrigger.addEventListener("click", openGate);
+  openGateBtn.addEventListener("click", openGate);
+  gateTrigger.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openGate();
+    }
+  });
+  document.getElementById("replay-gate-btn").addEventListener("click", replayGate);
+
+  // --------------------------------------------------------------------------
+  // Gift Package Breaking Into Two Halves Reveal & Circular Ring Countdown
+  // --------------------------------------------------------------------------
+  const keepsakeCard = document.getElementById("keepsake-card");
+  const tasselTrigger = document.getElementById("tassel-trigger");
+  let keepsakeOpened = false;
+
+  tasselTrigger.addEventListener("click", () => {
+    if (keepsakeOpened) return;
+    keepsakeOpened = true;
+    tasselTrigger.setAttribute("aria-expanded", "true");
+    keepsakeCard.classList.add("opening");
+    triggerPetalBurst(42);
+    setTimeout(() => {
+      keepsakeCard.classList.add("opened");
+    }, 620);
+  });
+
+  function updateCountdown() {
+    const target = new Date(CFG.date.isoStart).getTime();
+    const diff = target - Date.now();
+    const daysEl = document.getElementById("cd-days");
+    const hrsEl = document.getElementById("cd-hours");
+    const minEl = document.getElementById("cd-mins");
+    const secEl = document.getElementById("cd-secs");
+
+    if (Number.isNaN(target) || diff <= 0) {
+      daysEl.textContent = "00";
+      hrsEl.textContent = "00";
+      minEl.textContent = "00";
+      secEl.textContent = "00";
+      return;
+    }
+
+    const totalSec = Math.floor(diff / 1000);
+    daysEl.textContent = String(Math.floor(totalSec / 86400)).padStart(2, "0");
+    hrsEl.textContent = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, "0");
+    minEl.textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+    secEl.textContent = String(totalSec % 60).padStart(2, "0");
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Real .ics Download
+  document.getElementById("add-calendar-btn").addEventListener("click", () => {
+    const fmt = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//LaahariAkshaya//WeddingInvite//EN",
+      "BEGIN:VEVENT",
+      `UID:laahari-akshaya-2027@wedding`,
+      `DTSTAMP:${fmt(new Date().toISOString())}`,
+      `DTSTART:${fmt(CFG.date.isoStart)}`,
+      `DTEND:${fmt(CFG.date.isoEnd)}`,
+      `SUMMARY:${CFG.date.calendarTitle}`,
+      `DESCRIPTION:${CFG.date.calendarDescription}`,
+      `LOCATION:${CFG.venue.fullAddress}`,
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n");
+
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Laahari-Akshaya-2027-Wedding.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast("Calendar invite downloaded");
+  });
+
+  // --------------------------------------------------------------------------
+  // 3. Wedding Festivities: Pill Tabs + Editorial Showcase Card
+  // --------------------------------------------------------------------------
+  const eventsTabsEl = document.getElementById("events-tabs");
+  const eventsShowcaseEl = document.getElementById("events-showcase");
+  const eventsDotsEl = document.getElementById("events-dots");
+  let activeEventIdx = 0;
+
+  function renderFestivities(index) {
+    const list = CFG.festivities;
+    activeEventIdx = (index + list.length) % list.length;
+    const ev = list[activeEventIdx];
+
+    eventsTabsEl.innerHTML = list
+      .map(
+        (item, idx) => `
+        <button type="button" class="event-pill-tab ${idx === activeEventIdx ? "active" : ""}" role="tab" aria-selected="${idx === activeEventIdx}" data-ev-idx="${idx}">
+          ${item.title.split(" ")[0]}
+        </button>`
+      )
+      .join("");
+
+    eventsShowcaseEl.innerHTML = `
+      <article class="event-editorial-card">
+        <div class="event-banner" style="background-image:url('${ev.bgImage}')">
+          <div class="event-banner-content">
+            <div>
+              <span>${ev.dateLine}</span>
+              <h3>${ev.title}</h3>
+            </div>
+            <div class="event-icon-badge">${ART.createEventIconSVG(ev.icon)}</div>
+          </div>
+        </div>
+        <div class="event-details-body">
+          <div class="event-detail-row">
+            <span>Timing</span>
+            <strong>${ev.timeLine}</strong>
+          </div>
+          <div class="event-detail-row">
+            <span>Venue</span>
+            <strong>${ev.venueLine}</strong>
+          </div>
+          <div class="dress-box">
+            <span class="dress-swatch" style="background:${ev.dressSwatch}"></span>
+            <span>Dress Code: <strong>${ev.dressCode}</strong></span>
+          </div>
+        </div>
+      </article>`;
+
+    eventsDotsEl.innerHTML = list
+      .map((_, idx) => `<button type="button" class="carousel-dot ${idx === activeEventIdx ? "active" : ""}" aria-label="Ceremony ${idx + 1}" data-ev-dot="${idx}"></button>`)
+      .join("");
+
+    eventsTabsEl.querySelectorAll("[data-ev-idx]").forEach((b) => {
+      b.addEventListener("click", () => renderFestivities(Number(b.dataset.evIdx)));
+    });
+    eventsDotsEl.querySelectorAll("[data-ev-dot]").forEach((d) => {
+      d.addEventListener("click", () => renderFestivities(Number(d.dataset.evDot)));
+    });
+  }
+
+  document.getElementById("events-prev").addEventListener("click", () => renderFestivities(activeEventIdx - 1));
+  document.getElementById("events-next").addEventListener("click", () => renderFestivities(activeEventIdx + 1));
+  renderFestivities(0);
+
+  // --------------------------------------------------------------------------
+  // 4. Our Story: Tactile Photo Stack + Filmstrip Thumbnails + Lightbox
+  // --------------------------------------------------------------------------
+  const lightbox = document.getElementById("photo-lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+
+  function openLightbox(photo) {
+    lightboxImg.src = photo.src;
+    lightboxImg.alt = photo.caption;
+    lightboxCaption.textContent = photo.caption;
+    lightbox.hidden = false;
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    lightboxImg.src = "";
+  }
+
+  document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+  });
+
+  const storyShell = document.getElementById("story-carousel");
+  const storyStage = document.getElementById("story-stage");
+  const storyThumbs = document.getElementById("story-thumbs");
+  const storyDots = document.getElementById("story-dots");
+  const photos = CFG.storyPhotos;
+  let activePhotoIdx = 0;
+
+  storyStage.innerHTML = photos
+    .map(
+      (photo, idx) => `
+      <figure class="deck-card" data-photo-idx="${idx}">
+        <div class="story-photo-wrap">
+          <img src="${photo.src}" alt="${photo.caption}" loading="lazy" />
+          <span class="story-badge">0${idx + 1}</span>
+        </div>
+        <figcaption class="story-caption">${photo.caption}</figcaption>
+      </figure>`
+    )
+    .join("");
+
+  storyThumbs.innerHTML = photos
+    .map(
+      (photo, idx) => `
+      <button type="button" class="thumb-btn" data-thumb-idx="${idx}" aria-label="View photo ${idx + 1}">
+        <img src="${photo.src}" alt="" loading="lazy" />
+      </button>`
+    )
+    .join("");
+
+  storyDots.innerHTML = photos
+    .map((_, idx) => `<button type="button" class="carousel-dot" aria-label="Photo ${idx + 1}"></button>`)
+    .join("");
+
+  const deckCards = [...storyStage.children];
+  const thumbBtns = [...storyThumbs.children];
+  const storyDotBtns = [...storyDots.children];
+
+  function updateStoryDeck(index) {
+    const total = photos.length;
+    activePhotoIdx = (index + total) % total;
+
+    const next1 = (activePhotoIdx + 1) % total;
+    const next2 = (activePhotoIdx + 2) % total;
+
+    deckCards.forEach((card, idx) => {
+      card.classList.remove("pos-top", "pos-behind-1", "pos-behind-2", "pos-hidden");
+      if (idx === activePhotoIdx) card.classList.add("pos-top");
+      else if (idx === next1) card.classList.add("pos-behind-1");
+      else if (idx === next2) card.classList.add("pos-behind-2");
+      else card.classList.add("pos-hidden");
+    });
+
+    thumbBtns.forEach((btn, idx) => btn.classList.toggle("active", idx === activePhotoIdx));
+    storyDotBtns.forEach((dot, idx) => dot.classList.toggle("active", idx === activePhotoIdx));
+  }
+
+  let storyStartX = null;
+  let storyDidSwipe = false;
+
+  storyStage.addEventListener("pointerdown", (e) => {
+    storyStartX = e.clientX;
+    storyDidSwipe = false;
+  });
+  storyStage.addEventListener("pointerup", (e) => {
+    if (storyStartX === null) return;
+    const dx = e.clientX - storyStartX;
+    if (Math.abs(dx) > 36) {
+      storyDidSwipe = true;
+      updateStoryDeck(dx < 0 ? activePhotoIdx + 1 : activePhotoIdx - 1);
+    }
+    storyStartX = null;
+  });
+
+  deckCards.forEach((card, idx) => {
+    card.addEventListener("click", () => {
+      if (storyDidSwipe) {
+        storyDidSwipe = false;
+        return;
+      }
+      if (idx === activePhotoIdx) openLightbox(photos[idx]);
+      else updateStoryDeck(idx);
+    });
+  });
+
+  thumbBtns.forEach((btn, idx) => btn.addEventListener("click", () => updateStoryDeck(idx)));
+  storyDotBtns.forEach((dot, idx) => dot.addEventListener("click", () => updateStoryDeck(idx)));
+  document.getElementById("story-prev").addEventListener("click", () => updateStoryDeck(activePhotoIdx - 1));
+  document.getElementById("story-next").addEventListener("click", () => updateStoryDeck(activePhotoIdx + 1));
+  storyShell.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") updateStoryDeck(activePhotoIdx - 1);
+    if (e.key === "ArrowRight") updateStoryDeck(activePhotoIdx + 1);
+  });
+  updateStoryDeck(0);
+
+  // --------------------------------------------------------------------------
+  // Copy Address, Share & Akshata Shower
+  // --------------------------------------------------------------------------
+  async function copyText(text, successMsg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(successMsg);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast(successMsg);
+    }
+  }
+
+  document.getElementById("copy-address-btn").addEventListener("click", () => {
+    copyText(CFG.venue.fullAddress, "Venue address copied!");
+  });
+
+  async function shareInvitation() {
+    const shareData = {
+      title: `${CFG.couple.firstName} & ${CFG.couple.secondName} — Wedding Invitation`,
+      text: `You are warmly invited to the wedding of ${CFG.couple.firstName} & ${CFG.couple.secondName}!`,
+      url: window.location.href,
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (err) {
+        if (err.name === "AbortError") return;
+      }
+    }
+    copyText(window.location.href, "Invitation link copied to share!");
+  }
+
+  document.getElementById("share-top-btn").addEventListener("click", shareInvitation);
+  document.getElementById("share-bottom-btn").addEventListener("click", shareInvitation);
+
+  const AKSHATA_KEY = "akshaya_laahari_akshata_count";
+  const akshataCountEl = document.getElementById("akshata-count");
+  let akshataCount = 108;
+  try {
+    const stored = parseInt(localStorage.getItem(AKSHATA_KEY) || "108", 10);
+    if (!Number.isNaN(stored) && stored >= 108) akshataCount = stored;
+  } catch {
+    // ignore storage errors
+  }
+  akshataCountEl.textContent = String(akshataCount);
+
+  function showerAkshataBlessing() {
+    akshataCount += 1;
+    akshataCountEl.textContent = String(akshataCount);
+    try {
+      localStorage.setItem(AKSHATA_KEY, String(akshataCount));
+    } catch {
+      // ignore storage errors
+    }
+    triggerPetalBurst(65);
+    showToast(`Blessings & Akshata showered upon ${CFG.couple.firstName} & ${CFG.couple.secondName}!`);
+  }
+
+  document.getElementById("hero-akshata-btn").addEventListener("click", showerAkshataBlessing);
+  document.getElementById("closing-akshata-btn").addEventListener("click", showerAkshataBlessing);
+
+  // --------------------------------------------------------------------------
+  // Ambient Music / Soft Indian Pentatonic Chime
+  // --------------------------------------------------------------------------
+  const musicBtn = document.getElementById("music-toggle");
+  let isPlaying = false;
+  let audioEl = null;
+  let audioCtx = null;
+  let chimeInterval = null;
+
+  function playAmbientNote(freq, duration = 2.2) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.18);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.05);
+  }
+
+  function startChime() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+
+    const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
+    let step = 0;
+    playAmbientNote(notes[0]);
+    chimeInterval = setInterval(() => {
+      const freq = notes[(step * 2 + (step % 3)) % notes.length];
+      playAmbientNote(freq);
+      step++;
+    }, 1150);
+  }
+
+  function stopAudio() {
+    if (audioEl) audioEl.pause();
+    if (chimeInterval) {
+      clearInterval(chimeInterval);
+      chimeInterval = null;
+    }
+    isPlaying = false;
+    musicBtn.classList.remove("playing");
+  }
+
+  musicBtn.addEventListener("click", () => {
+    if (isPlaying) {
+      stopAudio();
+      return;
+    }
+
+    if (CFG.audio.customTrackUrl) {
+      if (!audioEl) {
+        audioEl = new Audio(CFG.audio.customTrackUrl);
+        audioEl.loop = true;
+      }
+      audioEl.play().catch(() => startChime());
+    } else {
+      startChime();
+    }
+    isPlaying = true;
+    musicBtn.classList.add("playing");
+  });
+
+  // --------------------------------------------------------------------------
+  // Multilingual Switching (EN / Telugu / Kannada)
+  // --------------------------------------------------------------------------
+  function applyLanguage(langCode) {
+    const dict = I18N[langCode] || I18N.en;
+    document.body.classList.remove("lang-te", "lang-kn");
+    if (langCode === "te") document.body.classList.add("lang-te");
+    if (langCode === "kn") document.body.classList.add("lang-kn");
+
+    document.title = dict.pageTitle;
+    document.getElementById("lang-label").textContent = dict.nextLabel;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n;
+      if (dict[key]) el.textContent = dict[key];
+    });
+  }
+
+  document.getElementById("lang-toggle").addEventListener("click", () => {
+    currentLangIndex = (currentLangIndex + 1) % LANG_ORDER.length;
+    applyLanguage(LANG_ORDER[currentLangIndex]);
+  });
+
+  // --------------------------------------------------------------------------
+  // Scroll Reveal & Active Bottom Nav Highlight
+  // --------------------------------------------------------------------------
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+  );
+
+  document.querySelectorAll(".reveal-soft").forEach((sec) => revealObserver.observe(sec));
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 120) {
+        document.querySelectorAll(".reveal-soft").forEach((sec) => sec.classList.add("in-view"));
+      }
+    },
+    { passive: true }
+  );
+
+  const navLinks = document.querySelectorAll(".bottom-nav a, .scroll-cue");
+  navLinks.forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const href = link.getAttribute("href");
+      if (href && href.startsWith("#")) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
+  });
+
+  const bottomNavLinks = document.querySelectorAll(".bottom-nav a");
+  const navObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          bottomNavLinks.forEach((a) => a.classList.toggle("active", a.dataset.nav === id));
+        }
+      });
+    },
+    { threshold: 0.4 }
+  );
+
+  ["hero-section", "save-date-section", "festivities-section", "story-section", "location-section"].forEach(
+    (id) => {
+      const el = document.getElementById(id);
+      if (el) navObserver.observe(el);
+    }
+  );
+
+  // Initialize
+  hydrateDecor();
+  hydrateContent();
+  applyLanguage("en");
+})();

@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000">
+  <defs>
+    <radialGradient id="aura" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#f5df9d" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#e3bc68" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#e3bc68" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2d68a"/>
+      <stop offset="50%" stop-color="#c99a3e"/>
+      <stop offset="100%" stop-color="#8b621c"/>
+    </linearGradient>
+    <linearGradient id="swamyTone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b3d38"/>
+      <stop offset="100%" stop-color="#13221e"/>
+    </linearGradient>
+    <linearGradient id="ammaTone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b67d52"/>
+      <stop offset="100%" stop-color="#8b5531"/>
+    </linearGradient>
+    <linearGradient id="sariGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c44b68"/>
+      <stop offset="100%" stop-color="#7f2039"/>
+    </linearGradient>
+    <linearGradient id="dhotiGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#efc86d"/>
+      <stop offset="100%" stop-color="#be8626"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft Temple Aura -->
+  <circle cx="450" cy="460" r="430" fill="url(#aura)"/>
+
+  <!-- Tirumala Temple Prabhavali (Ornate Outer Arch) -->
+  <g fill="none" stroke="url(#goldGrad)">
+    <path d="M125 885 L125 430 C125 215 265 95 450 75 C635 95 775 215 775 430 L775 885" stroke-width="6" opacity="0.85"/>
+    <path d="M148 885 L148 438 C148 240 278 122 450 104 C622 122 752 240 752 438 L752 885" stroke-width="2.5" stroke-dasharray="10 6" opacity="0.72"/>
+    <!-- Kirtimukha / Kalasha Crest at Top -->
+    <path d="M420 78 Q450 32 480 78 Z" fill="url(#goldGrad)" stroke-width="2"/>
+    <circle cx="450" cy="40" r="9" fill="url(#goldGrad)"/>
+    <!-- Temple Pillars -->
+    <rect x="108" y="430" width="32" height="455" rx="6" fill="url(#goldGrad)" opacity="0.25" stroke-width="2"/>
+    <rect x="760" y="430" width="32" height="455" rx="6" fill="url(#goldGrad)" opacity="0.25" stroke-width="2"/>
+  </g>
+
+  <!-- Sacred Lotus Pedestal Base -->
+  <g transform="translate(450 865)">
+    <ellipse cx="0" cy="18" rx="285" ry="26" fill="url(#goldGrad)" opacity="0.55"/>
+    <path d="M-255 10 Q-200 -24 -145 10 Q-95 -28 -45 10 Q0 -30 45 10 Q95 -28 145 10 Q200 -24 255 10 Z" fill="#d97f96" opacity="0.7" stroke="url(#goldGrad)" stroke-width="2"/>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- LORD SRI VENKATESWARA SWAMY (Left-Center)                           -->
+  <!-- =================================================================== -->
+  <g id="sri-venkateswara" transform="translate(325 485)">
+    <!-- Sacred Halo -->
+    <circle cx="0" cy="-210" r="82" fill="none" stroke="url(#goldGrad)" stroke-width="3" opacity="0.75"/>
+    <circle cx="0" cy="-210" r="70" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.65"/>
+
+    <!-- Upper Left Hand holding Shankha (Conch) -->
+    <path d="M-42 -125 C-92 -135 -112 -172 -102 -214" fill="none" stroke="url(#swamyTone)" stroke-width="16" stroke-linecap="round"/>
+    <g transform="translate(-105 -236) rotate(-14)">
+      <ellipse cx="0" cy="0" rx="16" ry="24" fill="#fbf6eb" stroke="url(#goldGrad)" stroke-width="2.5"/>
+      <path d="M-8 -8 Q0 -2 8 -8 M-10 4 Q0 10 10 4" fill="none" stroke="#c99a3e" stroke-width="1.6"/>
+      <path d="M-5 -24 L0 -35 L5 -24 Z" fill="url(#goldGrad)"/>
+    </g>
+
+    <!-- Upper Right Hand holding Sudarshana Chakra (Discus) -->
+    <path d="M42 -125 C92 -135 112 -172 102 -214" fill="none" stroke="url(#swamyTone)" stroke-width="16" stroke-linecap="round"/>
+    <g transform="translate(105 -236)">
+      <circle cx="0" cy="0" r="23" fill="none" stroke="url(#goldGrad)" stroke-width="4"/>
+      <circle cx="0" cy="0" r="9" fill="url(#goldGrad)"/>
+      <path d="M0 -28 L0 28 M-28 0 L28 0 M-20 -20 L20 20 M-20 20 L20 -20" stroke="url(#goldGrad)" stroke-width="2.2"/>
+    </g>
+
+    <!-- Torso & Peethambaram Dhoti -->
+    <path d="M-46 -138 L46 -138 L58 -15 L-58 -15 Z" fill="url(#swamyTone)"/>
+    <!-- Golden Yagnopavita (Sacred Thread) & Necklaces -->
+    <path d="M-32 -136 Q0 -88 32 -136" fill="none" stroke="url(#goldGrad)" stroke-width="5"/>
+    <path d="M-38 -134 Q0 -62 38 -134" fill="none" stroke="url(#goldGrad)" stroke-width="4.5"/>
+    <path d="M-28 -134 C-10 -80 18 -45 48 -18" fill="none" stroke="#f4dd99" stroke-width="3.2"/>
+
+    <!-- Silk Peethambaram Lower Garment -->
+    <path d="M-58 -15 L58 -15 L72 340 L-72 340 Z" fill="url(#dhotiGrad)"/>
+    <path d="M-26 -15 L-18 340 M0 -15 L0 340 M26 -15 L18 340" stroke="#8b5a14" stroke-width="2" opacity="0.45"/>
+    <!-- Waistband (Vaddanam) -->
+    <rect x="-58" y="-22" width="116" height="18" rx="6" fill="url(#goldGrad)"/>
+
+    <!-- Vaijayanti Garland (Lotus & Tulsi Mala) -->
+    <path d="M-40 -128 C-56 -20 -46 160 0 218 C46 160 56 -20 40 -128" fill="none" stroke="#2d7a4f" stroke-width="11" stroke-linecap="round" opacity="0.88"/>
+    <path d="M-40 -128 C-56 -20 -46 160 0 218 C46 160 56 -20 40 -128" fill="none" stroke="#f5c7d4" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>
+
+    <!-- Lower Blessing Hands (Varada & Katyavalambita) -->
+    <path d="M-46 -125 C-72 -75 -76 -15 -56 32" fill="none" stroke="url(#swamyTone)" stroke-width="17" stroke-linecap="round"/>
+    <circle cx="-55" cy="38" r="11" fill="url(#swamyTone)" stroke="url(#goldGrad)" stroke-width="2"/>
+    <path d="M46 -125 C76 -75 78 -15 60 36" fill="none" stroke="url(#swamyTone)" stroke-width="17" stroke-linecap="round"/>
+    <circle cx="58" cy="42" r="11" fill="url(#swamyTone)" stroke="url(#goldGrad)" stroke-width="2"/>
+
+    <!-- Head, Ears & Makara Kundalas -->
+    <ellipse cx="-32" cy="-205" rx="7" ry="13" fill="url(#goldGrad)"/>
+    <ellipse cx="32" cy="-205" rx="7" ry="13" fill="url(#goldGrad)"/>
+    <ellipse cx="0" cy="-206" rx="30" ry="36" fill="url(#swamyTone)"/>
+
+    <!-- Iconic White & Vermilion Tirunamam -->
+    <path d="M-12 -232 L-10 -202 Q0 -194 10 -202 L12 -232" fill="none" stroke="#fbf7ef" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="0" y1="-230" x2="0" y2="-202" stroke="#c82838" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Serene Eyes -->
+    <path d="M-17 -198 Q-11 -202 -5 -198 M5 -198 Q11 -202 17 -198" fill="none" stroke="#f5df9d" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Tall Ratna Kirita (Temple Crown) -->
+    <path d="M-32 -232 L-22 -315 Q0 -348 22 -315 L32 -232 Z" fill="url(#goldGrad)"/>
+    <path d="M-28 -254 L28 -254 M-24 -280 L24 -280 M-18 -304 L18 -304" stroke="#704a10" stroke-width="2" opacity="0.6"/>
+    <circle cx="0" cy="-340" r="8" fill="url(#goldGrad)"/>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- SRI PADMAVATHI AMMAVARU (Right-Center)                              -->
+  <!-- =================================================================== -->
+  <g id="sri-padmavathi" transform="translate(585 520)">
+    <!-- Sacred Halo -->
+    <circle cx="0" cy="-200" r="74" fill="none" stroke="url(#goldGrad)" stroke-width="2.8" opacity="0.75"/>
+    <circle cx="0" cy="-200" r="62" fill="none" stroke="url(#goldGrad)" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.6"/>
+
+    <!-- Upper Hands Holding Blooming Pink Lotuses -->
+    <path d="M-36 -115 C-78 -125 -94 -158 -86 -192" fill="none" stroke="url(#ammaTone)" stroke-width="13" stroke-linecap="round"/>
+    <g transform="translate(-88 -212)">
+      <path d="M0 12 C-12 4 -15 -10 -7 -16 C-2 -10 0 -2 0 12 Z" fill="#f3a6be"/>
+      <path d="M0 12 C12 4 15 -10 7 -16 C2 -10 0 -2 0 12 Z" fill="#f3a6be"/>
+      <path d="M0 12 C-6 2 -5 -14 0 -22 C5 -14 6 2 0 12 Z" fill="#d95c84"/>
+    </g>
+
+    <path d="M36 -115 C78 -125 94 -158 86 -192" fill="none" stroke="url(#ammaTone)" stroke-width="13" stroke-linecap="round"/>
+    <g transform="translate(88 -212)">
+      <path d="M0 12 C-12 4 -15 -10 -7 -16 C-2 -10 0 -2 0 12 Z" fill="#f3a6be"/>
+      <path d="M0 12 C12 4 15 -10 7 -16 C2 -10 0 -2 0 12 Z" fill="#f3a6be"/>
+      <path d="M0 12 C-6 2 -5 -14 0 -22 C5 -14 6 2 0 12 Z" fill="#d95c84"/>
+    </g>
+
+    <!-- Kanjeevaram Silk Blouse & Sari Drape -->
+    <path d="M-38 -130 L38 -130 L48 -20 L-48 -20 Z" fill="url(#sariGrad)"/>
+    <path d="M-48 -20 L48 -20 L68 305 L-68 305 Z" fill="url(#sariGrad)"/>
+    <!-- Gold Zari Sari Borders & Pallu -->
+    <path d="M-36 -130 L38 -20 L38 305" fill="none" stroke="url(#goldGrad)" stroke-width="5" opacity="0.82"/>
+    <rect x="-68" y="284" width="136" height="21" fill="url(#goldGrad)" opacity="0.82"/>
+    <rect x="-48" y="-24" width="96" height="15" rx="5" fill="url(#goldGrad)"/>
+
+    <!-- Temple Jewelry & Floral Garland -->
+    <path d="M-28 -128 Q0 -88 28 -128" fill="none" stroke="url(#goldGrad)" stroke-width="4.5"/>
+    <path d="M-34 -124 C-46 -18 -36 135 0 185 C36 135 46 -18 34 -124" fill="none" stroke="#f7c4d4" stroke-width="9" stroke-linecap="round" opacity="0.9"/>
+    <path d="M-34 -124 C-46 -18 -36 135 0 185 C36 135 46 -18 34 -124" fill="none" stroke="#2d7a4f" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>
+
+    <!-- Lower Abhaya & Varada Hands -->
+    <path d="M-38 -118 C-62 -72 -62 -16 -46 24" fill="none" stroke="url(#ammaTone)" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="-46" cy="28" r="9.5" fill="url(#ammaTone)" stroke="url(#goldGrad)" stroke-width="2"/>
+    <path d="M38 -118 C62 -72 62 -16 46 24" fill="none" stroke="url(#ammaTone)" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="46" cy="28" r="9.5" fill="url(#ammaTone)" stroke="url(#goldGrad)" stroke-width="2"/>
+
+    <!-- Face, Jhumkas & Kumkuma Tilak -->
+    <circle cx="-29" cy="-190" r="8" fill="url(#goldGrad)"/>
+    <circle cx="29" cy="-190" r="8" fill="url(#goldGrad)"/>
+    <ellipse cx="0" cy="-196" rx="26" ry="31" fill="url(#ammaTone)"/>
+    <circle cx="0" cy="-210" r="3.4" fill="#c82838"/>
+    <path d="M-14 -192 Q-9 -196 -4 -192 M4 -192 Q9 -196 14 -192" fill="none" stroke="#2d140e" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Devi Makuta Crown -->
+    <path d="M-27 -220 L-18 -290 Q0 -318 18 -290 L27 -220 Z" fill="url(#goldGrad)"/>
+    <path d="M-22 -242 L22 -242 M-18 -266 L18 -266" stroke="#704a10" stroke-width="1.8" opacity="0.6"/>
+    <circle cx="0" cy="-312" r="6.5" fill="url(#goldGrad)"/>
+  </g>
+</svg>

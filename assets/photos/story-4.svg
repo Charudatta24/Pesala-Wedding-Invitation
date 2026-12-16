@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf1e1"/>
+      <stop offset="100%" stop-color="#f0d7ac"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#g)"/>
+  <rect x="28" y="28" width="544" height="664" rx="24" fill="none" stroke="#c9a25e" stroke-width="1.5" opacity="0.45"/>
+  
+        <circle cx="300" cy="300" r="115" fill="#f5bd6e" opacity="0.42"/>
+        <path d="M80 455 Q300 415 520 455 L520 620 L80 620 Z" fill="#0f3d34" opacity="0.14"/>
+        <circle cx="268" cy="370" r="24" fill="#0f3d34" opacity="0.32"/>
+        <circle cx="332" cy="382" r="22" fill="#0f3d34" opacity="0.38"/>
+        <path d="M238 455 L245 405 Q268 395 290 405 L298 455 Z" fill="#0f3d34" opacity="0.32"/>
+        <path d="M304 455 L312 415 Q332 405 352 415 L365 455 Z" fill="#0f3d34" opacity="0.38"/>
+        
+  <text x="300" y="545" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="600" fill="#0f3d34">Golden Hour</text>
+  <text x="300" y="585" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="3" fill="#0f3d34" opacity="0.72">WALK BESIDE ME</text>
+  <rect x="195" y="618" width="210" height="32" rx="16" fill="#ffffff" fill-opacity="0.58" stroke="#c9a25e" stroke-opacity="0.45"/>
+  <text x="300" y="639" text-anchor="middle" font-family="sans-serif" font-size="12" letter-spacing="1.5" fill="#0f3d34" opacity="0.78">PHOTO 4 PLACEHOLDER</text>
+</svg>

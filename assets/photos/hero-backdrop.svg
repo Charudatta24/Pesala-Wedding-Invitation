@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6f1e6"/>
+      <stop offset="50%" stop-color="#e4ede7"/>
+      <stop offset="100%" stop-color="#d5e3db"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="32%" r="45%">
+      <stop offset="0%" stop-color="#fffaf0" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#f2dfb8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#d5e3db" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1200" fill="url(#sky)"/>
+  <circle cx="400" cy="380" r="360" fill="url(#sun)"/>
+  <!-- Temple Arch Silhouette -->
+  <path d="M120 1200 L120 460 Q120 200 400 130 Q680 200 680 460 L680 1200 Z" fill="none" stroke="#c99e48" stroke-width="4" opacity="0.38"/>
+  <!-- Soft Botanical & Lotus Foliage -->
+  <g fill="#2b6f5b" opacity="0.25">
+    <ellipse cx="140" cy="300" rx="110" ry="45" transform="rotate(-25 140 300)"/>
+    <ellipse cx="660" cy="340" rx="120" ry="48" transform="rotate(28 660 340)"/>
+    <ellipse cx="170" cy="960" rx="130" ry="50" transform="rotate(20 170 960)"/>
+    <ellipse cx="640" cy="940" rx="130" ry="50" transform="rotate(-22 640 940)"/>
+  </g>
+  <!-- Romantic Couple Silhouette -->
+  <g fill="#1c5245" opacity="0.24">
+    <circle cx="335" cy="590" r="44"/>
+    <path d="M275 940 L288 670 Q292 642 335 642 Q378 642 384 670 L398 940 Z"/>
+    <circle cx="458" cy="612" r="40"/>
+    <path d="M398 940 L416 680 Q422 656 458 656 Q494 656 502 685 L540 940 Z"/>
+    <path d="M375 745 Q400 765 425 748" fill="none" stroke="#1c5245" stroke-width="14" stroke-linecap="round"/>
+  </g>
+</svg>
