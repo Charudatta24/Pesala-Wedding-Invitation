@@ -89,38 +89,52 @@
       </div>
 
       <div class="gate-doors-scene" id="gate-trigger" tabindex="0" role="button" aria-label="Tap the golden seal to open the wedding gates">
-        <!-- Inner Sanctum Preview (ml5 reveal when doors open) -->
-        <div class="gate-inner-glow">
-          <div class="gate-welcome-stack">
-            <p class="inside-mantra" data-i18n="mantra">॥ Sri Ganeshaya Namah ॥</p>
-            <p class="inside-welcome" id="inside-welcome" data-i18n="gateWelcome">Welcome</p>
-            <p class="inside-names ml5" id="inside-names">
-              <span class="text-wrapper">
-                <span class="line line1"></span>
-                <span class="letters letters-left" id="inside-first-name">Laahari</span>
-                <span class="letters ampersand">&amp;</span>
-                <span class="letters letters-right" id="inside-second-name">Akshaya</span>
-                <span class="line line2"></span>
-              </span>
-            </p>
+        <div class="gate-doors-viewport">
+          <!-- Inner Sanctum Preview (ml5 reveal when doors open) -->
+          <div class="gate-inner-glow">
+            <div class="sanctum-shadow-veil" aria-hidden="true"></div>
+            <div class="gate-welcome-stack">
+              <p class="inside-mantra" data-i18n="mantra">॥ Sri Ganeshaya Namah ॥</p>
+              <p class="inside-welcome" id="inside-welcome" data-i18n="gateWelcome">Welcome</p>
+              <p class="inside-names ml5" id="inside-names">
+                <span class="text-wrapper">
+                  <span class="line line1"></span>
+                  <span class="letters letters-left" id="inside-first-name">Laahari</span>
+                  <span class="letters ampersand">&amp;</span>
+                  <span class="letters letters-right" id="inside-second-name">Akshaya</span>
+                  <span class="line line2"></span>
+                </span>
+              </p>
+            </div>
           </div>
-        </div>
 
-        <!-- Left Carved Temple Door -->
-        <div class="gate-door gate-door-left">
-          <div class="door-carving">
-            <span class="door-arch-line"></span>
-            <span class="door-lotus-mark" data-lotus="lotus"></span>
-            <span class="door-monogram-half" id="mono-left">L</span>
+          <!-- Warm Light Beam Through Center Seam as Doors Unlatch -->
+          <div class="door-seam-light" aria-hidden="true"></div>
+
+          <!-- Left Carved Temple Door -->
+          <div class="gate-door gate-door-left">
+            <div class="door-hinge door-hinge-top" aria-hidden="true"></div>
+            <div class="door-hinge door-hinge-bottom" aria-hidden="true"></div>
+            <div class="door-carving">
+              <span class="door-arch-line"></span>
+              <span class="door-lotus-mark" data-lotus="lotus"></span>
+              <span class="door-monogram-half" id="mono-left">L</span>
+            </div>
+            <span class="door-handle door-handle-left" aria-hidden="true"></span>
+            <span class="door-depth-shade" aria-hidden="true"></span>
           </div>
-        </div>
 
-        <!-- Right Carved Temple Door -->
-        <div class="gate-door gate-door-right">
-          <div class="door-carving">
-            <span class="door-arch-line"></span>
-            <span class="door-lotus-mark" data-lotus="lotus"></span>
-            <span class="door-monogram-half" id="mono-right">A</span>
+          <!-- Right Carved Temple Door -->
+          <div class="gate-door gate-door-right">
+            <div class="door-hinge door-hinge-top" aria-hidden="true"></div>
+            <div class="door-hinge door-hinge-bottom" aria-hidden="true"></div>
+            <div class="door-carving">
+              <span class="door-arch-line"></span>
+              <span class="door-lotus-mark" data-lotus="lotus"></span>
+              <span class="door-monogram-half" id="mono-right">A</span>
+            </div>
+            <span class="door-handle door-handle-right" aria-hidden="true"></span>
+            <span class="door-depth-shade" aria-hidden="true"></span>
           </div>
         </div>
 

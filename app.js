@@ -571,13 +571,19 @@
     if (gateOpened) return;
     gateOpened = true;
     forceScrollTop();
-    gateStage.classList.add("opening");
+    gateStage.classList.add("unlatching");
     startMusic();
 
-    // Start ml5 horizontal line + outward name reveal right as the doors part
-    setTimeout(runGateMl5Animation, 180);
+    // Step 1: After seal unlatches & center seam light peeks through, swing doors realistically inward
+    setTimeout(() => {
+      gateStage.classList.remove("unlatching");
+      gateStage.classList.add("opening");
+    }, 240);
 
-    // After ml5 text reveals and holds, gently fade out gates and reveal inside matter slowly
+    // Step 2: Start ml5 horizontal line + outward name reveal inside the illuminated sanctum
+    setTimeout(runGateMl5Animation, 480);
+
+    // Step 3: Glide smoothly through the open palace doorway into the main invitation
     setTimeout(() => {
       gateStage.classList.add("zoom-out");
       document.body.classList.remove("locked");
@@ -588,12 +594,12 @@
         playHeroMl3();
         if (onInviteOpenedScrollInit) onInviteOpenedScrollInit();
       });
-    }, 2550);
+    }, 2900);
 
-    // Gentle petal burst after inside content begins fading in
+    // Step 4: Gentle petal burst after inside content begins fading in
     setTimeout(() => {
       triggerPetalBurst(42);
-    }, 3050);
+    }, 3400);
   }
 
   gateTrigger.addEventListener("click", openGate);
