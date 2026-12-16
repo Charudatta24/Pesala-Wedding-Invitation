@@ -40,8 +40,6 @@
       tapMaps: "TAP TO OPEN MAPS",
       getDirections: "GET DIRECTIONS",
       copyAddress: "COPY ADDRESS",
-      shareInvite: "SHARE INVITATION",
-      replayCover: "REPLAY ENTRANCE",
       navHome: "Home",
       navDate: "Date",
       navEvents: "Events",
@@ -80,8 +78,6 @@
       tapMaps: "మ్యాప్స్ తెరవడానికి నొక్కండి",
       getDirections: "దారి చూడండి",
       copyAddress: "చిరునామా కాపీ",
-      shareInvite: "ఆహ్వానాన్ని పంచండి",
-      replayCover: "మళ్లీ చూడండి",
       navHome: "హోమ్",
       navDate: "తేదీ",
       navEvents: "వేడుకలు",
@@ -120,8 +116,6 @@
       tapMaps: "ಮ್ಯಾಪ್ಸ್ ತೆರೆಯಲು ಸ್ಪರ್ಶಿಸಿ",
       getDirections: "ಮಾರ್ಗ ನೋಡಿ",
       copyAddress: "ವಿಳಾಸ ಕಾಪಿ ಮಾಡಿ",
-      shareInvite: "ಆಮಂತ್ರಣ ಹಂಚಿಕೊಳ್ಳಿ",
-      replayCover: "ಪ್ರವೇಶ ಮತ್ತೆ ನೋಡಿ",
       navHome: "ಮುಖಪುಟ",
       navDate: "ದಿನಾಂಕ",
       navEvents: "ಕಾರ್ಯಕ್ರಮ",
@@ -374,15 +368,6 @@
     }, 1950);
   }
 
-  function replayGate() {
-    gateOpened = false;
-    document.body.classList.remove("invite-opened");
-    forceScrollTop();
-    document.body.classList.add("locked");
-    gateStage.classList.remove("zoom-out", "opening");
-    document.querySelectorAll(".couple-name .char").forEach((c) => c.classList.remove("revealed"));
-  }
-
   gateTrigger.addEventListener("click", openGate);
   openGateBtn.addEventListener("click", openGate);
   gateTrigger.addEventListener("keydown", (e) => {
@@ -391,7 +376,6 @@
       openGate();
     }
   });
-  document.getElementById("replay-gate-btn").addEventListener("click", replayGate);
 
   // --------------------------------------------------------------------------
   // Gift Package Breaking Into Two Halves Reveal & Circular Ring Countdown
@@ -561,7 +545,6 @@
 
   const storyShell = document.getElementById("story-carousel");
   const storyStage = document.getElementById("story-stage");
-  const storyThumbs = document.getElementById("story-thumbs");
   const storyDots = document.getElementById("story-dots");
   const photos = CFG.storyPhotos;
   let activePhotoIdx = 0;
@@ -579,21 +562,11 @@
     )
     .join("");
 
-  storyThumbs.innerHTML = photos
-    .map(
-      (photo, idx) => `
-      <button type="button" class="thumb-btn" data-thumb-idx="${idx}" aria-label="View photo ${idx + 1}">
-        <img src="${photo.src}" alt="" loading="lazy" />
-      </button>`
-    )
-    .join("");
-
   storyDots.innerHTML = photos
     .map((_, idx) => `<button type="button" class="carousel-dot" aria-label="Photo ${idx + 1}"></button>`)
     .join("");
 
   const deckCards = [...storyStage.children];
-  const thumbBtns = [...storyThumbs.children];
   const storyDotBtns = [...storyDots.children];
 
   function updateStoryDeck(index) {
@@ -611,7 +584,6 @@
       else card.classList.add("pos-hidden");
     });
 
-    thumbBtns.forEach((btn, idx) => btn.classList.toggle("active", idx === activePhotoIdx));
     storyDotBtns.forEach((dot, idx) => dot.classList.toggle("active", idx === activePhotoIdx));
   }
 
@@ -643,7 +615,6 @@
     });
   });
 
-  thumbBtns.forEach((btn, idx) => btn.addEventListener("click", () => updateStoryDeck(idx)));
   storyDotBtns.forEach((dot, idx) => dot.addEventListener("click", () => updateStoryDeck(idx)));
   document.getElementById("story-prev").addEventListener("click", () => updateStoryDeck(activePhotoIdx - 1));
   document.getElementById("story-next").addEventListener("click", () => updateStoryDeck(activePhotoIdx + 1));
@@ -695,7 +666,6 @@
   }
 
   document.getElementById("share-top-btn").addEventListener("click", shareInvitation);
-  document.getElementById("share-bottom-btn").addEventListener("click", shareInvitation);
 
   const AKSHATA_KEY = "akshaya_laahari_akshata_count";
   const akshataCountEl = document.getElementById("akshata-count");
@@ -721,7 +691,6 @@
   }
 
   document.getElementById("hero-akshata-btn").addEventListener("click", showerAkshataBlessing);
-  document.getElementById("closing-akshata-btn").addEventListener("click", showerAkshataBlessing);
 
   // --------------------------------------------------------------------------
   // Ambient Music / Soft Indian Pentatonic Chime

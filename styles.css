@@ -45,10 +45,13 @@ body.lang-kn {
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
   min-height: 100vh;
+  max-width: 100%;
   font-family: var(--font-body);
   color: var(--ink);
   background: var(--body-bg);
@@ -232,8 +235,9 @@ body.invite-opened .post-open-control {
 
 .gate-doors-scene {
   position: relative;
-  width: min(82vw, 326px);
-  height: min(106vw, 412px);
+  width: min(80vw, 312px);
+  height: min(98vw, 386px);
+  max-height: 58dvh;
   border-radius: 165px 165px 18px 18px;
   padding: 8px;
   border: 2px solid var(--gold);
@@ -1125,8 +1129,8 @@ body.invite-opened .couple-name .char.revealed {
 }
 
 .ring-circle {
-  width: 58px;
-  height: 58px;
+  width: clamp(48px, 13.5vw, 58px);
+  height: clamp(48px, 13.5vw, 58px);
   border-radius: 50%;
   border: 1.8px solid var(--gold);
   background: rgba(255, 252, 245, 0.62);
@@ -1138,7 +1142,7 @@ body.invite-opened .couple-name .char.revealed {
 
 .ring-circle strong {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: clamp(18px, 5vw, 22px);
   font-weight: 700;
   color: var(--primary);
 }
@@ -1351,11 +1355,12 @@ body.invite-opened .couple-name .char.revealed {
 .deck-shell {
   outline: none;
   user-select: none;
+  overflow: hidden;
 }
 
 .deck-stage {
   position: relative;
-  height: 388px;
+  height: 382px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1364,8 +1369,8 @@ body.invite-opened .couple-name .char.revealed {
 
 .deck-card {
   position: absolute;
-  width: 268px;
-  height: 364px;
+  width: min(74vw, 268px);
+  height: 360px;
   border-radius: 20px;
   background: #fffdf8;
   border: 1.3px solid rgba(201, 158, 72, 0.65);
@@ -1385,13 +1390,13 @@ body.invite-opened .couple-name .char.revealed {
 }
 
 .deck-card.pos-behind-1 {
-  transform: translate3d(18px, 10px, 0) rotate(4.5deg) scale(0.95);
+  transform: translate3d(14px, 9px, 0) rotate(4deg) scale(0.95);
   opacity: 0.88;
   z-index: 3;
 }
 
 .deck-card.pos-behind-2 {
-  transform: translate3d(-18px, 14px, 0) rotate(-4.5deg) scale(0.91);
+  transform: translate3d(-14px, 13px, 0) rotate(-4deg) scale(0.91);
   opacity: 0.72;
   z-index: 2;
 }
@@ -1442,41 +1447,6 @@ body.invite-opened .couple-name .char.revealed {
   color: var(--primary);
   text-align: center;
   padding-top: 8px;
-}
-
-.filmstrip-thumbs {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 14px;
-  flex-wrap: wrap;
-}
-
-.thumb-btn {
-  width: 40px;
-  height: 46px;
-  padding: 2px;
-  border-radius: 8px;
-  border: 1.5px solid transparent;
-  background: #fffdf8;
-  cursor: pointer;
-  overflow: hidden;
-  opacity: 0.62;
-  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
-}
-
-.thumb-btn img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 5px;
-  display: block;
-}
-
-.thumb-btn.active {
-  opacity: 1;
-  border-color: var(--primary);
-  transform: translateY(-2px);
 }
 
 /* Carousel Controls */
@@ -1580,7 +1550,6 @@ body.invite-opened .couple-name .char.revealed {
 .closing-quote { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--gold-dark); line-height: 1.45; }
 .closing-note { font-size: 13px; line-height: 1.65; color: var(--ink-muted); max-width: 310px; }
 .closing-family { font-family: var(--font-display); font-style: italic; font-size: 21px; color: var(--primary); }
-.closing-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
 
 .bottom-nav {
   position: fixed;
@@ -1633,13 +1602,38 @@ body.invite-opened .bottom-nav { transform: translateX(-50%) translateY(0); }
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-@media (max-width: 390px) {
-  .theme-switcher-label { display: none; }
-  .keepsake-full-date { font-size: 28px; }
-  .ring-circle { width: 58px; height: 58px; }
-  .deck-card { width: 246px; height: 344px; }
-  .story-photo-wrap { height: 278px; }
-  .field-row, .loc-actions { grid-template-columns: 1fr; }
+@media (max-width: 480px) {
+  #invite-main { padding: 0 14px 92px; }
+  .inv-section { padding: 32px 0; }
+  .sec-title { font-size: 32px; }
+  .hero-section { padding: 56px 0 22px; }
+  .hero-palace-inner { padding: 16px 14px 20px; }
+  .hero-cameo-frame { width: min(38vw, 148px); height: min(46vw, 178px); }
+  .couple-name { font-size: clamp(32px, 8.8vw, 42px); }
+  .keepsake-card { padding: 20px 14px; min-height: 248px; }
+  .keepsake-full-date { font-size: clamp(26px, 7.2vw, 32px); }
+  .countdown-rings { gap: 6px; }
+  .calendar-actions, .loc-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .calendar-actions .btn-primary,
+  .calendar-actions .btn-outline,
+  .loc-actions .btn-primary,
+  .loc-actions .btn-outline {
+    padding: 10px 10px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .deck-stage { height: 356px; }
+  .deck-card { width: min(74vw, 248px); height: 336px; }
+  .story-photo-wrap { height: 270px; }
+  .story-caption { font-size: 15.5px; }
+}
+
+@media (max-width: 350px) {
+  .calendar-actions, .loc-actions { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
