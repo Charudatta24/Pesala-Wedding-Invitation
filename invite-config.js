@@ -26,7 +26,7 @@ window.INVITE_CONFIG = {
     firstParents: "Daughter of Govinda Kumar & Suhasini",
     secondParents: "Son of Aravinda & Vaishali",
     heroInviteLine: "Joyfully invite you to bless and celebrate the beginning of their forever",
-    heroBackdropImage: "assets/photos/hero-backdrop.svg",
+    heroBackdropImage: "assets/photos/hero-couple.jpg",
   },
 
   date: {

@@ -168,9 +168,12 @@
             </div>
           </div>
 
-          <!-- Oval Couple Portrait Cameo Frame -->
+          <!-- Soft Blurred-Edge Couple Portrait Cameo -->
           <div class="hero-cameo-frame">
-            <div class="hero-photo-backdrop" id="hero-photo-backdrop" role="img" aria-label="Couple portrait backdrop"></div>
+            <div class="hero-cameo-media" aria-hidden="true">
+              <img class="hero-photo-blur" id="hero-photo-blur" src="assets/photos/hero-couple.jpg" alt="" />
+              <img class="hero-photo-backdrop" id="hero-photo-backdrop" src="assets/photos/hero-couple.jpg" alt="Laahari &amp; Akshaya couple portrait" />
+            </div>
             <div class="cameo-lotus-tag" data-lotus="lotus" aria-hidden="true"></div>
           </div>
 
@@ -328,6 +331,7 @@
 
       <div class="deck-shell" id="story-carousel" tabindex="0" aria-roledescription="carousel" aria-label="Our Story Photo Album">
         <div class="deck-stage" id="story-stage"></div>
+        <p class="story-caption" id="story-active-caption" aria-live="polite"></p>
 
         <div class="carousel-controls">
           <button type="button" class="nav-arrow" id="story-prev" aria-label="Previous photo">

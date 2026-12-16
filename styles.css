@@ -847,12 +847,12 @@ body.invite-opened .hero-palace-inner > *:nth-child(7) { transition-delay: 1.02s
   font-weight: 600;
 }
 
-/* Soft Borderless Portrait Cameo */
+/* Soft Blurry-Border Couple Portrait Cameo */
 .hero-cameo-frame {
   position: relative;
-  width: 162px;
-  height: 196px;
-  border-radius: 90px 90px 28px 28px;
+  width: min(56vw, 224px);
+  height: min(68vw, 270px);
+  border-radius: 28px;
   padding: 0;
   border: none;
   background: transparent;
@@ -860,14 +860,42 @@ body.invite-opened .hero-palace-inner > *:nth-child(7) { transition-delay: 1.02s
   margin-bottom: 16px;
 }
 
-.hero-photo-backdrop {
+.hero-cameo-media {
+  position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 84px 84px 28px 28px;
-  background-size: cover;
-  background-position: center;
-  -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.55) 80%, transparent 100%);
-  mask-image: radial-gradient(ellipse 88% 88% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.55) 80%, transparent 100%);
+  border-radius: 26px;
+  overflow: hidden;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 13%, #000 87%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 13%, #000 87%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.hero-photo-blur,
+.hero-photo-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.hero-photo-blur {
+  transform: scale(1.12);
+  filter: blur(14px) saturate(1.06);
+  opacity: 0.72;
+}
+
+.hero-photo-backdrop {
+  -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 46%, #000 52%, rgba(0, 0, 0, 0.58) 76%, transparent 98%);
+  mask-image: radial-gradient(ellipse 84% 82% at 50% 46%, #000 52%, rgba(0, 0, 0, 0.58) 76%, transparent 98%);
 }
 
 .cameo-lotus-tag {
@@ -1630,7 +1658,7 @@ body.invite-opened .hero-palace-inner > *:nth-child(7) { transition-delay: 1.02s
 
 .deck-stage {
   position: relative;
-  height: 382px;
+  height: 334px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1640,14 +1668,14 @@ body.invite-opened .hero-palace-inner > *:nth-child(7) { transition-delay: 1.02s
 .deck-card {
   position: absolute;
   width: min(74vw, 268px);
-  height: 360px;
+  height: 304px;
   border-radius: 0;
   background: transparent;
   border: none;
   padding: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   box-shadow: none;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
   cursor: pointer;
@@ -1660,14 +1688,14 @@ body.invite-opened .hero-palace-inner > *:nth-child(7) { transition-delay: 1.02s
 }
 
 .deck-card.pos-behind-1 {
-  transform: translate3d(14px, 9px, 0) rotate(4deg) scale(0.95);
-  opacity: 0.48;
+  transform: translate3d(16px, 2px, 0) rotate(4deg) scale(0.93);
+  opacity: 0.42;
   z-index: 3;
 }
 
 .deck-card.pos-behind-2 {
-  transform: translate3d(-14px, 13px, 0) rotate(-4deg) scale(0.91);
-  opacity: 0.28;
+  transform: translate3d(-16px, 4px, 0) rotate(-4deg) scale(0.89);
+  opacity: 0.24;
   z-index: 2;
 }
 
@@ -1735,7 +1763,10 @@ body.invite-opened .hero-palace-inner > *:nth-child(7) { transition-delay: 1.02s
   font-weight: 600;
   color: var(--primary);
   text-align: center;
-  padding-top: 8px;
+  padding: 12px 10px 2px;
+  min-height: 54px;
+  position: relative;
+  z-index: 6;
 }
 
 /* Carousel Controls */
@@ -1905,7 +1936,7 @@ body.invite-opened .bottom-nav { transform: translateX(-50%) translateY(0); }
   .sec-title { font-size: 34px; }
   .hero-section { padding: 56px 0 22px; }
   .hero-palace-inner { padding: 6px 4px 12px; }
-  .hero-cameo-frame { width: min(38vw, 148px); height: min(46vw, 178px); }
+  .hero-cameo-frame { width: min(54vw, 200px); height: min(66vw, 242px); }
   .couple-name { font-size: clamp(38px, 10vw, 46px); }
   .keepsake-card { padding: 10px 6px; }
   .gift-package-overlay { margin: -10px -6px; }
@@ -1924,10 +1955,10 @@ body.invite-opened .bottom-nav { transform: translateX(-50%) translateY(0); }
     font-size: 10px;
     letter-spacing: 1px;
   }
-  .deck-stage { height: 356px; }
-  .deck-card { width: min(74vw, 248px); height: 336px; }
+  .deck-stage { height: 298px; }
+  .deck-card { width: min(74vw, 248px); height: 270px; }
   .story-photo-wrap { height: 270px; }
-  .story-caption { font-size: 18px; }
+  .story-caption { font-size: 18px; min-height: 48px; }
 }
 
 @media (max-width: 350px) {

@@ -300,8 +300,10 @@
     document.getElementById("inside-second-name").textContent = couple.secondName;
 
     const backdrop = document.getElementById("hero-photo-backdrop");
-    if (backdrop && couple.heroBackdropImage) {
-      backdrop.style.backgroundImage = `url('${couple.heroBackdropImage}')`;
+    const backdropBlur = document.getElementById("hero-photo-blur");
+    if (couple.heroBackdropImage) {
+      if (backdrop) backdrop.src = couple.heroBackdropImage;
+      if (backdropBlur) backdropBlur.src = couple.heroBackdropImage;
     }
 
     document.getElementById("hero-first").textContent = couple.firstName;
@@ -780,6 +782,7 @@
   const storyShell = document.getElementById("story-carousel");
   const storyStage = document.getElementById("story-stage");
   const storyDots = document.getElementById("story-dots");
+  const storyCaptionEl = document.getElementById("story-active-caption");
   const photos = CFG.storyPhotos;
   let activePhotoIdx = 0;
 
@@ -792,7 +795,6 @@
           <img class="${photo.contain ? "contain-photo" : ""}" src="${photo.src}" alt="${photo.caption}" loading="lazy" />
           <span class="story-badge">${String(idx + 1).padStart(2, "0")}</span>
         </div>
-        <figcaption class="story-caption">${photo.caption}</figcaption>
       </figure>`
     )
     .join("");
@@ -820,6 +822,17 @@
     });
 
     storyDotBtns.forEach((dot, idx) => dot.classList.toggle("active", idx === activePhotoIdx));
+
+    if (storyCaptionEl) {
+      const nextCaption = photos[activePhotoIdx].caption;
+      storyCaptionEl.dataset.ml3Text = nextCaption;
+      const storySec = document.getElementById("story-section");
+      const shouldAnimate = gateOpened && storySec && storySec.classList.contains("in-view");
+      wrapMl3Text(storyCaptionEl, false);
+      if (shouldAnimate) {
+        animateMl3Element(storyCaptionEl, 30);
+      }
+    }
   }
 
   let storyDidSwipe = false;
