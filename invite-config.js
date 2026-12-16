@@ -53,12 +53,33 @@ window.INVITE_CONFIG = {
   },
 
   audio: {
-    // Drop an MP3 at `assets/audio/wedding-song.mp3` and set its path below to play your custom track.
-    // Leave as "" to use the built-in soft ambient wedding chime with zero missing-file errors.
-    customTrackUrl: "",
+    // Background wedding song (loops automatically when invitation opens)
+    customTrackUrl: "assets/audio/wedding-song.mp3",
   },
 
   festivities: [
+    {
+      id: "welcome",
+      icon: "kalash",
+      title: "Welcome",
+      dateLine: "Friday · 1st Jan 2027",
+      timeLine: "2:00 PM",
+      venueLine: "Tirumala",
+      dressCode: "Traditional & Cheerful",
+      dressSwatch: "#e6a825",
+      bgImage: "assets/photos/event-welcome.svg",
+    },
+    {
+      id: "varapooja",
+      icon: "lotus",
+      title: "Varapooja",
+      dateLine: "Friday · 1st Jan 2027",
+      timeLine: "5:00 PM",
+      venueLine: "Tirumala",
+      dressCode: "Ethnic Silk & Pastels",
+      dressSwatch: "#d48628",
+      bgImage: "assets/photos/event-varapooja.svg",
+    },
     {
       id: "reception",
       icon: "music",
@@ -68,7 +89,7 @@ window.INVITE_CONFIG = {
       venueLine: "Tirumala",
       dressCode: "Festive Elegance",
       dressSwatch: "#b8445c",
-      bgImage: "assets/photos/event-sangeet.svg",
+      bgImage: "assets/photos/event-reception.svg",
     },
     {
       id: "marriage",
@@ -79,7 +100,7 @@ window.INVITE_CONFIG = {
       venueLine: "Tirumala",
       dressCode: "Traditional Silk & Gold",
       dressSwatch: "#c9a25e",
-      bgImage: "assets/photos/event-muhurtham.svg",
+      bgImage: "assets/photos/event-marriage.svg",
     },
   ],
 

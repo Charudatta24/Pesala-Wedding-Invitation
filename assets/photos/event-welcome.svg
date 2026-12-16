@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8c3424"/>
+      <stop offset="55%" stop-color="#a8472a"/>
+      <stop offset="100%" stop-color="#612015"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#ffe8a8" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#8c3424" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fae19c"/>
+      <stop offset="100%" stop-color="#c48a2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="340" fill="url(#bg)"/>
+  <circle cx="300" cy="155" r="170" fill="url(#glow)"/>
+  <!-- Mango Leaf & Marigold Welcome Toran -->
+  <path d="M25 22 Q300 92 575 22" fill="none" stroke="url(#gold)" stroke-width="3"/>
+  <g fill="#2e6f46">
+    <path d="M90 41 Q82 65 92 78 Q102 65 94 41 Z"/>
+    <path d="M165 53 Q157 77 167 90 Q177 77 169 53 Z"/>
+    <path d="M240 60 Q232 84 242 97 Q252 84 244 60 Z"/>
+    <path d="M360 60 Q352 84 362 97 Q372 84 364 60 Z"/>
+    <path d="M435 53 Q427 77 437 90 Q447 77 439 53 Z"/>
+    <path d="M510 41 Q502 65 512 78 Q522 65 514 41 Z"/>
+  </g>
+  <g fill="#ffbd33">
+    <circle cx="128" cy="49" r="9"/>
+    <circle cx="204" cy="57" r="9"/>
+    <circle cx="300" cy="61" r="11"/>
+    <circle cx="396" cy="57" r="9"/>
+    <circle cx="472" cy="49" r="9"/>
+  </g>
+  <!-- Center Sacred Purna Kalasha -->
+  <g transform="translate(300 185)">
+    <!-- Mango leaves fan -->
+    <path d="M0 -34 C-22 -64 -40 -58 -42 -36 C-25 -32 -12 -30 0 -34 Z" fill="#2e6f46"/>
+    <path d="M0 -34 C22 -64 40 -58 42 -36 C25 -32 12 -30 0 -34 Z" fill="#3a8556"/>
+    <path d="M0 -34 C-10 -72 10 -72 0 -34 Z" fill="#357d50"/>
+    <!-- Coconut -->
+    <ellipse cx="0" cy="-42" rx="18" ry="21" fill="#8b5528" stroke="#f2d18a" stroke-width="1.5"/>
+    <!-- Brass Kalash Pot -->
+    <path d="M-24 -26 L24 -26 L18 -14 C44 -4 44 38 22 50 L-22 50 C-44 38 -44 -4 -18 -14 Z" fill="url(#gold)"/>
+    <rect x="-26" y="50" width="52" height="9" rx="4" fill="#a8701e"/>
+    <!-- Swastika / Tilak -->
+    <circle cx="0" cy="18" r="4" fill="#8c3424"/>
+  </g>
+  <!-- Flanking Welcome Brass Diyas -->
+  <g transform="translate(145 215)">
+    <path d="M-26 0 Q0 24 26 0 Z" fill="url(#gold)"/>
+    <path d="M0 -24 Q10 -10 0 -2 Q-10 -10 0 -24 Z" fill="#ffe794"/>
+  </g>
+  <g transform="translate(455 215)">
+    <path d="M-26 0 Q0 24 26 0 Z" fill="url(#gold)"/>
+    <path d="M0 -24 Q10 -10 0 -2 Q-10 -10 0 -24 Z" fill="#ffe794"/>
+  </g>
+  <rect x="18" y="18" width="564" height="304" rx="18" fill="none" stroke="#f2d18a" stroke-width="1.4" opacity="0.45"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5c1e13"/>
+      <stop offset="52%" stop-color="#8c3424"/>
+      <stop offset="100%" stop-color="#48150c"/>
+    </linearGradient>
+    <radialGradient id="agniGlow" cx="50%" cy="62%" r="45%">
+      <stop offset="0%" stop-color="#ffdf7d" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#5c1e13" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fae19c"/>
+      <stop offset="100%" stop-color="#c48a2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="340" fill="url(#bg)"/>
+  <circle cx="300" cy="200" r="175" fill="url(#agniGlow)"/>
+  <!-- Mandapam Pillars & Arch -->
+  <rect x="122" y="70" width="16" height="225" rx="4" fill="url(#gold)" opacity="0.75"/>
+  <rect x="462" y="70" width="16" height="225" rx="4" fill="url(#gold)" opacity="0.75"/>
+  <path d="M122 80 Q300 18 478 80" fill="none" stroke="url(#gold)" stroke-width="5"/>
+  <!-- Hanging Flower Garlands (Varmala) -->
+  <path d="M238 66 C238 145 268 175 282 185 C295 175 304 145 304 66" fill="none" stroke="#f7bfd0" stroke-width="8" stroke-linecap="round"/>
+  <path d="M296 66 C296 145 322 175 336 185 C350 175 362 145 362 66" fill="none" stroke="#ffe082" stroke-width="8" stroke-linecap="round"/>
+  <!-- Sacred Homa Kundam & Agni (Fire) -->
+  <g transform="translate(300 245)">
+    <polygon points="-58,0 58,0 44,34 -44,34" fill="#b34935" stroke="url(#gold)" stroke-width="2.5"/>
+    <path d="M-24 0 Q-16 -46 0 -64 Q16 -46 24 0 Z" fill="#ff9f24"/>
+    <path d="M-13 0 Q-7 -30 0 -42 Q7 -30 13 0 Z" fill="#ffe894"/>
+  </g>
+  <rect x="18" y="18" width="564" height="304" rx="18" fill="none" stroke="#f2d18a" stroke-width="1.4" opacity="0.45"/>
+</svg>

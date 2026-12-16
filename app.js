@@ -351,8 +351,9 @@
     gateOpened = true;
     forceScrollTop();
     gateStage.classList.add("opening");
+    startMusic();
 
-    // Step 1: Doors swing open cleanly to reveal "Welcome", then glide into the Hero
+    // Step 1: Doors open & "Welcome" slowly comes forward, then slowly fades away as Hero matter appears slowly
     setTimeout(() => {
       gateStage.classList.add("zoom-out");
       document.body.classList.remove("locked");
@@ -362,12 +363,12 @@
         forceScrollTop();
         revealCoupleNames();
       });
-    }, 950);
+    }, 1650);
 
-    // Step 2: Gentle petal burst after transition begins settling so frames stay smooth
+    // Step 2: Gentle petal burst after inside content begins fading in
     setTimeout(() => {
-      triggerPetalBurst(45);
-    }, 1180);
+      triggerPetalBurst(42);
+    }, 2150);
   }
 
   gateTrigger.addEventListener("click", openGate);
@@ -477,7 +478,8 @@
 
     eventsShowcaseEl.innerHTML = `
       <article class="event-editorial-card">
-        <div class="event-banner" style="background-image:url('${ev.bgImage}')">
+        <div class="event-banner">
+          <img class="event-banner-img" src="${ev.bgImage}" alt="${ev.title} ceremony illustration" />
           <div class="event-banner-content">
             <div>
               <span>${ev.dateLine}</span>
@@ -735,6 +737,26 @@
     }, 1150);
   }
 
+  function startMusic() {
+    if (isPlaying) return;
+    if (CFG.audio.customTrackUrl) {
+      if (!audioEl) {
+        audioEl = new Audio(CFG.audio.customTrackUrl);
+        audioEl.loop = true;
+        audioEl.volume = 0.72;
+        audioEl.addEventListener("ended", () => {
+          audioEl.currentTime = 0;
+          audioEl.play().catch(() => {});
+        });
+      }
+      audioEl.play().catch(() => startChime());
+    } else {
+      startChime();
+    }
+    isPlaying = true;
+    musicBtn.classList.add("playing");
+  }
+
   function stopAudio() {
     if (audioEl) audioEl.pause();
     if (chimeInterval) {
@@ -748,20 +770,9 @@
   musicBtn.addEventListener("click", () => {
     if (isPlaying) {
       stopAudio();
-      return;
-    }
-
-    if (CFG.audio.customTrackUrl) {
-      if (!audioEl) {
-        audioEl = new Audio(CFG.audio.customTrackUrl);
-        audioEl.loop = true;
-      }
-      audioEl.play().catch(() => startChime());
     } else {
-      startChime();
+      startMusic();
     }
-    isPlaying = true;
-    musicBtn.classList.add("playing");
   });
 
   // --------------------------------------------------------------------------

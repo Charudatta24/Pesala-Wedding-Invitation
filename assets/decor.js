@@ -262,6 +262,8 @@ window.InviteArtwork = (() => {
   function createEventIconSVG(type) {
     const icons = {
       flame: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 4-3 6-3 10a3 3 0 0 0 6 0c0-1.8-.8-3.3-1.5-4.5C16.2 9 18 11.7 18 14.5A6 6 0 0 1 6 14.5C6 10 9.5 6.5 12 2Z"/></svg>`,
+      kalash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h8l-1 3a5 5 0 1 1-6 0L8 9Z"/><path d="M12 3v3M9 6l3 3 3-3"/><path d="M8 21h8"/></svg>`,
+      lotus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c2.5 3.5 2.5 8 0 12-2.5-4-2.5-8.5 0-12Z"/><path d="M5 10c3 1 5 4 7 7-4 0-6.5-2.5-7-7Z"/><path d="M19 10c-3 1-5 4-7 7 4 0 6.5-2.5 7-7Z"/><path d="M7 20h10"/></svg>`,
       leaf: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
       sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
       music: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,

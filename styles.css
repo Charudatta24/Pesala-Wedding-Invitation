@@ -213,12 +213,12 @@ body.invite-opened .post-open-control {
   background: var(--stage-bg);
   transform-origin: 50% 48%;
   will-change: transform, opacity;
-  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+  transition: opacity 1.15s ease, transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.25s ease;
 }
 
 #gate-stage.zoom-out {
   opacity: 0;
-  transform: scale(1.22);
+  transform: scale(1.18);
   pointer-events: none;
   visibility: hidden;
 }
@@ -274,7 +274,29 @@ body.invite-opened .post-open-control {
   justify-content: center;
   text-align: center;
   padding: 20px;
+  overflow: hidden;
+}
+
+.gate-welcome-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 8px;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.84);
+  will-change: transform, opacity;
+  transition: opacity 1.05s ease 0.25s, transform 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+#gate-stage.opening .gate-welcome-stack {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1.06);
+}
+
+#gate-stage.zoom-out .gate-welcome-stack {
+  opacity: 0;
+  transform: translate3d(0, -6px, 0) scale(1.18);
+  transition: opacity 0.95s ease, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .inside-mantra {
@@ -291,15 +313,6 @@ body.invite-opened .post-open-control {
   font-weight: 700;
   color: var(--gold-dark);
   line-height: 1.05;
-  opacity: 0;
-  transform: translate3d(0, 8px, 0) scale(0.95);
-  will-change: transform, opacity;
-  transition: opacity 0.65s ease 0.2s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
-}
-
-#gate-stage.opening .inside-welcome {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .inside-names {
@@ -307,15 +320,6 @@ body.invite-opened .post-open-control {
   font-size: 25px;
   font-weight: 700;
   color: var(--primary);
-  opacity: 0;
-  transform: translate3d(0, 8px, 0);
-  will-change: transform, opacity;
-  transition: opacity 0.65s ease 0.32s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
-}
-
-#gate-stage.opening .inside-names {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
 }
 
 .gate-door {
@@ -326,7 +330,7 @@ body.invite-opened .post-open-control {
   background: linear-gradient(160deg, var(--primary-light) 0%, var(--primary) 52%, var(--primary-dark) 100%);
   border: 1.4px solid rgba(235, 208, 141, 0.72);
   will-change: transform;
-  transition: transform 1.05s cubic-bezier(0.25, 0.1, 0.2, 1);
+  transition: transform 1.15s cubic-bezier(0.25, 0.1, 0.2, 1);
   backface-visibility: hidden;
   overflow: hidden;
 }
@@ -490,9 +494,9 @@ body.invite-opened .post-open-control {
   margin: 0 auto;
   padding: 0 18px 98px;
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  transform: translate3d(0, 16px, 0);
   will-change: transform, opacity;
-  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 1.15s ease 0.15s, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
 }
 
 body.invite-opened #invite-main {
@@ -502,8 +506,8 @@ body.invite-opened #invite-main {
 
 .hero-palace-inner > * {
   opacity: 0;
-  transform: translate3d(0, 10px, 0);
-  transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.95s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.invite-opened .hero-palace-inner > * {
@@ -511,13 +515,13 @@ body.invite-opened .hero-palace-inner > * {
   transform: translate3d(0, 0, 0);
 }
 
-body.invite-opened .hero-palace-inner > *:nth-child(1) { transition-delay: 0.08s; }
-body.invite-opened .hero-palace-inner > *:nth-child(2) { transition-delay: 0.14s; }
-body.invite-opened .hero-palace-inner > *:nth-child(3) { transition-delay: 0.20s; }
-body.invite-opened .hero-palace-inner > *:nth-child(4) { transition-delay: 0.26s; }
-body.invite-opened .hero-palace-inner > *:nth-child(5) { transition-delay: 0.32s; }
-body.invite-opened .hero-palace-inner > *:nth-child(6) { transition-delay: 0.38s; }
-body.invite-opened .hero-palace-inner > *:nth-child(7) { transition-delay: 0.44s; }
+body.invite-opened .hero-palace-inner > *:nth-child(1) { transition-delay: 0.18s; }
+body.invite-opened .hero-palace-inner > *:nth-child(2) { transition-delay: 0.32s; }
+body.invite-opened .hero-palace-inner > *:nth-child(3) { transition-delay: 0.46s; }
+body.invite-opened .hero-palace-inner > *:nth-child(4) { transition-delay: 0.60s; }
+body.invite-opened .hero-palace-inner > *:nth-child(5) { transition-delay: 0.74s; }
+body.invite-opened .hero-palace-inner > *:nth-child(6) { transition-delay: 0.88s; }
+body.invite-opened .hero-palace-inner > *:nth-child(7) { transition-delay: 1.02s; }
 
 .inv-section {
   padding: 42px 0;
@@ -1228,19 +1232,30 @@ body.invite-opened .couple-name .char.revealed {
 
 .event-banner {
   position: relative;
-  height: 164px;
-  background-size: cover;
-  background-position: center;
+  height: 196px;
+  background: var(--primary-dark);
   display: flex;
   align-items: flex-end;
   padding: 16px 20px;
+  overflow: hidden;
+}
+
+.event-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .event-banner::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(var(--dark-rgb), 0.2) 0%, rgba(var(--dark-rgb), 0.82) 100%);
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(var(--dark-rgb), 0.04) 0%, rgba(var(--dark-rgb), 0.18) 52%, rgba(var(--dark-rgb), 0.82) 100%);
 }
 
 .event-banner-content {

@@ -89,11 +89,13 @@
       </div>
 
       <div class="gate-doors-scene" id="gate-trigger" tabindex="0" role="button" aria-label="Tap the golden seal to open the wedding gates">
-        <!-- Inner Sanctum Preview (visible as doors swing open) -->
+        <!-- Inner Sanctum Preview (slowly comes forward when doors open) -->
         <div class="gate-inner-glow">
-          <p class="inside-mantra" data-i18n="mantra">॥ Sri Ganeshaya Namah ॥</p>
-          <p class="inside-welcome" id="inside-welcome" data-i18n="gateWelcome">Welcome</p>
-          <p class="inside-names" id="inside-names">Laahari &amp; Akshaya</p>
+          <div class="gate-welcome-stack">
+            <p class="inside-mantra" data-i18n="mantra">॥ Sri Ganeshaya Namah ॥</p>
+            <p class="inside-welcome" id="inside-welcome" data-i18n="gateWelcome">Welcome</p>
+            <p class="inside-names" id="inside-names">Laahari &amp; Akshaya</p>
+          </div>
         </div>
 
         <!-- Left Carved Temple Door -->
