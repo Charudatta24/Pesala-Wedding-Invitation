@@ -634,7 +634,10 @@
     eventsShowcaseEl.innerHTML = `
       <article class="event-editorial-card">
         <div class="event-banner">
-          <img class="event-banner-img" src="${ev.bgImage}" alt="${ev.title} ceremony illustration" />
+          <div class="event-banner-media" aria-hidden="true">
+            <img class="event-banner-blur" src="${ev.bgImage}" style="object-position:${ev.bgPos || "center 48%"}" alt="" />
+            <img class="event-banner-img" src="${ev.bgImage}" style="object-position:${ev.bgPos || "center 48%"}" alt="${ev.title} ceremony photo" />
+          </div>
           <div class="event-banner-content">
             <div>
               <span>${ev.dateLine}</span>

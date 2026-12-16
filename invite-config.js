@@ -67,7 +67,8 @@ window.INVITE_CONFIG = {
       venueLine: "Tirumala",
       dressCode: "Traditional & Cheerful",
       dressSwatch: "#e6a825",
-      bgImage: "assets/photos/event-welcome.svg",
+      bgImage: "assets/photos/event-welcome.jpg",
+      bgPos: "center 55%",
     },
     {
       id: "varapooja",
@@ -78,7 +79,8 @@ window.INVITE_CONFIG = {
       venueLine: "Tirumala",
       dressCode: "Ethnic Silk & Pastels",
       dressSwatch: "#d48628",
-      bgImage: "assets/photos/event-varapooja.svg",
+      bgImage: "assets/photos/event-varapooja.jpg",
+      bgPos: "center 52%",
     },
     {
       id: "reception",
@@ -89,7 +91,8 @@ window.INVITE_CONFIG = {
       venueLine: "Tirumala",
       dressCode: "Festive Elegance",
       dressSwatch: "#b8445c",
-      bgImage: "assets/photos/event-reception.svg",
+      bgImage: "assets/photos/event-reception.jpg",
+      bgPos: "center 64%",
     },
     {
       id: "marriage",
@@ -100,7 +103,8 @@ window.INVITE_CONFIG = {
       venueLine: "Tirumala",
       dressCode: "Traditional Silk & Gold",
       dressSwatch: "#c9a25e",
-      bgImage: "assets/photos/event-marriage.svg",
+      bgImage: "assets/photos/event-marriage.jpg",
+      bgPos: "center 48%",
     },
   ],
 
