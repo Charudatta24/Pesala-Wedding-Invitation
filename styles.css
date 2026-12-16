@@ -46,7 +46,7 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -55,9 +55,9 @@ body {
   font-family: var(--font-body);
   color: var(--ink);
   background: var(--body-bg);
-  overflow-x: hidden;
+  background-attachment: fixed;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
-  transition: background 0.45s ease, color 0.35s ease;
 }
 
 html:has(body.locked),
@@ -73,27 +73,40 @@ body.locked {
 /* Celebration Canvas, Paper Grain & Sacred Deity Watermark */
 #fx-canvas {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100lvh;
   pointer-events: none;
   z-index: 950;
 }
 
 .paper-grain {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
   pointer-events: none;
   z-index: 1;
+  transform: translate3d(0, 0, 0);
   background-image: radial-gradient(rgba(var(--primary-rgb), 0.045) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 
 .deity-bg {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
   pointer-events: none;
   z-index: 2;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
   background-position: center 46%;
   background-repeat: no-repeat;
   background-size: min(92vw, 540px) auto;
@@ -101,7 +114,6 @@ body.locked {
   mix-blend-mode: multiply;
   -webkit-mask-image: radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0) 88%);
   mask-image: radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0) 88%);
-  transition: opacity 0.6s ease;
 }
 
 /* ============================================================================
@@ -200,12 +212,13 @@ body.invite-opened .post-open-control {
   padding: 20px;
   background: var(--stage-bg);
   transform-origin: 50% 48%;
-  transition: opacity 1.25s ease 0.15s, transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.4s ease;
+  will-change: transform, opacity;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
 }
 
 #gate-stage.zoom-out {
   opacity: 0;
-  transform: scale(2.85);
+  transform: scale(1.22);
   pointer-events: none;
   visibility: hidden;
 }
@@ -278,14 +291,15 @@ body.invite-opened .post-open-control {
   font-weight: 700;
   color: var(--gold-dark);
   line-height: 1.05;
-  opacity: 0.35;
-  transform: scale(0.92);
-  transition: opacity 0.9s ease 0.25s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0) scale(0.95);
+  will-change: transform, opacity;
+  transition: opacity 0.65s ease 0.2s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
 }
 
 #gate-stage.opening .inside-welcome {
   opacity: 1;
-  transform: scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .inside-names {
@@ -293,6 +307,15 @@ body.invite-opened .post-open-control {
   font-size: 25px;
   font-weight: 700;
   color: var(--primary);
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  will-change: transform, opacity;
+  transition: opacity 0.65s ease 0.32s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
+}
+
+#gate-stage.opening .inside-names {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .gate-door {
@@ -302,7 +325,8 @@ body.invite-opened .post-open-control {
   width: calc(50% - 8px);
   background: linear-gradient(160deg, var(--primary-light) 0%, var(--primary) 52%, var(--primary-dark) 100%);
   border: 1.4px solid rgba(235, 208, 141, 0.72);
-  transition: transform 1.35s cubic-bezier(0.25, 0.1, 0.2, 1), opacity 0.4s ease;
+  will-change: transform;
+  transition: transform 1.05s cubic-bezier(0.25, 0.1, 0.2, 1);
   backface-visibility: hidden;
   overflow: hidden;
 }
@@ -466,33 +490,34 @@ body.invite-opened .post-open-control {
   margin: 0 auto;
   padding: 0 18px 98px;
   opacity: 0;
-  transform: scale(0.88) translateY(16px);
-  transition: opacity 1.3s ease 0.15s, transform 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  transform: translate3d(0, 14px, 0);
+  will-change: transform, opacity;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.invite-opened #invite-main {
   opacity: 1;
-  transform: scale(1) translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .hero-palace-inner > * {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.9s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.invite-opened .hero-palace-inner > * {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
-body.invite-opened .hero-palace-inner > *:nth-child(1) { transition-delay: 0.35s; }
-body.invite-opened .hero-palace-inner > *:nth-child(2) { transition-delay: 0.50s; }
-body.invite-opened .hero-palace-inner > *:nth-child(3) { transition-delay: 0.65s; }
-body.invite-opened .hero-palace-inner > *:nth-child(4) { transition-delay: 0.80s; }
-body.invite-opened .hero-palace-inner > *:nth-child(5) { transition-delay: 0.95s; }
-body.invite-opened .hero-palace-inner > *:nth-child(6) { transition-delay: 1.10s; }
-body.invite-opened .hero-palace-inner > *:nth-child(7) { transition-delay: 1.25s; }
+body.invite-opened .hero-palace-inner > *:nth-child(1) { transition-delay: 0.08s; }
+body.invite-opened .hero-palace-inner > *:nth-child(2) { transition-delay: 0.14s; }
+body.invite-opened .hero-palace-inner > *:nth-child(3) { transition-delay: 0.20s; }
+body.invite-opened .hero-palace-inner > *:nth-child(4) { transition-delay: 0.26s; }
+body.invite-opened .hero-palace-inner > *:nth-child(5) { transition-delay: 0.32s; }
+body.invite-opened .hero-palace-inner > *:nth-child(6) { transition-delay: 0.38s; }
+body.invite-opened .hero-palace-inner > *:nth-child(7) { transition-delay: 0.44s; }
 
 .inv-section {
   padding: 42px 0;
@@ -566,10 +591,8 @@ body.invite-opened .hero-palace-inner > *:nth-child(7) { transition-delay: 1.25s
   border-radius: 30px;
   padding: 8px;
   border: 1.5px solid rgba(201, 158, 72, 0.72);
-  background: rgba(255, 252, 245, 0.44);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  box-shadow: 0 24px 50px rgba(var(--dark-rgb), 0.14);
+  background: rgba(255, 252, 245, 0.52);
+  box-shadow: 0 20px 44px rgba(var(--dark-rgb), 0.12);
 }
 
 .hero-palace-inner {
@@ -753,37 +776,37 @@ body.invite-opened .couple-name .char.revealed {
 }
 
 /* ============================================================================
-   2. NEW SAVE THE DATE: WAX-SEALED KEEPSAKE CARD & RING COUNTDOWN
+   2. SAVE THE DATE: FIXED-SIZE GIFT BOX & SMOOTH UNWRAPPING REVEAL
    ============================================================================ */
 .keepsake-card {
   position: relative;
-  min-height: 276px;
   border-radius: 24px;
-  background: linear-gradient(155deg, rgba(255, 252, 245, 0.46), rgba(245, 233, 215, 0.42));
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  background: linear-gradient(155deg, rgba(255, 252, 245, 0.52), rgba(245, 233, 215, 0.48));
   border: 1.4px solid rgba(201, 158, 72, 0.65);
-  padding: 26px 20px;
+  padding: 18px 16px;
   text-align: center;
   box-shadow: 0 18px 36px rgba(var(--dark-rgb), 0.12);
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr;
   align-items: center;
-  justify-content: center;
-  perspective: 1200px;
-  overflow: visible;
+  perspective: 1400px;
+  overflow: hidden;
   margin-bottom: 22px;
 }
 
-/* Gift Package Overlay Breaking Into Two Realistic 3D Halves */
+/* Gift Package Overlay & Revealed Card Share Exact Same Grid Area (Zero Size Change) */
 .gift-package-overlay {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
+  position: relative;
+  align-self: stretch;
+  margin: -18px -16px;
   z-index: 4;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 23px;
   transform-style: preserve-3d;
+  overflow: hidden;
 }
 
 .keepsake-card.opened .gift-package-overlay {
@@ -799,7 +822,10 @@ body.invite-opened .couple-name .char.revealed {
   border: 1.4px solid rgba(201, 158, 72, 0.68);
   overflow: hidden;
   backface-visibility: hidden;
-  box-shadow: 0 14px 26px rgba(var(--dark-rgb), 0.14);
+  will-change: transform, opacity;
+  transition:
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.22s,
+    opacity 0.72s ease 0.45s;
 }
 
 .gift-half::after {
@@ -821,7 +847,7 @@ body.invite-opened .couple-name .char.revealed {
   transform-origin: left center;
   border-radius: 23px 0 0 23px;
   border-right: 1px dashed rgba(201, 158, 72, 0.72);
-  box-shadow: inset -8px 0 18px rgba(var(--dark-rgb), 0.08), -4px 10px 22px rgba(var(--dark-rgb), 0.1);
+  box-shadow: inset -8px 0 18px rgba(var(--dark-rgb), 0.07);
 }
 
 .gift-half-right {
@@ -829,7 +855,17 @@ body.invite-opened .couple-name .char.revealed {
   transform-origin: right center;
   border-radius: 0 23px 23px 0;
   border-left: 1px dashed rgba(201, 158, 72, 0.72);
-  box-shadow: inset 8px 0 18px rgba(var(--dark-rgb), 0.08), 4px 10px 22px rgba(var(--dark-rgb), 0.1);
+  box-shadow: inset 8px 0 18px rgba(var(--dark-rgb), 0.07);
+}
+
+.keepsake-card.opening .gift-half-left {
+  transform: translate3d(-102%, 0, 0) rotateY(-48deg);
+  opacity: 0;
+}
+
+.keepsake-card.opening .gift-half-right {
+  transform: translate3d(102%, 0, 0) rotateY(48deg);
+  opacity: 0;
 }
 
 /* Smoothly Unwrapping Silk Gift Ribbons */
@@ -844,12 +880,13 @@ body.invite-opened .couple-name .char.revealed {
 
 .ribbon-arm {
   position: absolute;
-  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease 0.12s;
+  will-change: transform, opacity;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease 0.08s;
 }
 
 .ribbon-arm-left,
 .ribbon-arm-right {
-  top: 44%;
+  top: 46%;
   height: 22px;
   width: 50%;
   transform: translateY(-50%);
@@ -876,75 +913,23 @@ body.invite-opened .couple-name .char.revealed {
 .ribbon-arm-bottom { bottom: 0; transform-origin: center bottom; }
 
 .keepsake-card.opening .ribbon-arm-left {
-  transform: translateY(-50%) translateX(-110%) scaleX(0.35);
+  transform: translateY(-50%) translate3d(-105%, 0, 0);
   opacity: 0;
 }
 
 .keepsake-card.opening .ribbon-arm-right {
-  transform: translateY(-50%) translateX(110%) scaleX(0.35);
+  transform: translateY(-50%) translate3d(105%, 0, 0);
   opacity: 0;
 }
 
 .keepsake-card.opening .ribbon-arm-top {
-  transform: translateX(-50%) translateY(-110%) scaleY(0.35);
+  transform: translateX(-50%) translate3d(0, -105%, 0);
   opacity: 0;
 }
 
 .keepsake-card.opening .ribbon-arm-bottom {
-  transform: translateX(-50%) translateY(110%) scaleY(0.35);
+  transform: translateX(-50%) translate3d(0, 105%, 0);
   opacity: 0;
-}
-
-@keyframes boxSplitLeft {
-  0% {
-    transform: translate3d(0, 0, 0) rotateY(0deg) rotateZ(0deg);
-    opacity: 1;
-  }
-  22% {
-    transform: translate3d(-8px, -6px, 26px) rotateY(-14deg) rotateZ(-2deg);
-    opacity: 1;
-  }
-  65% {
-    transform: translate3d(-52%, 10px, 42px) rotateY(-56deg) rotateZ(-12deg) scale(0.95);
-    opacity: 0.72;
-  }
-  100% {
-    transform: translate3d(-92%, 28px, 24px) rotateY(-82deg) rotateZ(-20deg) scale(0.86);
-    opacity: 0;
-  }
-}
-
-@keyframes boxSplitRight {
-  0% {
-    transform: translate3d(0, 0, 0) rotateY(0deg) rotateZ(0deg);
-    opacity: 1;
-  }
-  22% {
-    transform: translate3d(8px, -6px, 26px) rotateY(14deg) rotateZ(2deg);
-    opacity: 1;
-  }
-  65% {
-    transform: translate3d(52%, 10px, 42px) rotateY(56deg) rotateZ(12deg) scale(0.95);
-    opacity: 0.72;
-  }
-  100% {
-    transform: translate3d(92%, 28px, 24px) rotateY(82deg) rotateZ(20deg) scale(0.86);
-    opacity: 0;
-  }
-}
-
-@keyframes sealPopOff {
-  0% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
-  35% { transform: scale(1.16) translateY(-10px) rotate(-6deg); opacity: 0.95; }
-  100% { transform: scale(1.38) translateY(-28px) rotate(10deg); opacity: 0; }
-}
-
-.keepsake-card.opening .gift-half-left {
-  animation: boxSplitLeft 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
-}
-
-.keepsake-card.opening .gift-half-right {
-  animation: boxSplitRight 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
 }
 
 .wax-seal-btn {
@@ -959,7 +944,8 @@ body.invite-opened .couple-name .char.revealed {
   gap: 12px;
   margin: 0 auto;
   padding: 8px;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  will-change: transform, opacity;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
 }
 
 .gift-bow {
@@ -1012,33 +998,35 @@ body.invite-opened .couple-name .char.revealed {
   font-weight: 600;
   letter-spacing: 2px;
   color: var(--primary);
-  background: rgba(255, 252, 245, 0.9);
-  padding: 4px 12px;
+  background: rgba(255, 252, 245, 0.92);
+  padding: 5px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(201, 158, 72, 0.4);
+  border: 1px solid rgba(201, 158, 72, 0.45);
 }
 
 .keepsake-card.opening .wax-seal-btn {
-  animation: sealPopOff 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform: translate3d(0, -14px, 0) scale(0.9);
+  opacity: 0;
   pointer-events: none;
 }
 
-/* Revealed Matter — Centered & Slowly Appearing */
+/* Revealed Matter — Same Grid Cell, Smooth Fade Inside Fixed Card */
 .keepsake-reveal {
+  grid-area: 1 / 1;
   position: relative;
   z-index: 2;
   width: 100%;
-  max-height: 0;
-  overflow: hidden;
   opacity: 0;
-  transform: scale(0.9) translateY(8px);
-  transition: max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.9s ease 0.32s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
+  transform: translate3d(0, 8px, 0);
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 0.8s ease 0.25s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
 }
 
 .keepsake-card.opened .keepsake-reveal {
-  max-height: 520px;
   opacity: 1;
-  transform: scale(1) translateY(0);
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
 }
 
 .keepsake-centered-matter {
@@ -1234,10 +1222,8 @@ body.invite-opened .couple-name .char.revealed {
   border-radius: 24px;
   overflow: hidden;
   border: 1.4px solid rgba(201, 158, 72, 0.65);
-  background: rgba(255, 252, 245, 0.52);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  box-shadow: 0 20px 40px rgba(var(--dark-rgb), 0.14);
+  background: rgba(255, 252, 245, 0.56);
+  box-shadow: 0 20px 40px rgba(var(--dark-rgb), 0.12);
 }
 
 .event-banner {
@@ -1500,9 +1486,7 @@ body.invite-opened .couple-name .char.revealed {
 .guide-card,
 .location-card,
 .closing-card {
-  background: rgba(255, 252, 245, 0.46);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  background: rgba(255, 252, 245, 0.52);
   border: 1px solid rgba(201, 158, 72, 0.5);
   border-radius: 22px;
   box-shadow: 0 16px 34px rgba(var(--dark-rgb), 0.08);
@@ -1610,7 +1594,8 @@ body.invite-opened .bottom-nav { transform: translateX(-50%) translateY(0); }
   .hero-palace-inner { padding: 16px 14px 20px; }
   .hero-cameo-frame { width: min(38vw, 148px); height: min(46vw, 178px); }
   .couple-name { font-size: clamp(32px, 8.8vw, 42px); }
-  .keepsake-card { padding: 20px 14px; min-height: 248px; }
+  .keepsake-card { padding: 16px 12px; }
+  .gift-package-overlay { margin: -16px -12px; }
   .keepsake-full-date { font-size: clamp(26px, 7.2vw, 32px); }
   .countdown-rings { gap: 6px; }
   .calendar-actions, .loc-actions {

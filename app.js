@@ -175,7 +175,7 @@
     [...text].forEach((ch, idx) => {
       const span = document.createElement("span");
       span.className = "char";
-      span.style.transitionDelay = `${idx * 45}ms`;
+      span.style.transitionDelay = `${idx * 24}ms`;
       span.textContent = ch === " " ? "\u00A0" : ch;
       el.appendChild(span);
     });
@@ -352,20 +352,22 @@
     forceScrollTop();
     gateStage.classList.add("opening");
 
-    // Step 1: Doors swing open to reveal "Welcome", then camera glides inside
+    // Step 1: Doors swing open cleanly to reveal "Welcome", then glide into the Hero
     setTimeout(() => {
       gateStage.classList.add("zoom-out");
       document.body.classList.remove("locked");
       document.body.classList.add("invite-opened");
       forceScrollTop();
-      requestAnimationFrame(forceScrollTop);
-      triggerPetalBurst(85);
-    }, 1150);
+      requestAnimationFrame(() => {
+        forceScrollTop();
+        revealCoupleNames();
+      });
+    }, 950);
 
-    // Step 2: Slowly reveal couple names after stepping inside the Hero
+    // Step 2: Gentle petal burst after transition begins settling so frames stay smooth
     setTimeout(() => {
-      revealCoupleNames();
-    }, 1950);
+      triggerPetalBurst(45);
+    }, 1180);
   }
 
   gateTrigger.addEventListener("click", openGate);
@@ -378,7 +380,7 @@
   });
 
   // --------------------------------------------------------------------------
-  // Gift Package Breaking Into Two Halves Reveal & Circular Ring Countdown
+  // Fixed-Size Gift Box Smooth Unwrapping & Circular Ring Countdown
   // --------------------------------------------------------------------------
   const keepsakeCard = document.getElementById("keepsake-card");
   const tasselTrigger = document.getElementById("tassel-trigger");
@@ -389,10 +391,10 @@
     keepsakeOpened = true;
     tasselTrigger.setAttribute("aria-expanded", "true");
     keepsakeCard.classList.add("opening");
-    triggerPetalBurst(42);
     setTimeout(() => {
       keepsakeCard.classList.add("opened");
-    }, 620);
+      triggerPetalBurst(36);
+    }, 380);
   });
 
   function updateCountdown() {
