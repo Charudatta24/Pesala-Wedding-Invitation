@@ -4,7 +4,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/(index\\.html|invite-config\\.js)",
+      "source": "/(index\\.html|invite-config\\.js|app\\.js|styles\\.css)",
       "headers": [
         {
           "key": "Cache-Control",
