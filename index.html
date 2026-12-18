@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Kannada:wght@400;600;700&family=Noto+Serif+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body class="locked" data-theme="terracotta">
   <!-- Subtle Paper Grain Texture & Sacred Deity Background -->
@@ -318,7 +318,7 @@
       </div>
     </section>
 
-    <!-- 4. NEW OUR STORY: TACTILE PHOTO DECK + FILMSTRIP THUMBNAILS -->
+    <!-- 4. OUR STORY / MEMORIES: 3D INFINITE SPIRAL GALLERY -->
     <section id="story-section" class="inv-section reveal-soft">
       <header class="sec-header">
         <p class="sec-eyebrow" data-i18n="momentsTogether">MOMENTS TOGETHER</p>
@@ -326,20 +326,12 @@
         <div class="gold-flourish" aria-hidden="true"><span></span><i></i><span></span></div>
       </header>
 
-      <div class="deck-shell" id="story-carousel" tabindex="0" aria-roledescription="carousel" aria-label="Our Story Photo Album">
-        <div class="deck-stage" id="story-stage"></div>
-        <p class="story-caption" id="story-active-caption" aria-live="polite"></p>
-
-        <div class="carousel-controls">
-          <button type="button" class="nav-arrow" id="story-prev" aria-label="Previous photo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <div class="carousel-dots" id="story-dots"></div>
-          <button type="button" class="nav-arrow" id="story-next" aria-label="Next photo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
+      <div class="spiral-shell" id="story-carousel" aria-label="Our Story Photo Spiral">
+        <div class="infinite-spiral" id="story-spiral">
+          <div class="infinite-spiral__stage" id="story-stage" role="list" aria-label="Infinite spiral gallery"></div>
         </div>
-        <p class="swipe-caption" data-i18n="tapPhotoZoom">SWIPE · TAP PHOTO TO ENLARGE</p>
+        <p class="story-caption" id="story-active-caption" aria-live="polite"></p>
+        <p class="swipe-caption" data-i18n="tapPhotoZoom">TAP ANY PHOTO TO ENLARGE</p>
       </div>
     </section>
 
@@ -446,14 +438,15 @@
       <img id="lightbox-img" src="" alt="" />
       <figcaption id="lightbox-caption"></figcaption>
     </figure>
+    <button type="button" class="lightbox-close-pill" id="lightbox-close-btn">CLOSE</button>
   </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
-  <script src="invite-config.js?v=5"></script>
-  <script src="assets/decor.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="invite-config.js?v=6"></script>
+  <script src="assets/decor.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

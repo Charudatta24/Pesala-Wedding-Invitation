@@ -31,7 +31,7 @@
       weddingFestivities: "Wedding Festivities",
       momentsTogether: "MOMENTS TOGETHER",
       ourStory: "Our Story",
-      tapPhotoZoom: "SWIPE · TAP PHOTO TO ENLARGE",
+      tapPhotoZoom: "TAP ANY PHOTO TO ENLARGE",
       stayEyebrow: "ACCOMMODATION",
       guestStay: "Stay",
       theVenue: "THE VENUE",
@@ -178,7 +178,6 @@
     "#events-showcase .event-banner-content span",
     "#events-showcase .event-banner-content h3",
     "#events-showcase .event-detail-row strong",
-    ".story-caption",
     ".travel-item strong",
     ".travel-item p",
     ".address-box h3",
@@ -747,13 +746,15 @@
   renderFestivities(0, false, 0);
 
   // --------------------------------------------------------------------------
-  // 4. Our Story: Tactile Photo Stack + Filmstrip Thumbnails + Lightbox
+  // 4. Our Story / Memories: 3D Infinite Spiral + Tap-to-Enlarge Lightbox
   // --------------------------------------------------------------------------
   const lightbox = document.getElementById("photo-lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
+  let spiralPausedByLightbox = false;
 
   function openLightbox(photo) {
+    spiralPausedByLightbox = true;
     lightboxImg.src = photo.src;
     lightboxImg.alt = photo.caption;
     lightboxCaption.textContent = photo.caption;
@@ -763,9 +764,11 @@
   function closeLightbox() {
     lightbox.hidden = true;
     lightboxImg.src = "";
+    spiralPausedByLightbox = false;
   }
 
   document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+  document.getElementById("lightbox-close-btn").addEventListener("click", closeLightbox);
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
   });
@@ -773,97 +776,213 @@
     if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
   });
 
-  const storyShell = document.getElementById("story-carousel");
+  const spiralRoot = document.getElementById("story-spiral");
   const storyStage = document.getElementById("story-stage");
-  const storyDots = document.getElementById("story-dots");
   const storyCaptionEl = document.getElementById("story-active-caption");
   const photos = CFG.storyPhotos;
-  let activePhotoIdx = 0;
 
-  storyStage.innerHTML = photos
-    .map(
-      (photo, idx) => `
-      <figure class="deck-card" data-photo-idx="${idx}">
-        <div class="story-photo-wrap">
-          ${photo.contain ? `<img class="story-photo-blur" src="${photo.src}" alt="" aria-hidden="true" />` : ""}
-          <img class="${photo.contain ? "contain-photo" : ""}" src="${photo.src}" alt="${photo.caption}" loading="lazy" />
-          <span class="story-badge">${String(idx + 1).padStart(2, "0")}</span>
-        </div>
-      </figure>`
-    )
-    .join("");
+  if (spiralRoot && storyStage && photos.length > 0) {
+    const spiralCfg = {
+      speed: 0.55,
+      direction: "up",
+      animationMode: "auto",
+      radius: 170,
+      cardWidth: 108,
+      cardHeight: 124,
+      verticalSpacing: 58,
+      perspective: 1000,
+      cardsPerTurn: 7,
+      rotation: 0,
+      cardTilt: 0,
+      cardRadius: 12,
+      centerScale: 1.24,
+      edgeFade: 0.3,
+      edgeBlur: 6,
+      pauseOnHover: true,
+      grayscale: 0,
+    };
 
-  storyDots.innerHTML = photos
-    .map((_, idx) => `<button type="button" class="carousel-dot" aria-label="Photo ${idx + 1}"></button>`)
-    .join("");
+    const spiralItems = [...photos, ...photos].map((p, i) => ({
+      ...p,
+      storyIdx: i % photos.length,
+    }));
 
-  const deckCards = [...storyStage.children];
-  const storyDotBtns = [...storyDots.children];
+    spiralRoot.style.perspective = `${spiralCfg.perspective}px`;
+    spiralRoot.style.setProperty("--infinite-spiral-card-width", `${spiralCfg.cardWidth}px`);
+    spiralRoot.style.setProperty("--infinite-spiral-card-height", `${spiralCfg.cardHeight}px`);
+    spiralRoot.style.setProperty("--infinite-spiral-card-radius", `${spiralCfg.cardRadius}px`);
 
-  function updateStoryDeck(index) {
-    const total = photos.length;
-    activePhotoIdx = (index + total) % total;
+    storyStage.innerHTML = spiralItems
+      .map(
+        (item, index) => `
+        <button
+          type="button"
+          class="infinite-spiral__item"
+          data-spiral-idx="${index}"
+          style="width:${spiralCfg.cardWidth}px;height:${spiralCfg.cardHeight}px;border-radius:${spiralCfg.cardRadius}px"
+          role="listitem"
+          aria-label="Enlarge photo: ${item.caption}"
+        >
+          <img
+            class="infinite-spiral__image ${item.contain ? "is-family" : ""}"
+            src="${item.src}"
+            alt="${item.caption}"
+            loading="${index < 7 ? "eager" : "lazy"}"
+            draggable="false"
+            style="filter:grayscale(${spiralCfg.grayscale})"
+          />
+        </button>`
+      )
+      .join("");
 
-    const next1 = (activePhotoIdx + 1) % total;
-    const next2 = (activePhotoIdx + 2) % total;
+    const cardEls = [...storyStage.querySelectorAll(".infinite-spiral__item")];
 
-    deckCards.forEach((card, idx) => {
-      card.classList.remove("pos-top", "pos-behind-1", "pos-behind-2", "pos-hidden");
-      if (idx === activePhotoIdx) card.classList.add("pos-top");
-      else if (idx === next1) card.classList.add("pos-behind-1");
-      else if (idx === next2) card.classList.add("pos-behind-2");
-      else card.classList.add("pos-hidden");
+    const clampNum = (val, min, max) => Math.min(Math.max(val, min), max);
+    const modNum = (val, div) => ((val % div) + div) % div;
+    const smoothstepNum = (min, max, val) => {
+      const x = clampNum((val - min) / (max - min || 1), 0, 1);
+      return x * x * (3 - 2 * x);
+    };
+
+    let progress = 0;
+    let targetProgress = 0;
+    let autoSpeed = 0;
+    let isHovered = false;
+    let isSpiralVisible = true;
+    let lastFocusIdx = -1;
+    let bounds = spiralRoot.getBoundingClientRect();
+    let prevTime = performance.now();
+
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(() => {
+        bounds = spiralRoot.getBoundingClientRect();
+      });
+      ro.observe(spiralRoot);
+    }
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          isSpiralVisible = entry.isIntersecting;
+        },
+        { threshold: 0.02 }
+      );
+      io.observe(spiralRoot);
+    }
+
+    // Only pause on hover for real mouse cursors so touch taps never leave sticky hover on mobile
+    spiralRoot.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") isHovered = true;
+    });
+    spiralRoot.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "mouse") isHovered = false;
     });
 
-    storyDotBtns.forEach((dot, idx) => dot.classList.toggle("active", idx === activePhotoIdx));
+    // Mobile & desktop tap detection to enlarge tapped photo and pause spiral until closed
+    let tapStartX = 0;
+    let tapStartY = 0;
+    cardEls.forEach((btn, idx) => {
+      btn.addEventListener(
+        "pointerdown",
+        (e) => {
+          tapStartX = e.clientX;
+          tapStartY = e.clientY;
+        },
+        { passive: true }
+      );
 
-    if (storyCaptionEl) {
-      const nextCaption = photos[activePhotoIdx].caption;
+      btn.addEventListener("click", (e) => {
+        const moved = Math.hypot((e.clientX || tapStartX) - tapStartX, (e.clientY || tapStartY) - tapStartY);
+        if (moved > 18) return;
+        const item = spiralItems[idx];
+        if (item) openLightbox(item);
+      });
+    });
+
+    const reducedMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function updateSpiralCaption(storyIdx) {
+      if (!storyCaptionEl || storyIdx === lastFocusIdx) return;
+      lastFocusIdx = storyIdx;
+      const nextCaption = photos[storyIdx].caption;
+      storyCaptionEl.textContent = nextCaption;
       storyCaptionEl.dataset.ml3Text = nextCaption;
-      const storySec = document.getElementById("story-section");
-      const shouldAnimate = gateOpened && storySec && storySec.classList.contains("in-view");
-      wrapMl3Text(storyCaptionEl, false);
-      if (shouldAnimate) {
-        animateMl3Element(storyCaptionEl, 30);
-      }
+      storyCaptionEl.classList.add("ml3-reveal", "ml3-done");
     }
-  }
 
-  let storyDidSwipe = false;
+    updateSpiralCaption(0);
 
-  attachHorizontalSwipe(
-    storyStage,
-    () => {
-      storyDidSwipe = true;
-      updateStoryDeck(activePhotoIdx - 1);
-      setTimeout(() => { storyDidSwipe = false; }, 320);
-    },
-    () => {
-      storyDidSwipe = true;
-      updateStoryDeck(activePhotoIdx + 1);
-      setTimeout(() => { storyDidSwipe = false; }, 320);
-    }
-  );
+    function renderSpiral(now) {
+      const delta = Math.min((now - prevTime) / 1000, 0.05);
+      prevTime = now;
 
-  deckCards.forEach((card, idx) => {
-    card.addEventListener("click", () => {
-      if (storyDidSwipe) {
-        storyDidSwipe = false;
-        return;
+      const motionPaused = spiralPausedByLightbox || (spiralCfg.pauseOnHover && isHovered);
+      const dirMult = spiralCfg.direction === "down" ? -1 : 1;
+      const desiredSpeed =
+        isSpiralVisible && !reducedMotionMQ.matches && !motionPaused
+          ? spiralCfg.speed * dirMult
+          : 0;
+      const speedBlend = 1 - Math.exp(-delta * 7);
+      autoSpeed += (desiredSpeed - autoSpeed) * speedBlend;
+      targetProgress += autoSpeed * delta;
+
+      const followBlend = 1 - Math.exp(-delta * 11);
+      progress += (targetProgress - progress) * followBlend;
+
+      const count = spiralItems.length;
+      const half = count / 2;
+      const width = Math.max(bounds.width, 1);
+      const height = Math.max(bounds.height, 1);
+      const fit = Math.min(1, width / (spiralCfg.cardWidth * 2.8), height / (spiralCfg.cardHeight * 2.35));
+      const responsiveRadius = Math.min(spiralCfg.radius, Math.max(72, width * 0.36)) * fit;
+      const fadeStart = clampNum(1 - spiralCfg.edgeFade, 0, 0.98);
+      const turnSize = Math.max(spiralCfg.cardsPerTurn, 1);
+
+      let frontMostStoryIdx = lastFocusIdx >= 0 ? lastFocusIdx : 0;
+      let frontMostScore = -Infinity;
+
+      for (let index = 0; index < count; index++) {
+        const card = cardEls[index];
+        if (!card) continue;
+        let offset = index - progress;
+        offset = modNum(offset + half, count) - half;
+
+        const edge = Math.min(Math.abs(offset) / Math.max(half, 1), 1);
+        const opacity = 1 - smoothstepNum(fadeStart, 1, edge);
+        const focus = 1 - Math.min(Math.abs(offset) / Math.max(turnSize * 0.65, 1), 1);
+        const scale = (1 + (spiralCfg.centerScale - 1) * focus) * fit;
+        const angle = offset * (360 / turnSize) + spiralCfg.rotation;
+        const angleRadians = (angle * Math.PI) / 180;
+        const x = Math.sin(angleRadians) * responsiveRadius;
+        const z = Math.cos(angleRadians) * responsiveRadius;
+        const depthScale = clampNum(spiralCfg.perspective / Math.max(spiralCfg.perspective - z, 1), 0.72, 1.45);
+        const visualScale = scale * depthScale;
+        const depth = (z / Math.max(responsiveRadius, 1) + 1) / 2;
+        const blur = spiralCfg.edgeBlur * smoothstepNum(0.35, 1, edge);
+
+        if (depth > frontMostScore && Math.abs(offset) < 1.2) {
+          frontMostScore = depth;
+          frontMostStoryIdx = spiralItems[index].storyIdx;
+        }
+
+        card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(2)}px, ${(offset * spiralCfg.verticalSpacing * fit).toFixed(2)}px, 0) rotateZ(${spiralCfg.cardTilt}deg) scale(${visualScale.toFixed(3)})`;
+        card.style.opacity = opacity.toFixed(3);
+        card.style.filter = blur > 0.01 ? `blur(${blur.toFixed(2)}px)` : "none";
+        card.style.zIndex = String(Math.round(depth * 1000) + index);
+      card.style.pointerEvents = opacity > 0.15 ? "auto" : "none";
       }
-      if (idx === activePhotoIdx) openLightbox(photos[idx]);
-      else updateStoryDeck(idx);
+
+      if (width > 1 && height > 1) {
+        updateSpiralCaption(frontMostStoryIdx);
+      }
+      requestAnimationFrame(renderSpiral);
+    }
+
+    window.addEventListener("resize", () => {
+      bounds = spiralRoot.getBoundingClientRect();
     });
-  });
-
-  storyDotBtns.forEach((dot, idx) => dot.addEventListener("click", () => updateStoryDeck(idx)));
-  document.getElementById("story-prev").addEventListener("click", () => updateStoryDeck(activePhotoIdx - 1));
-  document.getElementById("story-next").addEventListener("click", () => updateStoryDeck(activePhotoIdx + 1));
-  storyShell.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") updateStoryDeck(activePhotoIdx - 1);
-    if (e.key === "ArrowRight") updateStoryDeck(activePhotoIdx + 1);
-  });
-  updateStoryDeck(0);
+    requestAnimationFrame(renderSpiral);
+  }
 
   // --------------------------------------------------------------------------
   // Copy Address & Share
