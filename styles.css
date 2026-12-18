@@ -201,7 +201,7 @@ body.invite-opened .post-open-control {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 12px;
   background: var(--stage-bg);
   transform-origin: 50% 48%;
   will-change: transform, opacity;
@@ -221,7 +221,7 @@ body.invite-opened .post-open-control {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
 }
 
 .gate-arch-crown {
@@ -240,10 +240,10 @@ body.invite-opened .post-open-control {
 
 .gate-doors-scene {
   position: relative;
-  width: min(80vw, 312px);
-  height: min(98vw, 386px);
-  max-height: 58dvh;
-  border-radius: 165px 165px 18px 18px;
+  width: min(92vw, 384px);
+  height: min(116vw, 480px);
+  max-height: 70dvh;
+  border-radius: 196px 196px 20px 20px;
   padding: 9px;
   border: 2px solid var(--gold);
   background: linear-gradient(180deg, rgba(235, 208, 141, 0.32), rgba(var(--dark-rgb), 0.22));
@@ -259,7 +259,7 @@ body.invite-opened .post-open-control {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 156px 156px 11px 11px;
+  border-radius: 187px 187px 13px 13px;
   overflow: hidden;
   perspective: 1250px;
   perspective-origin: 50% 48%;
@@ -280,7 +280,7 @@ body.invite-opened .post-open-control {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 18px 14px;
+  padding: 20px 18px;
   overflow: hidden;
   transform: scale(0.95);
   transition: transform 1.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
@@ -372,7 +372,7 @@ body.invite-opened .post-open-control {
 }
 
 .gate-write-welcome {
-  width: min(68%, 184px);
+  width: min(62%, 206px);
   max-width: 100%;
   height: auto;
 }
@@ -498,9 +498,9 @@ body.lang-kn .gate-fallback-names {
 .ml5 .text-wrapper {
   position: relative;
   display: inline-block;
-  width: min(94%, 252px);
+  width: min(92%, 306px);
   max-width: 100%;
-  padding: 5px 2px;
+  padding: 6px 2px;
   line-height: 1.05em;
 }
 
@@ -569,7 +569,7 @@ body.lang-kn .gate-fallback-names {
 
 .gate-door-left {
   left: 0;
-  border-radius: 156px 0 0 11px;
+  border-radius: 187px 0 0 13px;
   border-right-width: 2px;
   border-right-color: rgba(var(--dark-rgb), 0.72);
   transform-origin: left center;
@@ -580,7 +580,7 @@ body.lang-kn .gate-fallback-names {
 
 .gate-door-right {
   right: 0;
-  border-radius: 0 156px 11px 0;
+  border-radius: 0 187px 13px 0;
   border-left-width: 2px;
   border-left-color: rgba(235, 208, 141, 0.75);
   transform-origin: right center;
@@ -600,12 +600,12 @@ body.lang-kn .gate-fallback-names {
 }
 
 #gate-stage.opening .gate-door-left {
-  transform: rotateY(81deg);
+  transform: rotateY(104deg);
   transition: transform 1.48s cubic-bezier(0.32, 0.04, 0.16, 1);
 }
 
 #gate-stage.opening .gate-door-right {
-  transform: rotateY(-81deg);
+  transform: rotateY(-104deg);
   transition: transform 1.48s cubic-bezier(0.32, 0.04, 0.16, 1);
 }
 
@@ -671,8 +671,8 @@ body.lang-kn .gate-fallback-names {
   pointer-events: none;
 }
 
-.gate-door-left .door-arch-line { border-radius: 140px 0 0 8px; border-right: none; }
-.gate-door-right .door-arch-line { border-radius: 0 140px 8px 0; border-left: none; }
+.gate-door-left .door-arch-line { border-radius: 170px 0 0 10px; border-right: none; }
+.gate-door-right .door-arch-line { border-radius: 0 170px 10px 0; border-left: none; }
 
 .door-monogram-half {
   font-family: var(--font-display);
