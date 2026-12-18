@@ -393,14 +393,14 @@
           targets: ".ml5 .line",
           duration: 600,
           easing: "easeOutExpo",
-          translateY: (_el, i) => `${i === 0 ? -24 : 24}px`,
+          translateY: (_el, i) => `${i === 0 ? -28 : 28}px`,
         })
         .add({
           targets: ".ml5",
           opacity: 0,
-          duration: 900,
+          duration: 850,
           easing: "easeOutExpo",
-          delay: 3900,
+          delay: 3850,
         });
       return;
     }
@@ -417,7 +417,7 @@
         ],
         { duration: 700, easing: inOutExpo, fill: "forwards" }
       );
-      const yOffset = i === 0 ? "-24px" : "24px";
+      const yOffset = i === 0 ? "-28px" : "28px";
       line.animate(
         [
           { opacity: 1, transform: "translateY(0) scaleX(1)" },
@@ -430,8 +430,8 @@
     const ml5Root = document.querySelector(".ml5");
     if (ml5Root) {
       ml5Root.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 900,
-        delay: 5200,
+        duration: 850,
+        delay: 5150,
         easing: outExpo,
         fill: "forwards",
       });

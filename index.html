@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Kannada:wght@400;600;700&family=Noto+Serif+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body class="locked" data-theme="terracotta">
   <!-- Subtle Paper Grain Texture & Sacred Deity Background -->
@@ -95,24 +95,59 @@
 
       <div class="gate-doors-scene" id="gate-trigger" tabindex="0" role="button" aria-label="Tap the golden seal to open the wedding gates">
         <div class="gate-doors-viewport">
-          <!-- Inner Sanctum Preview (horizontal split line + 5s handwriting stroke-draw reveal) -->
+          <!-- Inner Sanctum Preview (horizontal split line + 5s monoline handwriting stroke-draw reveal) -->
           <div class="gate-inner-glow">
             <div class="sanctum-shadow-veil" aria-hidden="true"></div>
             <div class="gate-welcome-stack">
               <p class="inside-mantra" data-i18n="mantra">॥ Sri Ganeshaya Namah ॥</p>
-              <svg class="gate-write-svg gate-write-welcome" viewBox="0 0 260 62" aria-label="Welcome">
-                <text class="write-stroke write-welcome-text" x="130" y="45" text-anchor="middle" id="inside-welcome" data-i18n="gateWelcome">Welcome</text>
-              </svg>
+              <div class="gate-welcome-handwrite">
+                <svg class="gate-write-svg gate-write-welcome" viewBox="0 0 266 70" fill="none" aria-label="Welcome">
+                  <path
+                    class="handwrite-path write-welcome-path"
+                    pathLength="1000"
+                    d="M 16 24 C 20 17, 26 19, 28 28 C 30 39, 32 50, 37 50 C 42 50, 46 31, 49 23 C 52 33, 55 50, 60 50 C 66 50, 72 28, 76 18 C 74 28, 72 41, 77 45 C 83 48, 92 41, 94 35 C 95 31, 90 29, 86 34 C 83 40, 88 49, 98 47 C 107 45, 118 25, 117 15 C 116 10, 111 12, 109 22 C 107 33, 108 48, 117 47 C 124 46, 129 37, 134 33 C 138 30, 142 32, 141 35 C 138 30, 130 33, 129 40 C 128 47, 136 50, 144 45 C 150 41, 153 33, 160 32 C 166 31, 170 37, 169 43 C 168 48, 160 50, 155 46 C 150 42, 152 34, 159 32 C 165 31, 170 35, 173 39 C 175 42, 176 46, 177 48 C 178 39, 183 32, 188 32 C 193 32, 193 41, 193 48 C 195 39, 200 32, 205 32 C 210 32, 209 42, 213 47 C 218 50, 227 42, 232 35 C 234 31, 229 29, 225 34 C 221 40, 225 49, 236 47 C 242 46, 247 41, 251 36"
+                  />
+                </svg>
+                <span class="gate-fallback-welcome" id="inside-welcome" data-i18n="gateWelcome">Welcome</span>
+              </div>
               <div class="inside-names ml5" id="inside-names">
                 <span class="text-wrapper">
                   <span class="line line1"></span>
-                  <svg class="gate-write-svg gate-write-names" viewBox="0 0 280 54" aria-label="Laahari &amp; Akshaya">
-                    <text class="write-stroke write-names-text" x="140" y="37" text-anchor="middle">
-                      <tspan id="inside-first-name">Laahari</tspan>
-                      <tspan class="write-amp">&amp;</tspan>
-                      <tspan id="inside-second-name">Akshaya</tspan>
-                    </text>
+                  <svg class="gate-write-svg gate-write-names" viewBox="0 0 438 76" fill="none" aria-label="Laahari &amp; Akshaya">
+                    <path
+                      class="handwrite-path write-laahari-path"
+                      pathLength="1000"
+                      d="M 24 22 C 18 14, 10 18, 13 26 C 16 34, 32 24, 30 14 C 28 9, 22 14, 19 28 C 17 39, 14 50, 9 52 C 5 53, 6 46, 12 46 C 19 46, 26 53, 36 50 C 42 47, 46 37, 53 35 C 58 34, 61 38, 60 42 C 58 35, 49 35, 46 42 C 44 48, 50 52, 56 47 C 59 44, 60 39, 61 36 C 60 43, 60 50, 66 50 C 71 49, 75 37, 82 35 C 87 34, 90 38, 89 42 C 87 35, 78 35, 75 42 C 73 48, 79 52, 85 47 C 88 44, 89 39, 90 36 C 89 43, 89 50, 95 50 C 102 48, 112 24, 111 14 C 110 10, 105 13, 103 23 C 101 33, 101 45, 101 50 C 103 41, 108 34, 113 35 C 118 36, 116 47, 121 50 C 126 50, 130 37, 137 35 C 142 34, 145 38, 144 42 C 142 35, 133 35, 130 42 C 128 48, 134 52, 140 47 C 143 44, 144 39, 145 36 C 144 43, 144 50, 150 50 C 155 48, 158 40, 160 34 C 163 36, 167 36, 169 34 C 168 41, 167 48, 172 50 C 177 51, 181 43, 183 36 C 182 43, 182 50, 188 49 C 191 48, 194 45, 196 42"
+                    />
+                    <path
+                      class="handwrite-path write-dot-path"
+                      pathLength="1000"
+                      d="M 183 25 C 184 24, 185 24, 185 26"
+                    />
+                    <path
+                      class="handwrite-path write-amp-path"
+                      pathLength="1000"
+                      d="M 230 41 C 223 49, 211 52, 207 46 C 204 40, 212 34, 219 29 C 225 24, 227 17, 222 15 C 216 13, 211 19, 213 26 C 215 34, 223 43, 231 50"
+                    />
+                    <path
+                      class="handwrite-path write-a-cap-path"
+                      pathLength="1000"
+                      d="M 244 51 C 250 37, 257 18, 261 14 C 264 18, 268 39, 270 51"
+                    />
+                    <path
+                      class="handwrite-path write-a-bar-path"
+                      pathLength="1000"
+                      d="M 249 38 C 256 37, 263 36, 271 36"
+                    />
+                    <path
+                      class="handwrite-path write-akshaya-path"
+                      pathLength="1000"
+                      d="M 271 50 C 278 46, 287 24, 286 14 C 285 10, 280 13, 278 23 C 276 33, 276 45, 276 50 C 278 42, 282 35, 287 35 C 291 34, 291 39, 286 41 C 281 42, 279 42, 283 46 C 287 50, 294 51, 300 48 C 305 45, 310 38, 312 34 C 309 34, 307 37, 311 41 C 315 44, 316 49, 310 50 C 306 51, 304 48, 307 46 C 314 47, 327 25, 326 14 C 325 10, 320 13, 318 23 C 316 33, 316 45, 316 50 C 318 41, 324 34, 329 35 C 334 36, 332 47, 338 50 C 343 50, 347 37, 354 35 C 359 34, 362 38, 361 42 C 359 35, 350 35, 347 42 C 345 48, 351 52, 357 47 C 360 44, 361 39, 362 36 C 361 43, 361 50, 368 50 C 372 47, 375 39, 376 35 C 375 42, 376 48, 381 48 C 385 48, 388 41, 389 35 C 388 46, 387 61, 381 66 C 376 69, 372 64, 375 58 C 379 52, 388 49, 395 47 C 400 45, 404 37, 410 35 C 415 34, 418 38, 417 42 C 415 35, 406 35, 403 42 C 401 48, 407 52, 413 47 C 416 44, 417 39, 418 36 C 417 43, 418 50, 424 49 C 427 48, 430 45, 432 42"
+                    />
                   </svg>
+                  <span class="gate-fallback-names">
+                    <span id="inside-first-name">Laahari</span> &amp; <span id="inside-second-name">Akshaya</span>
+                  </span>
                   <span class="line line2"></span>
                 </span>
               </div>
@@ -452,9 +487,9 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="invite-config.js?v=13"></script>
-  <script src="assets/decor.js?v=13"></script>
-  <script src="assets/paper-crumple.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="invite-config.js?v=14"></script>
+  <script src="assets/decor.js?v=14"></script>
+  <script src="assets/paper-crumple.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
