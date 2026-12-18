@@ -393,14 +393,14 @@
           targets: ".ml5 .line",
           duration: 600,
           easing: "easeOutExpo",
-          translateY: (_el, i) => `${i === 0 ? -28 : 28}px`,
+          translateY: (_el, i) => `${i === 0 ? -22 : 22}px`,
         })
         .add({
           targets: ".ml5",
           opacity: 0,
-          duration: 850,
+          duration: 900,
           easing: "easeOutExpo",
-          delay: 3850,
+          delay: 6400,
         });
       return;
     }
@@ -417,7 +417,7 @@
         ],
         { duration: 700, easing: inOutExpo, fill: "forwards" }
       );
-      const yOffset = i === 0 ? "-28px" : "28px";
+      const yOffset = i === 0 ? "-22px" : "22px";
       line.animate(
         [
           { opacity: 1, transform: "translateY(0) scaleX(1)" },
@@ -430,8 +430,8 @@
     const ml5Root = document.querySelector(".ml5");
     if (ml5Root) {
       ml5Root.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 850,
-        delay: 5150,
+        duration: 900,
+        delay: 7700,
         easing: outExpo,
         fill: "forwards",
       });
@@ -451,10 +451,10 @@
       gateStage.classList.add("opening");
     }, 240);
 
-    // Step 2: Start horizontal split line + 5s handwriting stroke-draw reveal inside the sanctum
+    // Step 2: Start horizontal split line + slower 7.5s handwriting stroke-draw reveal inside the doors
     setTimeout(runGateHandwriteAndSplitLines, 420);
 
-    // Step 3: After the 5s handwriting draw completes, glide smoothly into the main invitation
+    // Step 3: After the handwriting draw finishes cleanly inside the doors, glide into the main invitation
     setTimeout(() => {
       gateStage.classList.add("zoom-out");
       document.body.classList.remove("locked");
@@ -465,7 +465,7 @@
         playHeroMl3();
         if (onInviteOpenedScrollInit) onInviteOpenedScrollInit();
       });
-    }, 5950);
+    }, 8450);
   }
 
   gateTrigger.addEventListener("click", openGate);

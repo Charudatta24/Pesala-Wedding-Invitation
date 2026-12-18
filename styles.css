@@ -280,7 +280,7 @@ body.invite-opened .post-open-control {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 20px;
+  padding: 18px 14px;
   overflow: hidden;
   transform: scale(0.95);
   transition: transform 1.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
@@ -328,10 +328,12 @@ body.invite-opened .post-open-control {
 }
 
 .gate-welcome-stack {
+  width: 100%;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   opacity: 0;
   transform: translate3d(0, 8px, 0);
   will-change: transform, opacity;
@@ -370,12 +372,14 @@ body.invite-opened .post-open-control {
 }
 
 .gate-write-welcome {
-  width: min(62vw, 240px);
+  width: min(68%, 184px);
+  max-width: 100%;
   height: auto;
 }
 
 .gate-write-names {
-  width: min(82vw, 352px);
+  width: 100%;
+  max-width: 100%;
   height: auto;
   display: block;
 }
@@ -392,7 +396,7 @@ body.invite-opened .post-open-control {
 
 .write-welcome-path {
   stroke: var(--gold-dark);
-  stroke-width: 2.8;
+  stroke-width: 3.35;
 }
 
 .write-laahari-path,
@@ -402,13 +406,13 @@ body.invite-opened .post-open-control {
 .write-a-bar-path,
 .write-akshaya-path {
   stroke: var(--primary);
-  stroke-width: 2.55;
+  stroke-width: 3.45;
 }
 
 .gate-fallback-welcome {
   display: none;
   font-family: var(--font-display);
-  font-size: clamp(28px, 7.5vw, 38px);
+  font-size: clamp(24px, 6.5vw, 32px);
   font-weight: 700;
   color: var(--gold-dark);
   line-height: 1.15;
@@ -417,7 +421,7 @@ body.invite-opened .post-open-control {
 .gate-fallback-names {
   display: none;
   font-family: var(--font-display);
-  font-size: clamp(23px, 6.2vw, 30px);
+  font-size: clamp(19px, 5.4vw, 25px);
   font-weight: 700;
   color: var(--primary);
   line-height: 1.15;
@@ -436,31 +440,31 @@ body.lang-kn .gate-fallback-names {
 }
 
 #gate-stage.write-active .write-welcome-path {
-  animation: writeStrokePath 1.6s ease-in-out 0.1s forwards;
+  animation: writeStrokePath 2.3s ease-in-out 0.15s forwards;
 }
 
 #gate-stage.write-active .write-laahari-path {
-  animation: writeStrokePath 1.65s ease-in-out 1.1s forwards;
+  animation: writeStrokePath 2.4s ease-in-out 1.65s forwards;
 }
 
 #gate-stage.write-active .write-dot-path {
-  animation: writeStrokePath 0.14s ease-out 2.75s forwards;
+  animation: writeStrokePath 0.22s ease-out 4.05s forwards;
 }
 
 #gate-stage.write-active .write-amp-path {
-  animation: writeStrokePath 0.42s ease-in-out 2.86s forwards;
+  animation: writeStrokePath 0.62s ease-in-out 4.22s forwards;
 }
 
 #gate-stage.write-active .write-a-cap-path {
-  animation: writeStrokePath 0.34s ease-in-out 3.24s forwards;
+  animation: writeStrokePath 0.5s ease-in-out 4.78s forwards;
 }
 
 #gate-stage.write-active .write-a-bar-path {
-  animation: writeStrokePath 0.16s ease-out 3.58s forwards;
+  animation: writeStrokePath 0.24s ease-out 5.28s forwards;
 }
 
 #gate-stage.write-active .write-akshaya-path {
-  animation: writeStrokePath 1.36s ease-in-out 3.68s forwards;
+  animation: writeStrokePath 2.05s ease-in-out 5.45s forwards;
 }
 
 @keyframes writeStrokePath {
@@ -480,17 +484,23 @@ body.lang-kn .gate-fallback-names {
 
 .inside-names.ml5 {
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
   font-family: var(--font-display);
-  font-size: clamp(22px, 6vw, 28px);
+  font-size: clamp(20px, 5.4vw, 25px);
   font-weight: 700;
   color: var(--primary);
-  margin: 4px 0 0;
+  margin: 2px 0 0;
 }
 
 .ml5 .text-wrapper {
   position: relative;
   display: inline-block;
-  padding: 6px 4px;
+  width: min(94%, 252px);
+  max-width: 100%;
+  padding: 5px 2px;
   line-height: 1.05em;
 }
 
