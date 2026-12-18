@@ -398,7 +398,7 @@
         .add({
           targets: ".ml5",
           opacity: 0,
-          duration: 850,
+          duration: 900,
           easing: "easeOutExpo",
           delay: 3850,
         });
