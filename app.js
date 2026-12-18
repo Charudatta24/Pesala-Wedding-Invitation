@@ -20,7 +20,7 @@
       scrollLabel: "SCROLL",
       auspiciousMoment: "AUSPICIOUS MOMENT",
       saveTheDate: "Save the Date",
-      tapTassel: "TAP ROYAL SEAL TO UNVEIL",
+      tapTassel: "TAP TO UNFOLD",
       days: "Days",
       hrs: "Hrs",
       min: "Min",
@@ -288,6 +288,8 @@
     document.getElementById("mono-left").textContent = couple.monogramLeft;
     document.getElementById("mono-right").textContent = couple.monogramRight;
     document.getElementById("seal-initials").textContent = `${couple.monogramLeft} & ${couple.monogramRight}`;
+    const paperCrest = document.getElementById("paper-fallback-crest");
+    if (paperCrest) paperCrest.textContent = `${couple.monogramLeft} & ${couple.monogramRight}`;
     document.getElementById("cover-couple-sub").textContent = `${couple.firstName} & ${couple.secondName}`;
     document.getElementById("inside-first-name").textContent = couple.firstName;
     document.getElementById("inside-second-name").textContent = couple.secondName;
@@ -531,21 +533,82 @@
   });
 
   // --------------------------------------------------------------------------
-  // Fixed-Size Gift Box Smooth Unwrapping & Circular Ring Countdown
+  // 3D Paper Crumple Unfold (Starts Crumpled, Permanently Unfolds on Tap)
   // --------------------------------------------------------------------------
   const keepsakeCard = document.getElementById("keepsake-card");
   const tasselTrigger = document.getElementById("tassel-trigger");
+  const paperCrumpleRoot = document.getElementById("paper-crumple-root");
+  const paperCrumpleCanvas = document.getElementById("paper-crumple-canvas");
+  const paperCrumpleHit = document.getElementById("paper-crumple-hit");
   let keepsakeOpened = false;
+  let paperCrumpleCtrl = null;
 
-  tasselTrigger.addEventListener("click", () => {
+  if (typeof window.initThemePaperCrumple === "function" && paperCrumpleRoot && paperCrumpleCanvas && paperCrumpleHit) {
+    window
+      .initThemePaperCrumple({
+        root: paperCrumpleRoot,
+        canvas: paperCrumpleCanvas,
+        hit: paperCrumpleHit,
+        initials: `${CFG.couple.monogramLeft} & ${CFG.couple.monogramRight}`,
+        width: 340,
+        height: 360,
+        crumpleAmount: 0.85,
+        releaseDuration: 2.1,
+        foldCount: 6,
+        foldSharpness: 0.6,
+        wrinkleDepth: 0.65,
+        creaseStrength: 0.08,
+        paperColor: "#f5e9d7",
+        paperTexture: 0.24,
+        roughness: 0.92,
+        lightIntensity: 1.8,
+        lightAngle: -35,
+        shadow: true,
+        shadowOpacity: 0.16,
+        rotation: -4,
+        seed: 7,
+        detail: 64,
+        onUnfold: () => {
+          keepsakeCard.classList.add("opening");
+          setTimeout(() => {
+            keepsakeCard.classList.add("opened");
+            playContainerMl3(document.getElementById("keepsake-reveal"), 350);
+          }, 1050);
+        },
+      })
+      .then((ctrl) => {
+        if (keepsakeOpened) {
+          ctrl?.dispose();
+          return;
+        }
+        paperCrumpleCtrl = ctrl;
+      })
+      .catch(() => {});
+  }
+
+  function revealSaveTheDatePaper() {
     if (keepsakeOpened) return;
     keepsakeOpened = true;
     tasselTrigger.setAttribute("aria-expanded", "true");
-    keepsakeCard.classList.add("opening");
-    setTimeout(() => {
-      keepsakeCard.classList.add("opened");
-      playContainerMl3(document.getElementById("keepsake-reveal"), 220);
-    }, 380);
+    if (paperCrumpleCtrl) {
+      paperCrumpleCtrl.unfold();
+    } else {
+      paperCrumpleRoot?.classList.add("paper-unfolding", "paper-settled");
+      keepsakeCard.classList.add("opening");
+      setTimeout(() => {
+        keepsakeCard.classList.add("opened");
+        playContainerMl3(document.getElementById("keepsake-reveal"), 350);
+      }, 1050);
+    }
+  }
+
+  tasselTrigger.addEventListener("click", revealSaveTheDatePaper);
+  paperCrumpleHit?.addEventListener("click", revealSaveTheDatePaper);
+  paperCrumpleHit?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      revealSaveTheDatePaper();
+    }
   });
 
   function updateCountdown() {

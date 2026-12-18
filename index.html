@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Kannada:wght@400;600;700&family=Noto+Serif+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body class="locked" data-theme="terracotta">
   <!-- Subtle Paper Grain Texture & Sacred Deity Background -->
@@ -210,7 +210,7 @@
       </div>
     </section>
 
-    <!-- 2. NEW SAVE THE DATE: WAX-SEALED ROYAL KEEPSAKE + RING COUNTDOWN -->
+    <!-- 2. SAVE THE DATE: 3D CRUMPLED PARCHMENT UNFOLD + RING COUNTDOWN -->
     <section id="save-date-section" class="inv-section reveal-soft">
       <header class="sec-header">
         <p class="sec-eyebrow" data-i18n="auspiciousMoment">AUSPICIOUS MOMENT</p>
@@ -219,31 +219,31 @@
       </header>
 
       <div class="keepsake-card" id="keepsake-card">
-        <!-- Gift Package Lid Halves + Smoothly Removable Silk Ribbons + Seal -->
-        <div class="gift-package-overlay" id="gift-package-overlay">
-          <div class="gift-half gift-half-left" aria-hidden="true"></div>
-          <div class="gift-half gift-half-right" aria-hidden="true"></div>
-
-          <div class="gift-ribbon-layer" aria-hidden="true">
-            <span class="ribbon-arm ribbon-arm-left"></span>
-            <span class="ribbon-arm ribbon-arm-right"></span>
-            <span class="ribbon-arm ribbon-arm-top"></span>
-            <span class="ribbon-arm ribbon-arm-bottom"></span>
+        <!-- 3D Paper Crumple Layer (starts crumpled, unfolds permanently on tap) -->
+        <div class="paper-crumple-overlay" id="gift-package-overlay">
+          <div class="paper-crumple" id="paper-crumple-root" data-status="loading">
+            <canvas class="paper-crumple-canvas" id="paper-crumple-canvas" aria-hidden="true"></canvas>
+            <div class="paper-crumple-fallback" aria-hidden="true">
+              <span class="paper-fallback-crest" id="paper-fallback-crest">L &amp; A</span>
+            </div>
+            <button
+              type="button"
+              class="paper-crumple-hit"
+              id="paper-crumple-hit"
+              aria-label="Tap crumpled parchment to unfold wedding date"
+              aria-pressed="false"
+            ></button>
           </div>
 
           <button
             type="button"
-            class="wax-seal-btn"
+            class="wax-seal-btn paper-tap-btn"
             id="tassel-trigger"
             aria-expanded="false"
             aria-controls="keepsake-reveal"
-            aria-label="Open gift box to reveal wedding date"
+            aria-label="Tap crumpled paper to unfold wedding date"
           >
-            <span class="gift-bow" aria-hidden="true">
-              <i></i><i></i>
-            </span>
-            <span class="wax-seal-core">L &amp; A</span>
-            <span class="wax-seal-hint" data-i18n="tapTassel">TAP ROYAL SEAL TO UNVEIL</span>
+            <span class="wax-seal-hint" data-i18n="tapTassel">TAP TO UNFOLD</span>
           </button>
         </div>
 
@@ -445,8 +445,9 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
-  <script src="invite-config.js?v=6"></script>
-  <script src="assets/decor.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="invite-config.js?v=8"></script>
+  <script src="assets/decor.js?v=8"></script>
+  <script src="assets/paper-crumple.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
