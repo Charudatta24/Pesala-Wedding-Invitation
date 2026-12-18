@@ -567,7 +567,7 @@
         shadowOpacity: 0.16,
         rotation: -4,
         seed: 7,
-        detail: 64,
+        detail: 44,
         onUnfold: () => {
           keepsakeCard.classList.add("opening");
           setTimeout(() => {

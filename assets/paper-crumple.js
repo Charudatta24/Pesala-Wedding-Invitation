@@ -294,77 +294,77 @@
 
   function createThemePaperTexture(THREE, initialsText) {
     const texCanvas = document.createElement("canvas");
-    texCanvas.width = 720;
-    texCanvas.height = 720;
+    texCanvas.width = 512;
+    texCanvas.height = 512;
     const ctx = texCanvas.getContext("2d");
 
     // Warm ivory-to-parchment gradient matching --ivory (#fcf7ef) & --ivory-deep (#f5e9d7)
-    const bgGrad = ctx.createRadialGradient(360, 340, 40, 360, 360, 460);
+    const bgGrad = ctx.createRadialGradient(256, 240, 28, 256, 256, 330);
     bgGrad.addColorStop(0, "#fcf7ef");
-    bgGrad.addColorStop(0.6, "#f8efe1");
-    bgGrad.addColorStop(1, "#f2e1c8");
+    bgGrad.addColorStop(0.58, "#f7ecda");
+    bgGrad.addColorStop(1, "#ebd3b3");
     ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, 720, 720);
+    ctx.fillRect(0, 0, 512, 512);
 
-    // Subtle soft warm watercolor / paper warmth blotches
-    const glow1 = ctx.createRadialGradient(180, 180, 10, 180, 180, 260);
-    glow1.addColorStop(0, "rgba(212, 134, 40, 0.08)");
+    // Subtle warm marigold & terracotta glow across the parchment
+    const glow1 = ctx.createRadialGradient(130, 130, 8, 130, 130, 190);
+    glow1.addColorStop(0, "rgba(212, 134, 40, 0.14)");
     glow1.addColorStop(1, "rgba(212, 134, 40, 0)");
     ctx.fillStyle = glow1;
-    ctx.fillRect(0, 0, 720, 720);
+    ctx.fillRect(0, 0, 512, 512);
 
-    const glow2 = ctx.createRadialGradient(540, 520, 10, 540, 520, 280);
-    glow2.addColorStop(0, "rgba(140, 52, 36, 0.06)");
+    const glow2 = ctx.createRadialGradient(380, 370, 8, 380, 370, 200);
+    glow2.addColorStop(0, "rgba(140, 52, 36, 0.1)");
     glow2.addColorStop(1, "rgba(140, 52, 36, 0)");
     ctx.fillStyle = glow2;
-    ctx.fillRect(0, 0, 720, 720);
+    ctx.fillRect(0, 0, 512, 512);
 
-    // Delicate borderless gold ornament flourishes (no enclosing rectangular border)
+    // Borderless antique gold ornament & diamond flourish
     ctx.save();
-    ctx.strokeStyle = "rgba(153, 105, 31, 0.55)";
+    ctx.strokeStyle = "rgba(153, 105, 31, 0.58)";
     ctx.fillStyle = "#cf9a42";
     ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(220, 238);
-    ctx.lineTo(334, 238);
-    ctx.moveTo(386, 238);
-    ctx.lineTo(500, 238);
+    ctx.moveTo(150, 168);
+    ctx.lineTo(234, 168);
+    ctx.moveTo(278, 168);
+    ctx.lineTo(362, 168);
     ctx.stroke();
 
-    ctx.translate(360, 238);
+    ctx.translate(256, 168);
     ctx.rotate(Math.PI / 4);
-    ctx.fillRect(-6, -6, 12, 12);
+    ctx.fillRect(-5, -5, 10, 10);
     ctx.restore();
 
-    // Small sacred eyebrow
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#99691f";
-    ctx.font = "600 20px Montserrat, sans-serif";
-    ctx.fillText("SHUBHA MUHURTHAM", 360, 200);
+    ctx.font = "600 15px Montserrat, sans-serif";
+    ctx.fillText("SHUBHA MUHURTHAM", 256, 140);
 
-    // Royal Terracotta Crest Initials ("L & A")
     ctx.fillStyle = "#8c3424";
-    ctx.font = "700 84px 'Dancing Script', 'Cormorant Garamond', Georgia, cursive";
-    ctx.fillText(initialsText || "L & A", 360, 344);
+    ctx.font = "700 62px 'Dancing Script', 'Cormorant Garamond', Georgia, cursive";
+    ctx.fillText(initialsText || "L & A", 256, 246);
 
-    // Soft gold flourish line underneath
     ctx.save();
     ctx.strokeStyle = "rgba(207, 154, 66, 0.65)";
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.moveTo(245, 422);
-    ctx.lineTo(475, 422);
+    ctx.moveTo(170, 304);
+    ctx.lineTo(342, 304);
     ctx.stroke();
     ctx.restore();
 
-    // Subtle invitation prompt on the parchment
     ctx.fillStyle = "#6e4a41";
-    ctx.font = "500 21px Montserrat, sans-serif";
-    ctx.fillText("Save the Date", 360, 474);
+    ctx.font = "500 16px Montserrat, sans-serif";
+    ctx.fillText("Save the Date", 256, 342);
 
     const texture = new THREE.CanvasTexture(texCanvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
+    if ("SRGBColorSpace" in THREE) {
+      texture.colorSpace = THREE.SRGBColorSpace;
+    } else if ("sRGBEncoding" in THREE) {
+      texture.encoding = THREE.sRGBEncoding;
+    }
     texture.needsUpdate = true;
     return texture;
   }
@@ -385,7 +385,7 @@
       width = 340,
       height = 360,
       crumpleAmount = 0.85,
-      releaseDuration = 0.62,
+      releaseDuration = 2.1,
       foldCount = 6,
       foldSharpness = 0.6,
       wrinkleDepth = 0.65,
@@ -399,7 +399,7 @@
       shadowOpacity = 0.16,
       rotation = -4,
       seed = 7,
-      detail = 64,
+      detail = 44,
       onUnfold,
     } = options;
 
@@ -408,7 +408,7 @@
     let unfolded = false;
     let disposed = false;
 
-    const initialScale = Math.min(1, Math.max(1, root.getBoundingClientRect().width - 28) / width);
+    const initialScale = Math.min(1, Math.max(1, root.getBoundingClientRect().width - 24) / width);
     root.style.setProperty("--pc-image-width", `${width * initialScale}px`);
     root.style.setProperty("--pc-image-height", `${height * initialScale}px`);
 
@@ -421,7 +421,8 @@
         canvas,
         alpha: true,
         antialias: true,
-        powerPreference: "low-power",
+        preserveDrawingBuffer: true,
+        powerPreference: "default",
       });
     } catch {
       root.dataset.status = "error";
@@ -442,7 +443,7 @@
     const paperHeight = Math.max(1, finite(height, 360));
     const aspect = paperHeight / paperWidth;
     const shortSide = Math.min(1, aspect);
-    const resolution = Math.round(clamp(finite(detail, 64) / 4, 8, 24));
+    const resolution = Math.round(clamp(finite(detail, 44) / 4, 8, 24));
     const columns = Math.max(8, Math.round(resolution / Math.max(1, aspect)));
     const rows = Math.max(8, Math.round(resolution * Math.min(1, aspect)));
     const rng = randomSource(finite(seed, 7));
@@ -509,11 +510,11 @@
 
     const grainData = new Uint8Array(128 * 128 * 4);
     for (let i = 0; i < grainData.length; i += 4) {
-      const value = 100 + Math.floor(rng() * 155);
+      const value = 110 + Math.floor(rng() * 145);
       grainData[i] = grainData[i + 1] = grainData[i + 2] = value;
       grainData[i + 3] = 255;
     }
-    const grain = new THREE.DataTexture(grainData, 128, 128);
+    const grain = new THREE.DataTexture(grainData, 128, 128, THREE.RGBAFormat);
     grain.wrapS = grain.wrapT = THREE.RepeatWrapping;
     grain.repeat.set(5, 5 * aspect);
     grain.magFilter = THREE.LinearFilter;
@@ -521,69 +522,24 @@
     grain.needsUpdate = true;
 
     const frontTex = createThemePaperTexture(THREE, initials);
-    frontTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    frontTex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
 
-    const materialOptions = {
-      roughness: clamp(finite(roughness, 0.92), 0, 1),
-      metalness: 0,
-      bumpMap: grain,
-      bumpScale: textureStrength * 0.32,
-      alphaTest: 0.04,
-      alphaToCoverage: true,
-      flatShading: false,
-    };
-
+    // Pure standard materials without fragile custom shader patching so every mobile WebGL driver renders reliably
     const frontMaterial = new THREE.MeshStandardMaterial({
-      ...materialOptions,
       map: frontTex,
+      roughness: clamp(finite(roughness, 0.92), 0, 1),
+      metalness: 0.02,
+      bumpMap: grain,
+      bumpScale: textureStrength * 0.14,
       side: THREE.FrontSide,
     });
     const backMaterial = new THREE.MeshStandardMaterial({
-      ...materialOptions,
-      map: frontTex,
-      side: THREE.BackSide,
       color: paperColor,
-    });
-
-    const lighting = { value: 0 };
-    for (const material of [frontMaterial, backMaterial]) {
-      material.onBeforeCompile = (shader) => {
-        shader.uniforms.paperLighting = lighting;
-        shader.uniforms.paperGrain = { value: textureStrength };
-        shader.fragmentShader =
-          "uniform float paperLighting;\nuniform float paperGrain;\n" + shader.fragmentShader;
-        shader.fragmentShader = shader.fragmentShader.replace(
-          "#include <map_fragment>",
-          `
-          #include <map_fragment>
-          #ifdef USE_MAP
-            if (vMapUv.x < 0.0 || vMapUv.x > 1.0 || vMapUv.y < 0.0 || vMapUv.y > 1.0) discard;
-            ${material === backMaterial ? "diffuseColor.rgb = diffuse;" : ""}
-          #endif
-        `
-        );
-        shader.fragmentShader = shader.fragmentShader.replace(
-          "#include <opaque_fragment>",
-          `
-          outgoingLight = mix(diffuseColor.rgb, outgoingLight, paperLighting);
-          #ifdef USE_BUMPMAP
-            float fiber = texture2D(bumpMap, vBumpMapUv).r;
-            vec3 tint = vec3(0.98, 0.88, 0.69);
-            outgoingLight *= mix(vec3(1.0), tint * (0.59 + 0.46 * fiber), paperGrain);
-          #endif
-          #include <opaque_fragment>
-        `
-        );
-      };
-      material.customProgramCacheKey = () =>
-        `paper-${material === backMaterial ? "stock" : "print"}`;
-    }
-
-    const depthMaterial = new THREE.MeshDepthMaterial({
-      depthPacking: THREE.RGBADepthPacking,
-      alphaTest: 0.04,
-      side: THREE.DoubleSide,
-      map: frontTex,
+      roughness: clamp(finite(roughness, 0.92), 0, 1),
+      metalness: 0.02,
+      bumpMap: grain,
+      bumpScale: textureStrength * 0.16,
+      side: THREE.BackSide,
     });
 
     const sheet = new THREE.Group();
@@ -591,20 +547,18 @@
     const back = new THREE.Mesh(geometry, backMaterial);
     front.castShadow = shadow;
     front.receiveShadow = shadow;
+    back.castShadow = shadow;
     back.receiveShadow = shadow;
-    front.customDepthMaterial = depthMaterial;
     sheet.add(front, back);
 
     const scene = new THREE.Scene();
     scene.add(sheet);
     const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 10000);
-    scene.add(new THREE.HemisphereLight(0xfffdf8, 0xb89674, 1.4));
+    scene.add(new THREE.HemisphereLight(0xfffdf8, 0xb8926a, 1.35));
     const light = new THREE.DirectionalLight(0xfffaf0, Math.max(0, finite(lightIntensity, 1.8)));
     light.castShadow = shadow;
-    light.shadow.mapSize.set(1024, 1024);
-    light.shadow.bias = -0.0002;
-    light.shadow.normalBias = 0.6;
-    light.shadow.radius = 3;
+    light.shadow.mapSize.set(512, 512);
+    light.shadow.bias = -0.0005;
     scene.add(light, light.target);
 
     const floorGeometry = new THREE.PlaneGeometry(1, 1);
@@ -618,7 +572,11 @@
     scene.add(floor);
 
     renderer.setClearColor(0x000000, 0);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    if ("SRGBColorSpace" in THREE) {
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+    } else if ("sRGBEncoding" in THREE) {
+      renderer.outputEncoding = THREE.sRGBEncoding;
+    }
     renderer.shadowMap.enabled = shadow;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -709,12 +667,6 @@
       geometry.attributes.normal.needsUpdate = true;
       geometry.computeBoundingSphere();
       geometry.computeBoundingBox();
-
-      lighting.value = THREE.MathUtils.lerp(
-        Math.min(0.45, 2 * textureStrength),
-        1,
-        THREE.MathUtils.smoothstep(fold + memory.value, 0, 0.4)
-      );
     }
 
     function placeHitTarget() {
@@ -738,9 +690,13 @@
         minY = Math.min(minY, y);
         maxY = Math.max(maxY, y);
       }
-      hit.style.transform = `translate3d(${minX}px, ${minY}px, 0)`;
-      hit.style.width = `${Math.max(88, maxX - minX)}px`;
-      hit.style.height = `${Math.max(88, maxY - minY)}px`;
+      const w = Math.max(150, maxX - minX);
+      const h = Math.max(150, maxY - minY);
+      const cx = (minX + maxX) * 0.5;
+      const cy = (minY + maxY) * 0.5;
+      hit.style.transform = `translate3d(${cx - w * 0.5}px, ${cy - h * 0.5}px, 0)`;
+      hit.style.width = `${w}px`;
+      hit.style.height = `${h}px`;
     }
 
     function render(time) {
@@ -750,13 +706,18 @@
       lastTime = time;
 
       let moving = false;
-      const unfoldDuration = finite(releaseDuration, 0.62);
+      const unfoldDuration = finite(releaseDuration, 2.1);
       for (const s of springs) {
         moving = advanceSpring(s, dt, unfoldDuration, reduceMotionMQ.matches) || moving;
       }
 
       deform();
-      sheet.rotation.set(0, 0, rotZ.value);
+
+      // Gentle breathing tilt while crumpled keeps 3D creases luminous and mobile WebGL alive
+      const swayScale = clamp(amount.value / Math.max(0.01, startAmount), 0, 1);
+      const swayX = !unfolded && !reduceMotionMQ.matches ? Math.sin(time * 0.0014) * 0.055 * swayScale : 0;
+      const swayY = !unfolded && !reduceMotionMQ.matches ? Math.cos(time * 0.0011) * 0.085 * swayScale : 0;
+      sheet.rotation.set(swayX, swayY, rotZ.value);
       sheet.updateMatrixWorld(true);
 
       const shadowBounds = geometry.boundingBox;
@@ -777,7 +738,7 @@
       renderer.render(scene, camera);
       placeHitTarget();
 
-      if (moving) {
+      if ((!unfolded && !reduceMotionMQ.matches) || moving) {
         wake();
       } else if (unfolded) {
         root.classList.add("paper-settled");
@@ -798,8 +759,8 @@
         paperWidth *
         Math.min(
           1,
-          Math.max(1, viewportWidth - 28) / paperWidth,
-          Math.max(1, viewportHeight - 28) / paperHeight
+          Math.max(1, viewportWidth - 24) / paperWidth,
+          Math.max(1, viewportHeight - 24) / paperHeight
         );
       sheet.scale.setScalar(scale);
       camera.aspect = viewportWidth / viewportHeight;
@@ -850,6 +811,7 @@
     resize();
     root.dataset.status = "ready";
     hit.disabled = false;
+    wake();
 
     return {
       unfold() {
@@ -875,7 +837,6 @@
         floorGeometry.dispose();
         frontMaterial.dispose();
         backMaterial.dispose();
-        depthMaterial.dispose();
         floorMaterial.dispose();
         frontTex.dispose();
         grain.dispose();
