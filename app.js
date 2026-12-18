@@ -376,7 +376,9 @@
 
   let onInviteOpenedScrollInit = null;
 
-  function runGateMl5Animation() {
+  function runGateHandwriteAndSplitLines() {
+    gateStage.classList.add("write-active");
+
     if (typeof window.anime === "function") {
       window.anime
         .timeline({ loop: false })
@@ -391,43 +393,19 @@
           targets: ".ml5 .line",
           duration: 600,
           easing: "easeOutExpo",
-          translateY: (_el, i) => `${-0.625 + 0.625 * 2 * i}em`,
-        })
-        .add({
-          targets: ".ml5 .ampersand",
-          opacity: [0, 1],
-          scaleY: [0.5, 1],
-          easing: "easeOutExpo",
-          duration: 600,
-          offset: "-=600",
-        })
-        .add({
-          targets: ".ml5 .letters-left",
-          opacity: [0, 1],
-          translateX: ["0.5em", 0],
-          easing: "easeOutExpo",
-          duration: 600,
-          offset: "-=300",
-        })
-        .add({
-          targets: ".ml5 .letters-right",
-          opacity: [0, 1],
-          translateX: ["-0.5em", 0],
-          easing: "easeOutExpo",
-          duration: 600,
-          offset: "-=600",
+          translateY: (_el, i) => `${i === 0 ? -24 : 24}px`,
         })
         .add({
           targets: ".ml5",
           opacity: 0,
-          duration: 1000,
+          duration: 900,
           easing: "easeOutExpo",
-          delay: 900,
+          delay: 3900,
         });
       return;
     }
 
-    // Offline fallback using Web Animations API with equivalent ml5 timings
+    // Offline fallback using Web Animations API for horizontal split lines
     const inOutExpo = "cubic-bezier(0.87, 0, 0.13, 1)";
     const outExpo = "cubic-bezier(0.16, 1, 0.3, 1)";
     const lines = document.querySelectorAll(".ml5 .line");
@@ -439,7 +417,7 @@
         ],
         { duration: 700, easing: inOutExpo, fill: "forwards" }
       );
-      const yOffset = `${-0.625 + 0.625 * 2 * i}em`;
+      const yOffset = i === 0 ? "-24px" : "24px";
       line.animate(
         [
           { opacity: 1, transform: "translateY(0) scaleX(1)" },
@@ -449,44 +427,11 @@
       );
     });
 
-    const ampersand = document.querySelector(".ml5 .ampersand");
-    if (ampersand) {
-      ampersand.animate(
-        [
-          { opacity: 0, transform: "scaleY(0.5)" },
-          { opacity: 1, transform: "scaleY(1)" },
-        ],
-        { duration: 600, delay: 700, easing: outExpo, fill: "forwards" }
-      );
-    }
-
-    const leftLetters = document.querySelector(".ml5 .letters-left");
-    if (leftLetters) {
-      leftLetters.animate(
-        [
-          { opacity: 0, transform: "translateX(0.5em)" },
-          { opacity: 1, transform: "translateX(0)" },
-        ],
-        { duration: 600, delay: 1000, easing: outExpo, fill: "forwards" }
-      );
-    }
-
-    const rightLetters = document.querySelector(".ml5 .letters-right");
-    if (rightLetters) {
-      rightLetters.animate(
-        [
-          { opacity: 0, transform: "translateX(-0.5em)" },
-          { opacity: 1, transform: "translateX(0)" },
-        ],
-        { duration: 600, delay: 1000, easing: outExpo, fill: "forwards" }
-      );
-    }
-
     const ml5Root = document.querySelector(".ml5");
     if (ml5Root) {
       ml5Root.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 1000,
-        delay: 2500,
+        duration: 900,
+        delay: 5200,
         easing: outExpo,
         fill: "forwards",
       });
@@ -506,10 +451,10 @@
       gateStage.classList.add("opening");
     }, 240);
 
-    // Step 2: Start ml5 horizontal line + outward name reveal inside the illuminated sanctum
-    setTimeout(runGateMl5Animation, 480);
+    // Step 2: Start horizontal split line + 5s handwriting stroke-draw reveal inside the sanctum
+    setTimeout(runGateHandwriteAndSplitLines, 420);
 
-    // Step 3: Glide smoothly through the open palace doorway into the main invitation
+    // Step 3: After the 5s handwriting draw completes, glide smoothly into the main invitation
     setTimeout(() => {
       gateStage.classList.add("zoom-out");
       document.body.classList.remove("locked");
@@ -520,7 +465,7 @@
         playHeroMl3();
         if (onInviteOpenedScrollInit) onInviteOpenedScrollInit();
       });
-    }, 2900);
+    }, 5950);
   }
 
   gateTrigger.addEventListener("click", openGate);
@@ -572,8 +517,8 @@
           keepsakeCard.classList.add("opening");
           setTimeout(() => {
             keepsakeCard.classList.add("opened");
-            playContainerMl3(document.getElementById("keepsake-reveal"), 350);
-          }, 1050);
+            playContainerMl3(document.getElementById("keepsake-reveal"), 80);
+          }, 1150);
         },
       })
       .then((ctrl) => {
@@ -597,8 +542,8 @@
       keepsakeCard.classList.add("opening");
       setTimeout(() => {
         keepsakeCard.classList.add("opened");
-        playContainerMl3(document.getElementById("keepsake-reveal"), 350);
-      }, 1050);
+        playContainerMl3(document.getElementById("keepsake-reveal"), 80);
+      }, 1150);
     }
   }
 
@@ -728,13 +673,13 @@
     eventsTabsEl.querySelectorAll("[data-ev-idx]").forEach((b) => {
       b.addEventListener("click", () => {
         const nextIdx = Number(b.dataset.evIdx);
-        renderFestivities(nextIdx, true, nextIdx >= activeEventIdx ? 1 : -1);
+        renderFestivities(nextIdx, true, 0);
       });
     });
     eventsDotsEl.querySelectorAll("[data-ev-dot]").forEach((d) => {
       d.addEventListener("click", () => {
         const nextIdx = Number(d.dataset.evDot);
-        renderFestivities(nextIdx, true, nextIdx >= activeEventIdx ? 1 : -1);
+        renderFestivities(nextIdx, true, 0);
       });
     });
 
@@ -804,8 +749,8 @@
     () => renderFestivities(activeEventIdx + 1, true, 1)
   );
 
-  document.getElementById("events-prev").addEventListener("click", () => renderFestivities(activeEventIdx - 1, true, -1));
-  document.getElementById("events-next").addEventListener("click", () => renderFestivities(activeEventIdx + 1, true, 1));
+  document.getElementById("events-prev").addEventListener("click", () => renderFestivities(activeEventIdx - 1, true, 0));
+  document.getElementById("events-next").addEventListener("click", () => renderFestivities(activeEventIdx + 1, true, 0));
   renderFestivities(0, false, 0);
 
   // --------------------------------------------------------------------------

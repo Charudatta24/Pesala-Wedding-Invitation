@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Kannada:wght@400;600;700&family=Noto+Serif+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body class="locked" data-theme="terracotta">
   <!-- Subtle Paper Grain Texture & Sacred Deity Background -->
@@ -95,21 +95,27 @@
 
       <div class="gate-doors-scene" id="gate-trigger" tabindex="0" role="button" aria-label="Tap the golden seal to open the wedding gates">
         <div class="gate-doors-viewport">
-          <!-- Inner Sanctum Preview (ml5 reveal when doors open) -->
+          <!-- Inner Sanctum Preview (horizontal split line + 5s handwriting stroke-draw reveal) -->
           <div class="gate-inner-glow">
             <div class="sanctum-shadow-veil" aria-hidden="true"></div>
             <div class="gate-welcome-stack">
               <p class="inside-mantra" data-i18n="mantra">॥ Sri Ganeshaya Namah ॥</p>
-              <p class="inside-welcome" id="inside-welcome" data-i18n="gateWelcome">Welcome</p>
-              <p class="inside-names ml5" id="inside-names">
+              <svg class="gate-write-svg gate-write-welcome" viewBox="0 0 260 62" aria-label="Welcome">
+                <text class="write-stroke write-welcome-text" x="130" y="45" text-anchor="middle" id="inside-welcome" data-i18n="gateWelcome">Welcome</text>
+              </svg>
+              <div class="inside-names ml5" id="inside-names">
                 <span class="text-wrapper">
                   <span class="line line1"></span>
-                  <span class="letters letters-left" id="inside-first-name">Laahari</span>
-                  <span class="letters ampersand">&amp;</span>
-                  <span class="letters letters-right" id="inside-second-name">Akshaya</span>
+                  <svg class="gate-write-svg gate-write-names" viewBox="0 0 280 54" aria-label="Laahari &amp; Akshaya">
+                    <text class="write-stroke write-names-text" x="140" y="37" text-anchor="middle">
+                      <tspan id="inside-first-name">Laahari</tspan>
+                      <tspan class="write-amp">&amp;</tspan>
+                      <tspan id="inside-second-name">Akshaya</tspan>
+                    </text>
+                  </svg>
                   <span class="line line2"></span>
                 </span>
-              </p>
+              </div>
             </div>
           </div>
 
@@ -446,9 +452,9 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="invite-config.js?v=10"></script>
-  <script src="assets/decor.js?v=10"></script>
-  <script src="assets/paper-crumple.js?v=10"></script>
-  <script src="app.js?v=10"></script>
+  <script src="invite-config.js?v=13"></script>
+  <script src="assets/decor.js?v=13"></script>
+  <script src="assets/paper-crumple.js?v=13"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

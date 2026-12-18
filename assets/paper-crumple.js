@@ -319,45 +319,45 @@
     ctx.fillStyle = glow2;
     ctx.fillRect(0, 0, 512, 512);
 
-    // Borderless antique gold ornament & diamond flourish
+    // Borderless bright antique gold ornament & diamond flourish
     ctx.save();
-    ctx.strokeStyle = "rgba(153, 105, 31, 0.58)";
-    ctx.fillStyle = "#cf9a42";
-    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = "rgba(138, 84, 13, 0.82)";
+    ctx.fillStyle = "#b87a1c";
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(150, 168);
-    ctx.lineTo(234, 168);
-    ctx.moveTo(278, 168);
-    ctx.lineTo(362, 168);
+    ctx.moveTo(146, 168);
+    ctx.lineTo(232, 168);
+    ctx.moveTo(280, 168);
+    ctx.lineTo(366, 168);
     ctx.stroke();
 
     ctx.translate(256, 168);
     ctx.rotate(Math.PI / 4);
-    ctx.fillRect(-5, -5, 10, 10);
+    ctx.fillRect(-6, -6, 12, 12);
     ctx.restore();
 
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = "#99691f";
-    ctx.font = "600 15px Montserrat, sans-serif";
-    ctx.fillText("SHUBHA MUHURTHAM", 256, 140);
+    ctx.fillStyle = "#7d4a07";
+    ctx.font = "700 16px Montserrat, sans-serif";
+    ctx.fillText("SHUBHA MUHURTHAM", 256, 138);
 
-    ctx.fillStyle = "#8c3424";
-    ctx.font = "700 62px 'Dancing Script', 'Cormorant Garamond', Georgia, cursive";
+    ctx.fillStyle = "#782113";
+    ctx.font = "700 68px 'Dancing Script', 'Cormorant Garamond', Georgia, cursive";
     ctx.fillText(initialsText || "L & A", 256, 246);
 
     ctx.save();
-    ctx.strokeStyle = "rgba(207, 154, 66, 0.65)";
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "rgba(184, 122, 28, 0.82)";
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
-    ctx.moveTo(170, 304);
-    ctx.lineTo(342, 304);
+    ctx.moveTo(164, 304);
+    ctx.lineTo(348, 304);
     ctx.stroke();
     ctx.restore();
 
-    ctx.fillStyle = "#6e4a41";
-    ctx.font = "500 16px Montserrat, sans-serif";
-    ctx.fillText("Save the Date", 256, 342);
+    ctx.fillStyle = "#782113";
+    ctx.font = "700 26px 'Dancing Script', 'Cormorant Garamond', Georgia, cursive";
+    ctx.fillText("Save the Date", 256, 344);
 
     const texture = new THREE.CanvasTexture(texCanvas);
     if ("SRGBColorSpace" in THREE) {
@@ -533,7 +533,7 @@
       bumpScale: textureStrength * 0.1,
       side: THREE.FrontSide,
       transparent: true,
-      opacity: 0.78,
+      opacity: 0.92,
     });
     const backMaterial = new THREE.MeshStandardMaterial({
       color: paperColor,
@@ -543,7 +543,7 @@
       bumpScale: textureStrength * 0.12,
       side: THREE.BackSide,
       transparent: true,
-      opacity: 0.78,
+      opacity: 0.9,
     });
 
     const sheet = new THREE.Group();
