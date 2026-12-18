@@ -298,23 +298,23 @@
     texCanvas.height = 512;
     const ctx = texCanvas.getContext("2d");
 
-    // Warm ivory-to-parchment gradient matching --ivory (#fcf7ef) & --ivory-deep (#f5e9d7)
+    // Light, airy pale ivory gradient matching --ivory (#fcf7ef)
     const bgGrad = ctx.createRadialGradient(256, 240, 28, 256, 256, 330);
-    bgGrad.addColorStop(0, "#fcf7ef");
-    bgGrad.addColorStop(0.58, "#f7ecda");
-    bgGrad.addColorStop(1, "#ebd3b3");
+    bgGrad.addColorStop(0, "#fffefb");
+    bgGrad.addColorStop(0.6, "#fcf8f1");
+    bgGrad.addColorStop(1, "#f7efe3");
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, 512, 512);
 
-    // Subtle warm marigold & terracotta glow across the parchment
+    // Very soft warm marigold & terracotta hint across the parchment
     const glow1 = ctx.createRadialGradient(130, 130, 8, 130, 130, 190);
-    glow1.addColorStop(0, "rgba(212, 134, 40, 0.14)");
+    glow1.addColorStop(0, "rgba(212, 134, 40, 0.045)");
     glow1.addColorStop(1, "rgba(212, 134, 40, 0)");
     ctx.fillStyle = glow1;
     ctx.fillRect(0, 0, 512, 512);
 
     const glow2 = ctx.createRadialGradient(380, 370, 8, 380, 370, 200);
-    glow2.addColorStop(0, "rgba(140, 52, 36, 0.1)");
+    glow2.addColorStop(0, "rgba(140, 52, 36, 0.035)");
     glow2.addColorStop(1, "rgba(140, 52, 36, 0)");
     ctx.fillStyle = glow2;
     ctx.fillRect(0, 0, 512, 512);
@@ -528,18 +528,22 @@
     const frontMaterial = new THREE.MeshStandardMaterial({
       map: frontTex,
       roughness: clamp(finite(roughness, 0.92), 0, 1),
-      metalness: 0.02,
+      metalness: 0.01,
       bumpMap: grain,
-      bumpScale: textureStrength * 0.14,
+      bumpScale: textureStrength * 0.1,
       side: THREE.FrontSide,
+      transparent: true,
+      opacity: 0.78,
     });
     const backMaterial = new THREE.MeshStandardMaterial({
       color: paperColor,
       roughness: clamp(finite(roughness, 0.92), 0, 1),
-      metalness: 0.02,
+      metalness: 0.01,
       bumpMap: grain,
-      bumpScale: textureStrength * 0.16,
+      bumpScale: textureStrength * 0.12,
       side: THREE.BackSide,
+      transparent: true,
+      opacity: 0.78,
     });
 
     const sheet = new THREE.Group();
@@ -554,7 +558,7 @@
     const scene = new THREE.Scene();
     scene.add(sheet);
     const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 10000);
-    scene.add(new THREE.HemisphereLight(0xfffdf8, 0xb8926a, 1.35));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xeadfd1, 1.55));
     const light = new THREE.DirectionalLight(0xfffaf0, Math.max(0, finite(lightIntensity, 1.8)));
     light.castShadow = shadow;
     light.shadow.mapSize.set(512, 512);
