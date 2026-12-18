@@ -387,20 +387,20 @@
           opacity: [0.5, 1],
           scaleX: [0, 1],
           easing: "easeInOutExpo",
-          duration: 700,
+          duration: 480,
         })
         .add({
           targets: ".ml5 .line",
-          duration: 600,
+          duration: 420,
           easing: "easeOutExpo",
           translateY: (_el, i) => `${i === 0 ? -22 : 22}px`,
         })
         .add({
           targets: ".ml5",
           opacity: 0,
-          duration: 900,
+          duration: 650,
           easing: "easeOutExpo",
-          delay: 3850,
+          delay: 2550,
         });
       return;
     }
@@ -415,7 +415,7 @@
           { opacity: 0.5, transform: "translateY(0) scaleX(0)" },
           { opacity: 1, transform: "translateY(0) scaleX(1)" },
         ],
-        { duration: 700, easing: inOutExpo, fill: "forwards" }
+        { duration: 480, easing: inOutExpo, fill: "forwards" }
       );
       const yOffset = i === 0 ? "-22px" : "22px";
       line.animate(
@@ -423,15 +423,15 @@
           { opacity: 1, transform: "translateY(0) scaleX(1)" },
           { opacity: 1, transform: `translateY(${yOffset}) scaleX(1)` },
         ],
-        { duration: 600, delay: 700, easing: outExpo, fill: "forwards" }
+        { duration: 420, delay: 480, easing: outExpo, fill: "forwards" }
       );
     });
 
     const ml5Root = document.querySelector(".ml5");
     if (ml5Root) {
       ml5Root.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 900,
-        delay: 7700,
+        duration: 650,
+        delay: 3450,
         easing: outExpo,
         fill: "forwards",
       });
@@ -451,10 +451,10 @@
       gateStage.classList.add("opening");
     }, 240);
 
-    // Step 2: Start horizontal split line + slower 7.5s handwriting stroke-draw reveal inside the doors
+    // Step 2: Start horizontal split line + fast 3.25s cursive stroke-draw reveal inside the doors
     setTimeout(runGateHandwriteAndSplitLines, 420);
 
-    // Step 3: After the handwriting draw finishes cleanly inside the doors, glide into the main invitation
+    // Step 3: After the cursive draw finishes cleanly inside the doors, glide into the main invitation
     setTimeout(() => {
       gateStage.classList.add("zoom-out");
       document.body.classList.remove("locked");
@@ -465,7 +465,7 @@
         playHeroMl3();
         if (onInviteOpenedScrollInit) onInviteOpenedScrollInit();
       });
-    }, 8450);
+    }, 4050);
   }
 
   gateTrigger.addEventListener("click", openGate);

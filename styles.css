@@ -440,31 +440,31 @@ body.lang-kn .gate-fallback-names {
 }
 
 #gate-stage.write-active .write-welcome-path {
-  animation: writeStrokePath 2.3s ease-in-out 0.15s forwards;
+  animation: writeStrokePath 1s ease-in-out 0.08s forwards;
 }
 
 #gate-stage.write-active .write-laahari-path {
-  animation: writeStrokePath 2.4s ease-in-out 1.65s forwards;
+  animation: writeStrokePath 1.05s ease-in-out 0.65s forwards;
 }
 
 #gate-stage.write-active .write-dot-path {
-  animation: writeStrokePath 0.22s ease-out 4.05s forwards;
+  animation: writeStrokePath 0.1s ease-out 1.7s forwards;
 }
 
 #gate-stage.write-active .write-amp-path {
-  animation: writeStrokePath 0.62s ease-in-out 4.22s forwards;
+  animation: writeStrokePath 0.28s ease-in-out 1.78s forwards;
 }
 
 #gate-stage.write-active .write-a-cap-path {
-  animation: writeStrokePath 0.5s ease-in-out 4.78s forwards;
+  animation: writeStrokePath 0.22s ease-in-out 2.04s forwards;
 }
 
 #gate-stage.write-active .write-a-bar-path {
-  animation: writeStrokePath 0.24s ease-out 5.28s forwards;
+  animation: writeStrokePath 0.11s ease-out 2.26s forwards;
 }
 
 #gate-stage.write-active .write-akshaya-path {
-  animation: writeStrokePath 2.05s ease-in-out 5.45s forwards;
+  animation: writeStrokePath 0.92s ease-in-out 2.34s forwards;
 }
 
 @keyframes writeStrokePath {
